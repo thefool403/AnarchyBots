@@ -47,7 +47,7 @@ async def test_get_success_wire_shape(make, transport_kit):
     assert str(request.url) == "https://api.anarchyapps.org/bot-api/v1/me"
     assert request.headers["authorization"] == f"Bot {k.TOKEN}"
     assert request.headers["accept"] == "application/json"
-    assert request.headers["user-agent"].startswith("AnarchyBot/")
+    assert request.headers["user-agent"].startswith("anarchybots/")
     assert "unofficial" in request.headers["user-agent"]
     assert request.headers["accept-encoding"] == "identity"
     assert "idempotency-key" not in request.headers

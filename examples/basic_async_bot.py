@@ -9,7 +9,7 @@ Run against the real API:          ANARCHY_BOT_TOKEN=anb_... python examples/bas
     (the bot must already be added to that chat; use a TEST chat in a TEST community. The example posts
     ONE message with an embed.)
 
-Dependencies: the core package only (``pip install AnarchyBot``).
+Dependencies: the core package only (``pip install anarchybots``).
 Security: the token comes from the environment, never from argv; it is never printed.
 """
 
@@ -40,7 +40,7 @@ async def main(argv: Sequence[str] | None = None) -> int:
             .set_description("All 42 checks passed.")
             .add_field(name="Duration", value="3m 12s", inline=True)
             .add_field(name="Commit", value="a1b2c3d", inline=True)
-            .set_footer("AnarchyBot example")
+            .set_footer("anarchybots example")
         )
         sent = await bot.send_message(
             thread_id,

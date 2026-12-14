@@ -9,7 +9,7 @@ your local port a public ``https://<name>.ngrok-free.app`` address.
 >>> info.public_url                    # 'https://abcd-12-34.ngrok-free.app'
 >>> tunnel.stop()
 
-Requires ``pip install "AnarchyBot[ngrok]"`` (the `pyngrok <https://pypi.org/project/pyngrok/>`_
+Requires ``pip install "anarchybots[ngrok]"`` (the `pyngrok <https://pypi.org/project/pyngrok/>`_
 package, MIT, pure Python). pyngrok downloads the official ``ngrok`` program from ngrok on first use unless
 you point ``ngrok_path`` at one you already installed.
 

@@ -304,7 +304,7 @@ def test_missing_livekit_gives_an_actionable_error(monkeypatch: pytest.MonkeyPat
     with pytest.raises(MissingDependencyError) as info:
         LiveKitAdapter()
     assert info.value.extra == "live"
-    assert 'pip install "AnarchyBot[live]"' in str(info.value)
+    assert 'pip install "anarchybots[live]"' in str(info.value)
 
 
 def test_importing_the_live_package_does_not_import_livekit() -> None:

@@ -1,6 +1,6 @@
 # Security guide
 
-`AnarchyBot` is an **unofficial** SDK. It defends the things it can control (credential handling,
+`anarchybots` is an **unofficial** SDK. It defends the things it can control (credential handling,
 transport, parsing, local files, webhook verification) and gives you the building blocks for the things only
 your application can decide (who may command the bot, what you store). This page is the short version;
 the audit trail is in [`security-assessment.md`](security-assessment.md) and the policy for reporting issues is

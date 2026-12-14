@@ -472,7 +472,7 @@ class TestOptionalDependency:
         with pytest.raises(MissingDependencyError) as info:
             fit_image(_png_without_pillow_save())
         assert info.value.extra == "media"
-        assert "AnarchyBot[media]" in str(info.value)
+        assert "anarchybots[media]" in str(info.value)
         assert info.value.package == "Pillow"
 
     def test_importing_the_media_package_does_not_import_pillow(self) -> None:

@@ -191,7 +191,7 @@ def test_require_raises_actionable_error_for_missing_module() -> None:
     err = info.value
     assert err.extra == "redis"
     assert err.package == "redis-py"
-    assert 'pip install "AnarchyBot[redis]"' in str(err)
+    assert 'pip install "anarchybots[redis]"' in str(err)
     assert isinstance(err.__cause__, ImportError)
 
 

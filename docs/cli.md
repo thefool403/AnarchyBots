@@ -1,12 +1,12 @@
 # Command-line interface
 
 `anarchy-bot` is a small, **read-only-by-default** developer tool for checking that your bot, token, chats,
-event delivery and configuration are healthy. It is part of the **unofficial** `AnarchyBot`; the official
+event delivery and configuration are healthy. It is part of the **unofficial** `anarchybots`; the official
 API reference is <https://api.anarchyapps.org/developers/bots>.
 
 ```bash
-pip install AnarchyBot            # the CLI works with the core install
-pip install "AnarchyBot[cli]"     # optional: nicer tables on a colour terminal (adds `rich`)
+pip install anarchybots            # the CLI works with the core install
+pip install "anarchybots[cli]"     # optional: nicer tables on a colour terminal (adds `rich`)
 
 anarchy-bot --version
 python -m AnarchyBot --version        # same program
@@ -174,7 +174,7 @@ Without `--tunnel` on a terminal it asks which you want. The full guide, with ev
 [Run on your own device (ngrok)](ngrok.md).
 
 ```bash
-pip install "AnarchyBot[ngrok]"
+pip install "anarchybots[ngrok]"
 export ANARCHY_BOT_TOKEN=...  ANARCHY_WEBHOOK_SECRET=...  NGROK_AUTHTOKEN=...   # PowerShell: $env:NAME = "..."
 anarchy-bot serve --tunnel ngrok
 ```
@@ -237,7 +237,7 @@ Offline checks first, then **one** read-only `GET /me`. It never sends, edits or
 | Check | What it tells you |
 |-------|-------------------|
 | `python`, `sdk` | Interpreter and SDK version. |
-| `extra [...]` | Which optional extras are installed (informational; `pip install "AnarchyBot[extra]"`). |
+| `extra [...]` | Which optional extras are installed (informational; `pip install "anarchybots[extra]"`). |
 | `local clock` | The local UTC time (webhook signatures are rejected when older than 5 minutes). |
 | `config` | Whether the configuration (file and flags) is valid. |
 | `token` | Present and plausibly shaped (advisory only). Never printed. |

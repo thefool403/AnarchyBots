@@ -129,7 +129,7 @@ class TestDoctorVariants:
         extras = [c for c in data["checks"] if c["name"].startswith("extra [")]
         assert extras
         assert {c["status"] for c in extras} == {"info"}
-        assert 'pip install "AnarchyBot[redis]"' in " ".join(c["detail"] for c in extras)
+        assert 'pip install "anarchybots[redis]"' in " ".join(c["detail"] for c in extras)
         assert data["ok"] is True
 
     def test_module_probe_survives_broken_importers(self, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -192,7 +192,7 @@ class TestEntryPoints:
         with pytest.raises(SystemExit) as info:
             runpy.run_module(module, run_name="__main__")
         assert info.value.code == 0
-        assert "AnarchyBot" in capsys.readouterr().out
+        assert "anarchybots" in capsys.readouterr().out
 
     @pytest.mark.parametrize(("code", "expected"), [(None, 0), (0, 0), (2, 2), ("message", 1)])
     def test_exit_status_normalisation(self, code: object, expected: int) -> None:

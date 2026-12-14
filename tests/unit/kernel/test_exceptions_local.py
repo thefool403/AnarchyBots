@@ -26,7 +26,7 @@ def test_validation_error_without_message_or_field() -> None:
 
 def test_missing_dependency_error_names_the_extra() -> None:
     err = exc.MissingDependencyError(extra="redis", package="redis")
-    assert 'pip install "AnarchyBot[redis]"' in str(err)
+    assert 'pip install "anarchybots[redis]"' in str(err)
     assert err.extra == "redis"
     assert err.package == "redis"
     assert isinstance(err, exc.ConfigurationError)

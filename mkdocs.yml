@@ -1,4 +1,4 @@
-site_name: AnarchyBot (unofficial)
+site_name: anarchybots (unofficial)
 site_description: Unofficial, asynchronous-first Python SDK for the Anarchy Bot API v1. Not affiliated with Anarchy.
 docs_dir: docs
 site_dir: site

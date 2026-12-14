@@ -56,6 +56,6 @@ settings) - retrying cannot fix those, so `restart: on-failure:5` gives up inste
   split the bot's events. Use the SQLite volume (single container) or a shared Redis storage with the lease.
 * **Webhook bots** should use a receiver, not this polling worker (`examples/webhook_echo_bot.py`,
   `examples/multi_bot_webhook/`). A bot that has a webhook answers `409 webhook_mode` to polling.
-* **The package name.** `requirements.txt` assumes `AnarchyBot` is installable from your index; until
+* **The package name.** `requirements.txt` assumes `anarchybots` is installable from your index; until
   it is published (check the name first), build a wheel (`uv build`) and install that in the Dockerfile.
 * **Logs** never contain the token; chat content is not logged unless you turn `log_content` on.

@@ -15,7 +15,7 @@ is shown. Nothing leaves your machine.
 
 Run (zero setup, no network):      python examples/multi_bot_webhook/app.py --demo
 Run for real (public https URL per bot, see README.md):
-    pip install "AnarchyBot[webhook]" uvicorn
+    pip install "anarchybots[webhook]" uvicorn
     python examples/multi_bot_webhook/app.py --bots bots.json --port 8080
 
 Security: tokens/secrets come from environment variables named in the config file, never from argv, and are
@@ -182,7 +182,7 @@ async def main(argv: Sequence[str] | None = None) -> int:
         import uvicorn
     except ImportError:
         raise SystemExit(
-            'error: real mode needs a server: pip install uvicorn "AnarchyBot[webhook]"'
+            'error: real mode needs a server: pip install uvicorn "anarchybots[webhook]"'
         ) from None
     specs: Any = json.loads(args.bots.read_text(encoding="utf-8"))
     async with MultiBotManager() as manager:

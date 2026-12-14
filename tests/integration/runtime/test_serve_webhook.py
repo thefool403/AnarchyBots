@@ -295,5 +295,5 @@ async def test_a_missing_server_package_names_the_serve_extra(
     from AnarchyBot.exceptions import MissingDependencyError
 
     monkeypatch.setitem(sys.modules, "uvicorn", None)  # `import uvicorn` now fails
-    with pytest.raises(MissingDependencyError, match=r"AnarchyBot\[serve\]"):
+    with pytest.raises(MissingDependencyError, match=r"anarchybots\[serve\]"):
         await serve_webhook(harness.client(), secrets=[SECRET], port=free_port())

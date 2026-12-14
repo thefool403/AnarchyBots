@@ -5,7 +5,7 @@ form and a blocking ``*_sync`` twin (see :mod:`AnarchyBot.storage.protocols`). A
 namespaced by the **verified bot id**; the SDK persists no chat content by default.
 
 ``MemoryStorage`` and ``SqliteStorage`` need no extra dependency. ``RedisStorage`` is imported
-lazily (``pip install "AnarchyBot[redis]"``).
+lazily (``pip install "anarchybots[redis]"``).
 """
 
 from __future__ import annotations

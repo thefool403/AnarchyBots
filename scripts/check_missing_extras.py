@@ -67,7 +67,7 @@ def check_messages() -> tuple[list[str], list[str]]:
             require(module, extra=extra, package=dist)
         except MissingDependencyError as exc:
             text = str(exc)
-            expected = f'pip install "AnarchyBot[{extra}]"'
+            expected = f'pip install "anarchybots[{extra}]"'
             if expected not in text:
                 problems.append(f"{extra}: message lacks {expected!r}: {text!r}")
             if exc.extra != extra:

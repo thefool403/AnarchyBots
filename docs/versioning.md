@@ -2,7 +2,7 @@
 
 ## The SDK
 
-`AnarchyBot` follows [Semantic Versioning 2.0](https://semver.org/).
+`anarchybots` follows [Semantic Versioning 2.0](https://semver.org/).
 
 | Version range | Promise |
 |---|---|

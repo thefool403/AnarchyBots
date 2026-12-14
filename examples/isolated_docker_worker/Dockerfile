@@ -2,8 +2,8 @@
 #
 #   docker build -t anarchy-bot-worker .
 #
-# Install from PyPI (requirements.txt containing AnarchyBot==<pinned version>), or a wheel you built
-# yourself:  COPY dist/*.whl /tmp/  and  RUN pip install /tmp/anarchybot-*.whl
+# Install from PyPI (requirements.txt containing anarchybots==<pinned version>), or a wheel you built
+# yourself:  COPY dist/*.whl /tmp/  and  RUN pip install /tmp/anarchybots-*.whl
 FROM python:3.12-slim AS base
 
 ENV PYTHONUNBUFFERED=1 \

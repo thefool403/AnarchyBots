@@ -1,4 +1,4 @@
-"""Flask integration (WSGI, blocking). Requires ``pip install "AnarchyBot[flask]"``.
+"""Flask integration (WSGI, blocking). Requires ``pip install "anarchybots[flask]"``.
 
 >>> app = Flask(__name__)
 >>> app.register_blueprint(create_blueprint(router), url_prefix="/webhooks")   # POST /webhooks/<route>

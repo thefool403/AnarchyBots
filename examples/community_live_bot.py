@@ -23,7 +23,7 @@ terms): hold the rights to any audio you publish.
 Run
 ---
     python examples/community_live_bot.py --demo        # fake API + a mock audio connection (no LiveKit needed)
-    pip install "AnarchyBot[live]"
+    pip install "anarchybots[live]"
     ANARCHY_BOT_TOKEN=anb_... python examples/community_live_bot.py --room-id 48213 --yes
 
 Real mode needs a COMMUNITY bot token, an explicit ``--room-id`` of a live room in a TEST community, and

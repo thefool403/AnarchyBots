@@ -27,7 +27,7 @@ alone: nobody waits, the server would have refused the 6th). Run 2 shares a Redi
 server is needed): the 6th send waits for the refill. Real mode: ``ANARCHY_REDIS_URL`` (never printed)
 and ``--yes``: two real clients share a real Redis and make a handful of read-only ``GET /me`` calls.
 
-    pip install "AnarchyBot[redis]"            # real Redis; the demo also needs: pip install "fakeredis[lua]"
+    pip install "anarchybots[redis]"            # real Redis; the demo also needs: pip install "fakeredis[lua]"
     python examples/redis_rate_limits.py --demo
     ANARCHY_BOT_TOKEN=anb_... ANARCHY_REDIS_URL=redis://localhost:6379/0 python examples/redis_rate_limits.py --yes
 

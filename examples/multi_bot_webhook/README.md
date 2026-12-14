@@ -37,7 +37,7 @@ python examples/multi_bot_webhook/app.py --demo     # zero setup
    ]
    ```
 
-4. `pip install "AnarchyBot[webhook]" uvicorn` then
+4. `pip install "anarchybots[webhook]" uvicorn` then
    `python examples/multi_bot_webhook/app.py --bots bots.json --port 8080` behind a TLS-terminating reverse
    proxy.
 

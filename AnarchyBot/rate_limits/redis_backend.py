@@ -1,4 +1,4 @@
-"""Redis-backed rate-limit backend for distributed workers (extra: ``AnarchyBot[redis]``).
+"""Redis-backed rate-limit backend for distributed workers (extra: ``anarchybots[redis]``).
 
 Workers that run the **same bot** in several processes/containers share one set of buckets through
 Redis, so the bot's quota is respected as a whole. The reservation of all buckets of a request is

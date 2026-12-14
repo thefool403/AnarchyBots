@@ -29,9 +29,10 @@ rename below affects nobody who installed from PyPI.
 - The import package is now **`AnarchyBot`** (was `anarchy_bot`) and lives at the repository root instead of
   `src/`. Replace `import anarchy_bot` / `from anarchy_bot ...` with `import AnarchyBot` / `from AnarchyBot ...`
   and `python -m anarchy_bot` with `python -m AnarchyBot`. The `anarchy-bot` command is unchanged.
-- The PyPI package is named **`AnarchyBot`**, the same as the import package: `pip install AnarchyBot` (and
-  `pip install "AnarchyBot[ngrok]"` for extras). The earlier working name `anarchy-bot-sdk` was never published. The
-  default `User-Agent` is now `AnarchyBot/<version> (unofficial; ...)`.
+- The PyPI package is named **`anarchybots`** (`pip install anarchybots`, extras as `pip install "anarchybots[ngrok]"`),
+  while you import `AnarchyBot`. (`AnarchyBot` itself cannot be used on PyPI: it is rejected as too similar to an
+  unrelated existing project.) The earlier working name `anarchy-bot-sdk` was never published. The default
+  `User-Agent` is now `anarchybots/<version> (unofficial; ...)`.
 
 ### Fixed
 

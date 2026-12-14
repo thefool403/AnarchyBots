@@ -18,7 +18,7 @@ def require(module: str, *, extra: str, package: str | None = None) -> ModuleTyp
 
     Args:
         module: dotted module name to import (``"redis.asyncio"``).
-        extra: name of the ``AnarchyBot`` extra that provides it (``"redis"``).
+        extra: name of the ``anarchybots`` extra that provides it (``"redis"``).
         package: PyPI distribution name when it differs from the module (``"Pillow"`` for ``PIL``).
     """
     try:

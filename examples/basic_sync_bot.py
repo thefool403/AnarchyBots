@@ -10,7 +10,7 @@ Run against the real API:          ANARCHY_BOT_TOKEN=anb_... python examples/bas
     (the bot must already be added to that chat; use a TEST chat in a TEST community. The example posts
     ONE message and removes it again.)
 
-Dependencies: the core package only (``pip install AnarchyBot``).
+Dependencies: the core package only (``pip install anarchybots``).
 Security: the token comes from the environment, never from argv; it is never printed.
 """
 

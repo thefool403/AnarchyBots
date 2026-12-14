@@ -103,7 +103,7 @@ from AnarchyBot.storage import SqliteStorage
 from AnarchyBot.webhook import WebhookRouter, WebhookWorker
 from AnarchyBot.webhook.starlette_app import (
     create_webhook_app,
-)  # pip install "AnarchyBot[webhook]"
+)  # pip install "anarchybots[webhook]"
 
 BOT_ID = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"  # from GET /me, never from a header
 SECRET = os.environ["ANARCHY_WEBHOOK_SECRET"]  # shown once when the bot was created
@@ -144,14 +144,14 @@ Register `https://your.host/webhooks/<ROUTE>` as the webhook in the portal. The 
 ### FastAPI and Flask
 
 ```python
-# FastAPI  (pip install "AnarchyBot[fastapi]")
+# FastAPI  (pip install "anarchybots[fastapi]")
 from fastapi import FastAPI
 from AnarchyBot.webhook.fastapi_router import create_api_router
 
 app = FastAPI()
 app.include_router(create_api_router(router), prefix="/webhooks")  # POST /webhooks/{route}
 
-# Flask  (pip install "AnarchyBot[flask]")  - blocking: registered routes only
+# Flask  (pip install "anarchybots[flask]")  - blocking: registered routes only
 from flask import Flask
 from AnarchyBot.webhook.flask_blueprint import create_blueprint
 

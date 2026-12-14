@@ -110,7 +110,7 @@ print(
 ### Prometheus
 
 ```bash
-pip install "AnarchyBot[observability]"
+pip install "anarchybots[observability]"
 ```
 
 ```python

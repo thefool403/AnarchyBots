@@ -1,4 +1,4 @@
-"""Optional Pillow-based image fitting (``pip install "AnarchyBot[media]"``).
+"""Optional Pillow-based image fitting (``pip install "anarchybots[media]"``).
 
 :func:`fit_image` re-encodes an image so it satisfies the upstream upload limits (PNG/JPEG/WebP/GIF,
 at most 512 KB). It is *never* applied implicitly by the clients; it is an explicit helper.
@@ -321,7 +321,7 @@ def fit_image(
     max_total_pixels: int = DEFAULT_MAX_TOTAL_PIXELS,
     max_attempts: int = DEFAULT_MAX_ATTEMPTS,
 ) -> FittedImage:
-    """Re-encode ``data`` so it fits ``max_bytes`` (requires Pillow: ``AnarchyBot[media]``).
+    """Re-encode ``data`` so it fits ``max_bytes`` (requires Pillow: ``anarchybots[media]``).
 
     Args:
         data: A PNG, JPEG, WebP or GIF image.
