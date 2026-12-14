@@ -279,7 +279,7 @@ class HTTPConfig(_ConfigModel):
     max_keepalive_connections: Annotated[int, Field(ge=0, le=10_000)] = 20
     keepalive_expiry: Annotated[float, Field(gt=0, le=3600, allow_inf_nan=False)] = 30.0
     http2: bool = False
-    """HTTP/2 needs the optional ``h2`` package (``pip install "anarchybots[http2]"``)."""
+    """HTTP/2 needs the optional ``h2`` package (``pip install "AnarchyBots[http2]"``)."""
     verify_tls: bool | str = True
     """``True`` verifies certificates; a ``str`` is a CA-bundle path (needs admin approval);
     ``False`` is
@@ -288,7 +288,7 @@ class HTTPConfig(_ConfigModel):
     max_concurrency: Annotated[int, Field(ge=1, le=10_000)] = 64
     """Bounded number of in-flight requests per client."""
     user_agent: str | None = None
-    """``None`` → ``anarchybots/<version> (unofficial)``."""
+    """``None`` → ``AnarchyBots/<version> (unofficial)``."""
     extra_headers: Mapping[str, str] = Field(default_factory=dict, validate_default=True)
     """Extra headers for every request; may not override authentication/framing headers."""
 

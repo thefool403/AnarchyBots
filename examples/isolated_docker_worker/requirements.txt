@@ -1,1 +1,1 @@
-anarchybots>=0.1,<0.2
+AnarchyBots>=0.1,<0.2

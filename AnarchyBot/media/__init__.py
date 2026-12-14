@@ -2,7 +2,7 @@
 
 Importing this package never imports Pillow; :mod:`AnarchyBot.media.process` imports it lazily and
 raises :class:`~AnarchyBot.exceptions.MissingDependencyError` (``pip install
-"anarchybots[media]"``) only when image *processing* is actually requested.
+"AnarchyBots[media]"``) only when image *processing* is actually requested.
 
 * :func:`read_media_source` / :func:`aread_media_source` - bounded, validated reads (bytes, paths,
   streams).

@@ -1,7 +1,7 @@
 # Installation
 
 !!! warning "Unofficial"
-    `anarchybots` is a community project, **not affiliated with or endorsed by Anarchy**.
+    `AnarchyBots` is a community project, **not affiliated with or endorsed by Anarchy**.
 
 ## Requirements
 
@@ -12,9 +12,9 @@
 ## Install
 
 ```bash
-pip install anarchybots
+pip install AnarchyBots
 # or, with uv:
-uv add anarchybots
+uv add AnarchyBots
 ```
 
 Check it:
@@ -23,9 +23,9 @@ Check it:
 python -c "import AnarchyBot; print(AnarchyBot.__version__)"
 ```
 
-!!! note "Two names: install `anarchybots`, import `AnarchyBot`"
-    The package on PyPI (<https://pypi.org/project/anarchybots/>) is called **`anarchybots`**: that is what you give to
-    `pip install` and in a `requirements.txt` (`anarchybots==<version>`). In Python you write `import AnarchyBot`.
+!!! note "Two names: install `AnarchyBots`, import `AnarchyBot`"
+    The package on PyPI (<https://pypi.org/project/anarchybots/>) is called **`AnarchyBots`**: that is what you give to
+    `pip install` and in a `requirements.txt` (`AnarchyBots==<version>`). In Python you write `import AnarchyBot`.
     For the newest unreleased code install from GitHub: `pip install "git+https://github.com/thefool403/anarchybot.git"`,
     or from a source checkout: `pip install .` (editable: `pip install -e .`), or `uv build` and install `dist/*.whl`.
 
@@ -36,20 +36,20 @@ feature raises `MissingDependencyError` whose message contains the exact command
 
 | Extra | Install | Adds | Needed for |
 |---|---|---|---|
-| *(core)* | `pip install anarchybots` | `httpx`, `pydantic` | both clients, models, events, rate limiter, retry, polling, webhook **verification**, commands, SQLite/in-memory storage, testing helpers |
-| `http2` | `pip install "anarchybots[http2]"` | `h2` | `HTTPConfig(http2=True)` |
-| `socks` | `pip install "anarchybots[socks]"` | `httpx[socks]` (`socksio`) | an administrator-approved `socks5://` / `socks5h://` `NetworkConfig.proxy_url` |
-| `webhook` | `pip install "anarchybots[webhook]"` | `starlette` | the ASGI webhook app (`create_webhook_app`) |
-| `serve` | `pip install "anarchybots[serve]"` | `starlette`, `uvicorn` | `anarchy-bot serve` and `serve_webhook` (a local webhook server with a live console) |
-| `ngrok` | `pip install "anarchybots[ngrok]"` | `pyngrok`, `starlette`, `uvicorn` | a public URL for a bot running on your own device, no VPS ([guide](ngrok.md)) |
-| `fastapi` | `pip install "anarchybots[fastapi]"` | `fastapi` | the FastAPI router |
-| `flask` | `pip install "anarchybots[flask]"` | `flask` | the Flask blueprint |
-| `redis` | `pip install "anarchybots[redis]"` | `redis` | Redis storage and the distributed rate-limit backend |
-| `media` | `pip install "anarchybots[media]"` | `Pillow` | resizing/converting images before upload |
-| `live` | `pip install "anarchybots[live]"` | `livekit` | community live-room audio (and optionally FFmpeg, below) |
-| `observability` | `pip install "anarchybots[observability]"` | `prometheus-client`, `opentelemetry-api` | Prometheus and OpenTelemetry adapters |
-| `cli` | `pip install "anarchybots[cli]"` | `rich` | nicer terminal tables (the CLI itself works without it) |
-| `all` | `pip install "anarchybots[all]"` | everything above | convenience |
+| *(core)* | `pip install AnarchyBots` | `httpx`, `pydantic` | both clients, models, events, rate limiter, retry, polling, webhook **verification**, commands, SQLite/in-memory storage, testing helpers |
+| `http2` | `pip install "AnarchyBots[http2]"` | `h2` | `HTTPConfig(http2=True)` |
+| `socks` | `pip install "AnarchyBots[socks]"` | `httpx[socks]` (`socksio`) | an administrator-approved `socks5://` / `socks5h://` `NetworkConfig.proxy_url` |
+| `webhook` | `pip install "AnarchyBots[webhook]"` | `starlette` | the ASGI webhook app (`create_webhook_app`) |
+| `serve` | `pip install "AnarchyBots[serve]"` | `starlette`, `uvicorn` | `anarchy-bot serve` and `serve_webhook` (a local webhook server with a live console) |
+| `ngrok` | `pip install "AnarchyBots[ngrok]"` | `pyngrok`, `starlette`, `uvicorn` | a public URL for a bot running on your own device, no VPS ([guide](ngrok.md)) |
+| `fastapi` | `pip install "AnarchyBots[fastapi]"` | `fastapi` | the FastAPI router |
+| `flask` | `pip install "AnarchyBots[flask]"` | `flask` | the Flask blueprint |
+| `redis` | `pip install "AnarchyBots[redis]"` | `redis` | Redis storage and the distributed rate-limit backend |
+| `media` | `pip install "AnarchyBots[media]"` | `Pillow` | resizing/converting images before upload |
+| `live` | `pip install "AnarchyBots[live]"` | `livekit` | community live-room audio (and optionally FFmpeg, below) |
+| `observability` | `pip install "AnarchyBots[observability]"` | `prometheus-client`, `opentelemetry-api` | Prometheus and OpenTelemetry adapters |
+| `cli` | `pip install "AnarchyBots[cli]"` | `rich` | nicer terminal tables (the CLI itself works without it) |
+| `all` | `pip install "AnarchyBots[all]"` | everything above | convenience |
 
 ## Platform notes
 
@@ -98,7 +98,7 @@ Apple Silicon and Intel are not special-cased by the SDK (it is pure Python); fo
 
 ```bash
 git clone <repository>
-cd anarchybots
+cd AnarchyBots
 uv sync --group dev          # creates .venv with the dev tools (Python 3.12 by default)
 uv run pytest
 uv sync --group dev --group docs && uv run mkdocs serve
@@ -113,5 +113,5 @@ anarchy-bot --version       # the CLI entry point (see the CLI guide)
 python -c "from AnarchyBot import AsyncAnarchyClient, AnarchyClient, Button, Embed; print('ok')"
 ```
 
-Upgrade with `pip install -U anarchybots`; read the [changelog](versioning.md) first when moving between minor versions of a
+Upgrade with `pip install -U AnarchyBots`; read the [changelog](versioning.md) first when moving between minor versions of a
 `0.x` release.

@@ -52,10 +52,10 @@ limiter, a retry/idempotency engine and test tooling included. It covers **every
 ## Install
 
 ```bash
-pip install anarchybots
+pip install AnarchyBots
 ```
 
-The package is called **`anarchybots`** on PyPI, and in your code you import it as **`AnarchyBot`**:
+The package is called **`AnarchyBots`** on PyPI, and in your code you import it as **`AnarchyBot`**:
 
 ```python
 # doctest: nocheck
@@ -82,15 +82,15 @@ Optional features are separate extras, so the core stays small. A missing extra 
 
 | Extra | Install | For |
 |---|---|---|
-| **`ngrok`** | `pip install "anarchybots[ngrok]"` | **run a bot on your own device with a public URL** ([guide](#run-your-bot-on-your-own-device-no-vps)) |
-| `serve` | `pip install "anarchybots[serve]"` | the local webhook server with live console, when you bring your own public URL |
-| `webhook` / `fastapi` / `flask` | `pip install "anarchybots[webhook]"` | webhook receivers for Starlette, FastAPI or Flask |
-| `redis` | `pip install "anarchybots[redis]"` | shared rate limits and storage for several workers |
-| `media` | `pip install "anarchybots[media]"` | resize images before upload (Pillow) |
-| `live` | `pip install "anarchybots[live]"` | community live-room audio |
-| `observability` | `pip install "anarchybots[observability]"` | Prometheus and OpenTelemetry metrics |
-| `cli`, `http2`, `socks` | `pip install "anarchybots[cli]"` | nicer terminal tables, HTTP/2, an approved SOCKS5 proxy |
-| `all` | `pip install "anarchybots[all]"` | everything above |
+| **`ngrok`** | `pip install "AnarchyBots[ngrok]"` | **run a bot on your own device with a public URL** ([guide](#run-your-bot-on-your-own-device-no-vps)) |
+| `serve` | `pip install "AnarchyBots[serve]"` | the local webhook server with live console, when you bring your own public URL |
+| `webhook` / `fastapi` / `flask` | `pip install "AnarchyBots[webhook]"` | webhook receivers for Starlette, FastAPI or Flask |
+| `redis` | `pip install "AnarchyBots[redis]"` | shared rate limits and storage for several workers |
+| `media` | `pip install "AnarchyBots[media]"` | resize images before upload (Pillow) |
+| `live` | `pip install "AnarchyBots[live]"` | community live-room audio |
+| `observability` | `pip install "AnarchyBots[observability]"` | Prometheus and OpenTelemetry metrics |
+| `cli`, `http2`, `socks` | `pip install "AnarchyBots[cli]"` | nicer terminal tables, HTTP/2, an approved SOCKS5 proxy |
+| `all` | `pip install "AnarchyBots[all]"` | everything above |
 
 See [Installation](https://github.com/thefool403/anarchybot/blob/main/docs/installation.md) for details.
 
@@ -220,7 +220,7 @@ delivery, runs your handlers, and shows a live console with the setup steps.
 ### Step 1: install
 
 ```bash
-pip install "anarchybots[ngrok]"
+pip install "AnarchyBots[ngrok]"
 ```
 
 ### Step 2: set your three secrets
@@ -251,7 +251,7 @@ URL** (this is real output of the program; your address will differ):
 Starting ngrok (the first run downloads it; this can take a minute)...
 
 ================================================================
- Anarchy Bot SDK 0.3.0 - webhook server
+ Anarchy Bot SDK 0.3.1 - webhook server
 ================================================================
 SETUP CHECKLIST
   [ok] Bot token and webhook secret loaded (never printed)

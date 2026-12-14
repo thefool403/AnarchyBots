@@ -1,11 +1,11 @@
 # Examples
 
-Complete, runnable programs for `anarchybots` (the **unofficial** SDK for the Anarchy Bot API v1).
+Complete, runnable programs for `AnarchyBots` (the **unofficial** SDK for the Anarchy Bot API v1).
 Every example runs with **zero setup** in `--demo` mode: an in-process fake Anarchy server with synthetic
 credentials plays the API, the example runs for a few seconds and exits `0`. Nothing leaves your machine.
 
 ```bash
-pip install anarchybots          # core; extras are listed per example below
+pip install AnarchyBots          # core; extras are listed per example below
 python examples/polling_echo_bot.py --demo
 ```
 

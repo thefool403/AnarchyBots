@@ -183,7 +183,7 @@ class TestDefaultStreams:
     ) -> None:
         assert main(["--version"]) == 0
         captured = capsys.readouterr()
-        assert "anarchybots" in captured.out
+        assert "AnarchyBots" in captured.out
         assert captured.err == ""
 
     def test_usage_errors_use_stderr(self, capsys: pytest.CaptureFixture[str]) -> None:
@@ -197,4 +197,4 @@ class TestDefaultStreams:
     ) -> None:
         monkeypatch.setattr("sys.argv", ["anarchy-bot", "--version"])
         assert main() == 0
-        assert "anarchybots" in capsys.readouterr().out
+        assert "AnarchyBots" in capsys.readouterr().out

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve `anarchybots` (unofficial SDK for the Anarchy Bot API v1).
+Thanks for helping improve `AnarchyBots` (unofficial SDK for the Anarchy Bot API v1).
 Questions and ideas are welcome on [Discord](https://discord.gg/MMsv3MesK); bugs and pull requests go to
 [GitHub](https://github.com/thefool403/anarchybot/issues).
 

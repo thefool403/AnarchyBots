@@ -15,7 +15,7 @@ are shown being refused or absorbed. Nothing leaves your machine.
 
 Run (zero setup, no network):      python examples/webhook_echo_bot.py --demo
 Run for real (needs a public https URL):
-    pip install "anarchybots[webhook]" uvicorn
+    pip install "AnarchyBots[webhook]" uvicorn
     ANARCHY_BOT_TOKEN=anb_... ANARCHY_WEBHOOK_SECRET=... \\
         python examples/webhook_echo_bot.py --thread-id 48213 --port 8080
     Then set the bot's webhook URL to https://<your-host>/hook in the Anarchy app/portal. There is NO API to
@@ -181,7 +181,7 @@ async def main(argv: Sequence[str] | None = None) -> int:
         import uvicorn
     except ImportError:
         raise SystemExit(
-            'error: real mode needs a server: pip install uvicorn "anarchybots[webhook]"'
+            'error: real mode needs a server: pip install uvicorn "AnarchyBots[webhook]"'
         ) from None
     will = f"serve POST /hook on {args.host}:{args.port} and answer !ping / !echo"
     async with open_async(args, will=will) as session:

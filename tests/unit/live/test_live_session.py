@@ -219,7 +219,7 @@ async def test_missing_rtc_dependency_fails_before_any_request(clock: FakeClock)
 
     api = MockLiveAPI()
     session = LiveRoomSession("bot", THREAD, api, no_livekit, clock=clock)
-    with pytest.raises(MissingDependencyError, match=r"anarchybots\[live\]"):
+    with pytest.raises(MissingDependencyError, match=r"AnarchyBots\[live\]"):
         await session.join()
     assert api.calls == []  # no grant, no room slot consumed
     assert session.state is S.FAILED

@@ -7,6 +7,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-15
+
+### Changed
+
+- The package is shown as **AnarchyBots** (install with `pip install AnarchyBots`; pip ignores letter case). The import
+  name is still `AnarchyBot`. No code changes.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added

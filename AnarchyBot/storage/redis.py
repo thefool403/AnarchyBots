@@ -1,4 +1,4 @@
-"""Redis storage (optional extra: ``pip install "anarchybots[redis]"``).
+"""Redis storage (optional extra: ``pip install "AnarchyBots[redis]"``).
 
 * Keys: ``{namespace}:{<bot_id>}:<kind>[:<name>]``. The braces are a Redis *hash tag*, so every key
   of one bot lives in the same cluster slot and multi-key Lua scripts stay atomic. ``bot_id`` and

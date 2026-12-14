@@ -88,7 +88,7 @@ _MAX_CHAIN: Final = 8
 
 def default_user_agent() -> str:
     py = f"python/{sys.version_info.major}.{sys.version_info.minor}"
-    return f"anarchybots/{__version__} (unofficial; {py})"
+    return f"AnarchyBots/{__version__} (unofficial; {py})"
 
 
 @dataclass(frozen=True, slots=True)

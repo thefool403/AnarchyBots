@@ -17,7 +17,7 @@ categories (``webhook``, ``events``, ``api``) on or off, ``test`` sends a ping t
 device, ``status`` shows counters and ``quit`` stops everything. The command line version is
 ``anarchy-bot serve`` (see ``docs/ngrok.md``).
 
-Requires ``pip install "anarchybots[serve]"`` (Starlette + uvicorn), plus ``[ngrok]`` for the tunnel.
+Requires ``pip install "AnarchyBots[serve]"`` (Starlette + uvicorn), plus ``[ngrok]`` for the tunnel.
 Privacy: chat text is never printed unless ``show_content=True``; secrets are scrubbed from every line.
 """
 

@@ -142,7 +142,7 @@ async with (
 ## Several workers of the same bot (distributed)
 
 Workers that run the **same bot** (for example behind a queue) must share its buckets, otherwise each worker spends the
-whole quota. Use the Redis backend (`pip install "anarchybots[redis]"`); reservations are one atomic Lua script, so
+whole quota. Use the Redis backend (`pip install "AnarchyBots[redis]"`); reservations are one atomic Lua script, so
 concurrent workers cannot over-spend:
 
 ```python

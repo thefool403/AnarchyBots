@@ -270,7 +270,7 @@ def test_missing_framework_gives_an_actionable_error(
     with pytest.raises(MissingDependencyError) as info:
         importlib.import_module(module)
     message = str(info.value)
-    assert f'pip install "anarchybots[{extra}]"' in message or f"[{extra}]" in message
+    assert f'pip install "AnarchyBots[{extra}]"' in message or f"[{extra}]" in message
     assert blocked in message
 
 

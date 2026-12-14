@@ -197,7 +197,7 @@ def test_missing_redis_package_gives_an_actionable_error(monkeypatch) -> None:
     st = RedisStorage("redis://localhost:6379/0")
     with pytest.raises(MissingDependencyError) as exc:
         st.cursors.get_sync(BOT)
-    assert "anarchybots[redis]" in str(exc.value)
+    assert "AnarchyBots[redis]" in str(exc.value)
 
 
 # --------------------------------------------------------------------------- failures

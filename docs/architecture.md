@@ -25,7 +25,7 @@ disagree, the upstream docs win and this file is wrong.
    headers and proxy credentials are redacted from repr/str/logs/exceptions/metrics.
 7. **Optional dependencies stay optional.** `import AnarchyBot` must work with only `httpx` and
    `pydantic` installed. Optional features import lazily and raise `MissingDependencyError`
-   (message contains the exact `pip install "anarchybots[extra]"` command).
+   (message contains the exact `pip install "AnarchyBots[extra]"` command).
 
 ## 2. Layering
 

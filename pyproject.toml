@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "anarchybots"
+name = "AnarchyBots"
 dynamic = ["version"]
 description = "Unofficial, asynchronous-first Python SDK for the Anarchy Bot API v1 (not affiliated with or endorsed by Anarchy)."
 readme = "README.md"

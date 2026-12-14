@@ -453,7 +453,7 @@ def test_missing_socksio_names_the_extra_and_leaks_nothing(
     with pytest.raises(MissingDependencyError) as info:
         build(token=rig.token, config=config)
     assert info.value.extra == "socks"
-    assert 'pip install "anarchybots[socks]"' in str(info.value)
+    assert 'pip install "AnarchyBots[socks]"' in str(info.value)
     assert _leaks(_error_text(info.value)) == []
 
 

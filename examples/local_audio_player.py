@@ -24,7 +24,7 @@ What it shows
 Run
 ---
     python examples/local_audio_player.py --demo     # generates three tiny WAV files; mock audio connection
-    pip install "anarchybots[live]"
+    pip install "AnarchyBots[live]"
     ANARCHY_BOT_TOKEN=anb_... python examples/local_audio_player.py --room-id 48213 \\
         --base-dir ./music --yes       # every .wav (or any file FFmpeg can read) in ./music becomes a name
 

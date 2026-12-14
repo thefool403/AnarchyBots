@@ -8,7 +8,7 @@ While it runs, type in the same window:  help | url | test | status | logs off |
 
 Run (zero setup, no network, no ngrok - a stand-in tunnel is used):   python examples/ngrok_webhook_bot.py --demo
 Run for real:
-    pip install "anarchybots[ngrok]"
+    pip install "AnarchyBots[ngrok]"
     ANARCHY_BOT_TOKEN=anb_...  ANARCHY_WEBHOOK_SECRET=...  NGROK_AUTHTOKEN=...  \\
         python examples/ngrok_webhook_bot.py --thread-id 48213
     (set the three variables first; on Windows PowerShell:  $env:NGROK_AUTHTOKEN = "..." )

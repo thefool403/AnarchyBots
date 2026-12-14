@@ -165,7 +165,7 @@ class MissingDependencyError(ConfigurationError):
             pkg = package or extra or "an optional dependency"
             message = f"{pkg!r} is required for this feature."
             if extra:
-                message += f' Install it with: pip install "anarchybots[{extra}]"'
+                message += f' Install it with: pip install "AnarchyBots[{extra}]"'
         super().__init__(message, bot_id=bot_id)
         self.extra = extra
         self.package = package

@@ -23,7 +23,7 @@ licences for whatever it plays**; Anarchy does not download, store or relay audi
 ## Installation
 
 ```bash
-pip install "anarchybots[live]"        # adds LiveKit (module: livekit.rtc)
+pip install "AnarchyBots[live]"        # adds LiveKit (module: livekit.rtc)
 ```
 
 * The core REST client works **without** the extra. `import AnarchyBot.live` never imports LiveKit; only

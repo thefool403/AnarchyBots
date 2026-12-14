@@ -34,11 +34,11 @@ those end up in your shell history.
 ### 1. Install
 
 ```bash
-pip install "anarchybots[ngrok]"
+pip install "AnarchyBots[ngrok]"
 ```
 
 This adds Starlette and uvicorn (the local server) and pyngrok (starts ngrok). If you bring your own public
-URL and do not want ngrok, `pip install "anarchybots[serve]"` is enough.
+URL and do not want ngrok, `pip install "AnarchyBots[serve]"` is enough.
 
 ### 2. Set the three secrets (same window you will run it in)
 
@@ -66,7 +66,7 @@ You will see the checklist and your public URL:
 Starting ngrok (the first run downloads it; this can take a minute)...
 
 ================================================================
- Anarchy Bot SDK 0.3.0 - webhook server
+ Anarchy Bot SDK 0.3.1 - webhook server
 ================================================================
 SETUP CHECKLIST
   [ok] Bot token and webhook secret loaded (never printed)
@@ -203,7 +203,7 @@ webhooks and events are logged. Delivery is at-least-once, so keep handlers idem
 
 ## Using it on a phone
 
-* **Android:** install [Termux](https://termux.dev), then `pkg install python`, `pip install "anarchybots[ngrok]"`
+* **Android:** install [Termux](https://termux.dev), then `pkg install python`, `pip install "AnarchyBots[ngrok]"`
   and follow the steps above. Keep the screen/CPU awake (Termux notification > *Acquire wakelock*) and exempt
   Termux from battery optimisation, or Android will freeze the bot. If ngrok will not start on your phone,
   install an ngrok build that works there and pass its path with `--ngrok-bin`.
@@ -255,7 +255,7 @@ webhooks and events are logged. Delivery is at-least-once, so keep handlers idem
 | `401 rejected reason=bad_signature` | the webhook secret here differs from the one in the app: rotate it and set the new value |
 | `401 rejected reason=stale_timestamp` | the device clock is wrong: turn on automatic date and time |
 | nothing appears when someone writes to the bot | polling is on, not the webhook: save the URL in the app (step 4); check the bot is in that chat |
-| `ModuleNotFoundError` / `MissingDependencyError` | install the extra: `pip install "anarchybots[ngrok]"` |
+| `ModuleNotFoundError` / `MissingDependencyError` | install the extra: `pip install "AnarchyBots[ngrok]"` |
 
 Run `anarchy-bot doctor` to see which optional parts are installed, and `anarchy-bot webhook-failures` for
 deliveries Anarchy could not make in the last 24 hours.

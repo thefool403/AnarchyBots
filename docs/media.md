@@ -59,6 +59,6 @@ The cache is per client, bounded and expiring; it is **off** by default.
 
 ## Resizing (optional)
 
-Images over 512 KB are rejected, not silently shrunk. With the `media` extra (`pip install "anarchybots[media]"`,
+Images over 512 KB are rejected, not silently shrunk. With the `media` extra (`pip install "AnarchyBots[media]"`,
 Pillow) `AnarchyBot.media.fit_image(data, max_bytes=...)` resizes or converts with decompression-bomb protection
 before you upload. Pillow is only imported when you call it.

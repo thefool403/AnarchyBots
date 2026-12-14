@@ -278,5 +278,5 @@ def test_the_built_in_name_and_link_match_the_package_metadata() -> None:
     project = tomllib.loads(
         (Path(__file__).parents[3] / "pyproject.toml").read_text(encoding="utf-8")
     )["project"]
-    assert project["name"] == u.PACKAGE
+    assert project["name"].lower() == u.PACKAGE
     assert project["urls"]["Discord"] == u.DISCORD_URL

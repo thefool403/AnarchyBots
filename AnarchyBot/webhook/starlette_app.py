@@ -1,4 +1,4 @@
-"""Starlette integration (ASGI). Requires ``pip install "anarchybots[webhook]"``.
+"""Starlette integration (ASGI). Requires ``pip install "AnarchyBots[webhook]"``.
 
 >>> from AnarchyBot.webhook.starlette_app import create_webhook_app
 >>> app = create_webhook_app(router)          # POST /webhooks/{route}

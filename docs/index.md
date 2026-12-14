@@ -1,7 +1,7 @@
-# anarchybots
+# AnarchyBots
 
 !!! warning "Unofficial SDK"
-    `anarchybots` is a community project. It is **not affiliated with, endorsed by or supported by Anarchy**. The official
+    `AnarchyBots` is a community project. It is **not affiliated with, endorsed by or supported by Anarchy**. The official
     reference is <https://api.anarchyapps.org/developers/bots> and always takes precedence over this documentation.
 
 An asynchronous-first, fully typed Python SDK for the **Anarchy Bot API v1**: send messages with buttons, photos and rich cards,
