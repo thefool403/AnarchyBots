@@ -23,7 +23,7 @@ disagree, the upstream docs win and this file is wrong.
 5. **Forward compatible.** Unknown fields, event types and error causes never crash the SDK.
 6. **Secrets never leak.** Tokens, webhook secrets, signatures, LiveKit grants, `Authorization`
    headers and proxy credentials are redacted from repr/str/logs/exceptions/metrics.
-7. **Optional dependencies stay optional.** `import AnarchyBot` must work with only `httpx` and
+7. **Optional dependencies stay optional.** `import AnarchyBots` must work with only `httpx` and
    `pydantic` installed. Optional features import lazily and raise `MissingDependencyError`
    (message contains the exact `pip install "AnarchyBots[extra]"` command).
 
@@ -60,7 +60,7 @@ only under `TYPE_CHECKING` or via an injected object, except `multibot/` and `cl
 | multibot | `multibot/*` |
 | observability | `observability/*` |
 | cli | `cli/*` |
-| project | `AnarchyBot/__init__.py`, `pyproject.toml`, CI, `README.md`, `CHANGELOG.md`, `docs/architecture.md` (shared), `mkdocs.yml` |
+| project | `AnarchyBots/__init__.py`, `pyproject.toml`, CI, `README.md`, `CHANGELOG.md`, `docs/architecture.md` (shared), `mkdocs.yml` |
 
 Tests live in `tests/<kind>/...` named after the module they test (`tests/unit/rate_limits/test_*.py`
 etc.). **Every directory under `tests/` that contains tests must NOT have an `__init__.py`**
@@ -69,7 +69,7 @@ prefix with the area, e.g. `test_ratelimit_bucket.py`).
 
 ## 4. Frozen interfaces
 
-### 4.1 `AnarchyBot.exceptions` (K1)
+### 4.1 `AnarchyBots.exceptions` (K1)
 
 ```
 AnarchyError(Exception)                      # .message ; str() is always secret-redacted
@@ -124,7 +124,7 @@ AnarchyError(Exception)                      # .message ; str() is always secret
   caller's job (`ProtocolError`), but `error_from_response` tolerates `body=None`.
 * Code branching on errors must use `cause` / class, never `anarchy_status` (it repeats across causes).
 
-### 4.2 `AnarchyBot.constants` (K1)
+### 4.2 `AnarchyBots.constants` (K1)
 
 `DEFAULT_BASE_URL = "https://api.anarchyapps.org"`, `API_PREFIX = "/bot-api/v1"`, `API_VERSION = "v1"`,
 header-name constants (`HEADER_AUTHORIZATION`, `HEADER_IDEMPOTENCY_KEY`, `HEADER_IDEMPOTENT_REPLAYED`,
@@ -145,7 +145,7 @@ constants, role constants (`ROLE_AGENT=100`, `ROLE_LEADER=101`, `ROLE_CURATOR=10
 `FAILURES_PAGE_MAX=50`, `FAILURES_PAGE_DEFAULT=20`, `ROOMS_MAX=3`, `KICK_COOLDOWN_S=1800`, `LIVE_GRANT_TTL_S=60`,
 `ROOM_EVENT_BURST=20`, `ROOM_EVENT_RATE_PER_S=1`, `BOTS_PER_ACCOUNT=3`, `BOTS_PER_CHAT=5`, `V1_SUNSET_DAYS=90`).
 
-### 4.3 `AnarchyBot.utils` (K1)
+### 4.3 `AnarchyBots.utils` (K1)
 
 * `utils.sentinel`: `UNSET` (singleton of class `_Unset`, falsy, `repr == "UNSET"`, survives copy/pickle),
   `Omittable = T | _Unset`, `is_set(x)`. **`UNSET` means "omit the key"; `None` means "send JSON null".**
@@ -166,7 +166,7 @@ constants, role constants (`ROLE_AGENT=100`, `ROLE_LEADER=101`, `ROLE_CURATOR=10
 * `utils.optional`: `require(module: str, *, extra: str, package: str | None = None) -> ModuleType` raising
   `MissingDependencyError`.
 
-### 4.4 `AnarchyBot.config` and `AnarchyBot.auth` (K2)
+### 4.4 `AnarchyBots.config` and `AnarchyBots.auth` (K2)
 
 All config classes are **frozen pydantic v2 models** (`extra="forbid"`, `validate_assignment` irrelevant because frozen),
 every field has a documented default; `model_copy(update=…)` is the way to derive variants.
@@ -193,7 +193,7 @@ class EventConfig:     wait=25 limit=50 types: tuple[str,...]=() idle_pause_min=
                        ordered_per_thread=True dedup_capacity=10_000 dedup_ttl=86_400.0
                        ack: "after_handle"|"on_enqueue"="after_handle" handler_timeout: float|None=60.0
 class WebhookConfig:   tolerance_seconds=300 max_body_bytes=262_144 secrets: tuple[SecretStr,...]=() require_https_proxy_header=False
-class LoggingConfig:   level="WARNING" logger_name="AnarchyBot" log_content=False
+class LoggingConfig:   level="WARNING" logger_name="AnarchyBots" log_content=False
 class LiveConfig:      max_rooms=3 grant_safety_margin=10.0 ready_timeout=30.0 ffmpeg_path: str|None=None sample_rate=48000 channels=1 frame_ms=20
 class StorageConfig:   backend: "memory"|"sqlite"|"redis"="memory" namespace_prefix="anarchy" sqlite_path: str|None=None redis_url: SecretStr|None=None
 class ClientConfig:    http network retry rate_limit events webhook logging live storage   (all default-constructed)
@@ -208,7 +208,7 @@ control chars** → `ConfigurationError`; the `anb_` prefix is *not* enforced, `
 `EnvCredentialProvider(var="ANARCHY_BOT_TOKEN", environ=None)` (**opt-in only**), `CallableCredentialProvider(fn)`,
 `authorization_header(token) -> str` (`"Bot <token>"`). Credentials are **never** read from env implicitly.
 
-### 4.5 Rate limiting (R) — `AnarchyBot.rate_limits`
+### 4.5 Rate limiting (R) — `AnarchyBots.rate_limits`
 
 * `rules.py`: `RateLimitRule(name, burst, refill_interval, window_cap, window_seconds, routes)` (frozen);
   `DEFAULT_RULES: Mapping[str, RateLimitRule]` = the 11 upstream rules (`bot-api-ip`, `bot-read`, `bot-events`,
@@ -234,7 +234,7 @@ control chars** → `ConfigurationError`; the `anb_` prefix is *not* enforced, `
 * `IPCoordinator`: explicit object holding the `bot-api-ip` bucket, shared by passing the same instance to several limiters
   (`MultiBotManager` does this). Default: each client gets a private one. Never a module-level singleton.
 
-### 4.6 Transport and retry (T) — `AnarchyBot.transport`, `AnarchyBot.retry`
+### 4.6 Transport and retry (T) — `AnarchyBots.transport`, `AnarchyBots.retry`
 
 ```python
 @dataclass(frozen=True, slots=True)
@@ -293,7 +293,7 @@ class ApiResponse:
   `DeliveryUncertainError` (chained to the original). Never retry beyond `max_attempts`/`max_elapsed`; `Retry-After` has precedence
   over computed backoff but is capped by `RetryConfig.max_retry_after` (above the cap → raise, do not sleep).
 
-### 4.7 Models (M) — `AnarchyBot.models`
+### 4.7 Models (M) — `AnarchyBots.models`
 
 Pydantic v2, base `AnarchyModel` (`populate_by_name=True`, camelCase aliases via a generator, `extra="allow"`, unknown fields kept in
 `model_extra`; `.extras` property; `.to_wire()` → camelCase dict with `exclude_unset=True`-semantics for request models). IDs stay `str`.
@@ -304,10 +304,10 @@ Required public names: `ApiEnvelope`, `BotKind`, `EventsMode`, `BotInfo`, `BotId
 `EmbedAuthor`, `EmbedFooter`, `EmbedField`, `MediaUpload`, `TestDelivery`/`DeliveryResult`, `WebhookFailure`, `WebhookFailures`, `LiveRoom`,
 `LiveGrant` (secret-bearing: `token` hidden from repr, `expires_at` derived at parse time from `LIVE_GRANT_TTL_S`), `CommandInfo`.
 `Button`/`Embed` are **both validated builders and wire models** (`Button(id="pause", label="Pause")`, `Embed(title=…).set_description(…).add_field(…).set_footer(…)`;
-immutable-style: setters return a *new* validated object). Validation raises `AnarchyBot.exceptions.ValidationError` with `.field` like `embed.fields.2.value`.
+immutable-style: setters return a *new* validated object). Validation raises `AnarchyBots.exceptions.ValidationError` with `.field` like `embed.fields.2.value`.
 Validate *every* upstream limit (see `constants.Limits`), `https`-only embed `url`, `#RRGGBB` colors, button-id charset, ≥1 of title/description/field/image.
 
-### 4.8 Events (E) — `AnarchyBot.events`
+### 4.8 Events (E) — `AnarchyBots.events`
 
 `Event` base (fields `type`, `event_id`, `event_time`, `bot_id`, `thread_id: str|None`, `ndc_id: int|None`), one class per upstream type
 (`MessageEvent`, `MessageEditedEvent`, `MessageDeletedEvent`, `InteractionEvent`, `RoomJoinEvent`, `RoomLeaveEvent`, `RoomSpeakerEvent`,
@@ -336,14 +336,14 @@ Resource method names (frozen):
 `events.test()`; `webhooks.failures(limit=None)`, `webhooks.test()`, `webhooks.health()`; `live.list_rooms()`, `live.join(thread_id)`, `live.leave(thread_id)`.
 Media `source` = `bytes | bytearray | memoryview | os.PathLike | str (path) | BinaryIO`.
 
-### 4.10 Storage protocols (ST) — `AnarchyBot.storage`
+### 4.10 Storage protocols (ST) — `AnarchyBots.storage`
 
 `CursorStore` (`get(bot_id) -> str|None`, `set(bot_id, cursor)`, `delete(bot_id)`), `DedupStore` (`seen(bot_id, event_id) -> bool` atomic
 check-and-mark with TTL), `RuntimeStateStore` (small key/value per bot), `EventQueue` (durable queue adapter used by webhook receivers:
 `put(bot_id, event_json) -> None` must raise on failure, `get/ack`), each with **async and sync** variants, keys always namespaced by *verified bot id*.
 Implementations: `MemoryStorage`, `SqliteCursorStore` (+ dedup), `RedisStorage` (lazy import). Rate-limit backends are owned by R.
 
-### 4.11 Testing helpers (TS) — `AnarchyBot.testing`
+### 4.11 Testing helpers (TS) — `AnarchyBots.testing`
 
 `FakeAnarchyServer` – an in-process fake of **every** documented endpoint (stateful: bots, threads, messages, queue/cursors, idempotency
 cache with 10-minute TTL, rate-limit emulation optional, webhook delivery signer) exposed as an `httpx.MockTransport`/ASGI app so both clients can be
@@ -363,7 +363,7 @@ supports REST plus `events.poll()/stream()` iteration.
 * Python ≥ 3.11 syntax only (no 3.12+ only features like PEP 695 `type` statements, no `typing.override` without fallback).
 * Fully typed, `mypy --strict` and `pyright` strict clean for your own files; docstrings on every public symbol (Google style, with upstream
   endpoint links where relevant); `__all__` in every package `__init__`.
-* No `print` outside CLI/examples; use `logging.getLogger("AnarchyBot.<area>")`, never configure global logging.
+* No `print` outside CLI/examples; use `logging.getLogger("AnarchyBots.<area>")`, never configure global logging.
 * No `eval/exec/pickle/shell=True`; no network access in tests (use `httpx.MockTransport`/respx/`FakeAnarchyServer`).
 * Tests: pytest + pytest-asyncio (auto mode), Hypothesis where the spec calls for it, deterministic (inject `FakeClock`), no sleeping > 50 ms in unit tests,
   every public function and error path covered; target ≥ 95 % line+branch coverage of your modules.

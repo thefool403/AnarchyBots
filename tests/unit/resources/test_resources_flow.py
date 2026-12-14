@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.resources._flow import Flow, drive_async, drive_sync
+from AnarchyBots.resources._flow import Flow, drive_async, drive_sync
 
 
 def _flow_returning(value: int) -> Flow[int]:

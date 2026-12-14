@@ -11,9 +11,9 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-import AnarchyBot.live.ffmpeg as ffmpeg_module
-from AnarchyBot.exceptions import MissingDependencyError
-from AnarchyBot.live import (
+import AnarchyBots.live.ffmpeg as ffmpeg_module
+from AnarchyBots.exceptions import MissingDependencyError
+from AnarchyBots.live import (
     AudioSourceError,
     FFmpegError,
     FFmpegNotFoundError,
@@ -21,8 +21,8 @@ from AnarchyBot.live import (
     build_ffmpeg_args,
     find_ffmpeg,
 )
-from AnarchyBot.live.errors import AudioFormatError
-from AnarchyBot.live.ffmpeg import safe_child_env
+from AnarchyBots.live.errors import AudioFormatError
+from AnarchyBots.live.ffmpeg import safe_child_env
 
 if TYPE_CHECKING:
     from pathlib import Path

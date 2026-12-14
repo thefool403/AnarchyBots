@@ -6,10 +6,10 @@ import threading
 
 import pytest
 
-from AnarchyBot.config import CircuitBreakerConfig
-from AnarchyBot.exceptions import CircuitOpenError, NetworkError
-from AnarchyBot.retry import CircuitBreaker
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.config import CircuitBreakerConfig
+from AnarchyBots.exceptions import CircuitOpenError, NetworkError
+from AnarchyBots.retry import CircuitBreaker
+from AnarchyBots.testing.clock import FakeClock
 
 
 def breaker(**kw):

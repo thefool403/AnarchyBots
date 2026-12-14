@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from AnarchyBot import constants as c
-from AnarchyBot.constants import ERROR_TABLE, EVENT_TYPES, Limits, limits_as_dict
+from AnarchyBots import constants as c
+from AnarchyBots.constants import ERROR_TABLE, EVENT_TYPES, Limits, limits_as_dict
 
 # Upstream "Limits" table (retrieved 2026-12-01), value in the unit noted next to it.
 UPSTREAM_LIMITS = {

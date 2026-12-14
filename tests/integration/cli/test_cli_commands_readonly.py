@@ -202,7 +202,7 @@ class TestDoctor:
     ) -> None:
         import httpx
 
-        from AnarchyBot.utils.time import utcnow
+        from AnarchyBots.utils.time import utcnow
 
         real = world.server.sync_transport()
 
@@ -239,7 +239,7 @@ class TestDoctor:
     def test_large_skew_fails_for_webhook_bots(self, world: World) -> None:
         import httpx
 
-        from AnarchyBot.utils.time import utcnow
+        from AnarchyBots.utils.time import utcnow
 
         world.server.set_webhook(world.bot, "https://hooks.example.org/h")
         real = world.server.sync_transport()

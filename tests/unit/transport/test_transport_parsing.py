@@ -11,8 +11,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from AnarchyBot.transport.errors import classify_exception
-from AnarchyBot.transport.parsing import is_json_content_type, parse_retry_after, split_envelope
+from AnarchyBots.transport.errors import classify_exception
+from AnarchyBots.transport.parsing import is_json_content_type, parse_retry_after, split_envelope
 
 
 @pytest.mark.parametrize(

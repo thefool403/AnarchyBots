@@ -12,16 +12,16 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from pydantic import BaseModel, ConfigDict
 
-from AnarchyBot.constants import IDEMPOTENCY_KEY_RE
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.utils.ids import (
+from AnarchyBots.constants import IDEMPOTENCY_KEY_RE
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.utils.ids import (
     new_idempotency_key,
     normalize_numeric_id,
     normalize_uuid,
     path_segment,
     validate_idempotency_key,
 )
-from AnarchyBot.utils.sentinel import UNSET, Omittable, _Unset, is_set
+from AnarchyBots.utils.sentinel import UNSET, Omittable, _Unset, is_set
 
 
 # --------------------------------------------------------------------------- UNSET

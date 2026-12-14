@@ -5,11 +5,11 @@ from __future__ import annotations
 import pytest
 from wh_support import NOW, VECTORS, Vector  # put on sys.path by conftest.py
 
-from AnarchyBot.exceptions import WebhookVerificationError
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID
-from AnarchyBot.testing.signing import reference_verify
-from AnarchyBot.webhook import FAILURE_REASONS, VerifiedDelivery, WebhookVerifier
+from AnarchyBots.exceptions import WebhookVerificationError
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID
+from AnarchyBots.testing.signing import reference_verify
+from AnarchyBots.webhook import FAILURE_REASONS, VerifiedDelivery, WebhookVerifier
 
 IDS = [v.name for v in VECTORS]
 

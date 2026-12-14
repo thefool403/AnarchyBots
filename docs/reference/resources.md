@@ -34,18 +34,18 @@ window is closed) are marked as such in their docstrings; see [Native vs SDK](..
 
 ## Resource classes
 
-::: AnarchyBot.resources.profile
+::: AnarchyBots.resources.profile
 
-::: AnarchyBot.resources.messages
+::: AnarchyBots.resources.messages
 
-::: AnarchyBot.resources.threads
+::: AnarchyBots.resources.threads
 
-::: AnarchyBot.resources.media
+::: AnarchyBots.resources.media
 
-::: AnarchyBot.resources.events
+::: AnarchyBots.resources.events
 
-::: AnarchyBot.resources.webhooks
+::: AnarchyBots.resources.webhooks
 
-::: AnarchyBot.resources.live
+::: AnarchyBots.resources.live
 
-::: AnarchyBot.resources.results
+::: AnarchyBots.resources.results

@@ -63,7 +63,7 @@ all = [
 ]
 
 [project.scripts]
-anarchy-bot = "AnarchyBot.cli:main"
+anarchy-bot = "AnarchyBots.cli:main"
 
 [project.urls]
 Homepage = "https://anarchybots.com"
@@ -118,14 +118,14 @@ docs = [
 ]
 
 [tool.hatch.version]
-path = "AnarchyBot/_version.py"
+path = "AnarchyBots/_version.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["AnarchyBot"]
+packages = ["AnarchyBots"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "/AnarchyBot",
+    "/AnarchyBots",
     "/tests",
     "/contracts",
     "/docs",
@@ -164,7 +164,7 @@ filterwarnings = [
 
 # --------------------------------------------------------------------------- coverage
 [tool.coverage.run]
-source = ["AnarchyBot"]
+source = ["AnarchyBots"]
 branch = true
 parallel = true
 relative_files = true
@@ -201,21 +201,21 @@ ignore = [
     "ISC001",
     "E501",     # `ruff format` owns code line length; docstring/comment wrapping is not enforced
     "PLC0415",  # lazy imports are how optional dependencies are kept optional
-    "N999",     # the import package is deliberately named `AnarchyBot` (mixed case)
+    "N999",     # the import package is deliberately named `AnarchyBots` (mixed case)
 ]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106", "S311", "PLR", "ARG", "T20", "TRY", "SIM117", "N802", "PT011"]
 "examples/**" = ["T20", "S101", "S105", "S106", "S311", "TRY", "TC001", "TC002", "TC003", "PT018"]
 "scripts/**" = ["T20", "S", "TRY"]
-"AnarchyBot/cli/**" = ["T20"]
-"AnarchyBot/testing/**" = ["S101", "S311"]
+"AnarchyBots/cli/**" = ["T20"]
+"AnarchyBots/testing/**" = ["S101", "S311"]
 
 [tool.ruff.lint.flake8-type-checking]
 runtime-evaluated-base-classes = ["pydantic.BaseModel"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["AnarchyBot"]
+known-first-party = ["AnarchyBots"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -224,7 +224,7 @@ quote-style = "double"
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["AnarchyBot"]
+files = ["AnarchyBots"]
 plugins = ["pydantic.mypy"]
 warn_unreachable = true
 enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
@@ -240,7 +240,7 @@ warn_required_dynamic_aliases = true
 
 # --------------------------------------------------------------------------- pyright
 [tool.pyright]
-include = ["AnarchyBot"]
+include = ["AnarchyBots"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
 reportMissingTypeStubs = false

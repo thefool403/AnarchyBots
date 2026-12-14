@@ -8,11 +8,11 @@ import asyncio
 import pytest
 from wh_support import NOW, OTHER_BOT_ID, OTHER_SECRET, SECRET, build_delivery
 
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID
-from AnarchyBot.webhook import (
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID
+from AnarchyBots.webhook import (
     BotWebhookConfig,
     WebhookResult,
     WebhookRouter,
@@ -133,7 +133,7 @@ async def test_routes_can_be_removed_and_added_while_serving(
 async def test_prebuilt_receivers_can_be_mounted(
     router: WebhookRouter, storage: MemoryStorage, clock: FakeClock
 ) -> None:
-    from AnarchyBot.webhook import WebhookReceiver, WebhookVerifier
+    from AnarchyBots.webhook import WebhookReceiver, WebhookVerifier
 
     custom = WebhookReceiver(
         WebhookVerifier(["custom-secret"], clock=clock),

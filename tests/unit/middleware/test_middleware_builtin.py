@@ -9,8 +9,8 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.events import parse_event
-from AnarchyBot.middleware import (
+from AnarchyBots.events import parse_event
+from AnarchyBots.middleware import (
     ErrorMiddleware,
     LoggingMiddleware,
     MetricsMiddleware,
@@ -23,10 +23,10 @@ from AnarchyBot.middleware import (
     TimingMiddleware,
     describe_subject,
 )
-from AnarchyBot.observability import InMemoryMetrics
-from AnarchyBot.observability.metrics import EVENT_DURATION, EVENTS_PROCESSED, HANDLER_FAILURES
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.transport.spec import RequestSpec
+from AnarchyBots.observability import InMemoryMetrics
+from AnarchyBots.observability.metrics import EVENT_DURATION, EVENTS_PROCESSED, HANDLER_FAILURES
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.transport.spec import RequestSpec
 
 BOT_ID = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 
@@ -103,14 +103,14 @@ class TestDescribe:
 class TestLogging:
     async def test_logs_success_without_content(self, caplog: pytest.LogCaptureFixture) -> None:
         mw = LoggingMiddleware(clock=FakeClock())
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot.middleware"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots.middleware"):
             assert await MiddlewareStack([mw]).bind(ok)(message_event()) == "done"
         assert "event message ok in" in caplog.text
         assert "private text" not in caplog.text
 
     async def test_failure_logs_only_the_type(self, caplog: pytest.LogCaptureFixture) -> None:
         mw = LoggingMiddleware()
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot.middleware"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots.middleware"):
             with pytest.raises(RuntimeError):
                 await MiddlewareStack([mw]).bind(boom)(command_ctx())
         assert "command mod warn failed" in caplog.text
@@ -119,7 +119,7 @@ class TestLogging:
 
     async def test_message_only_when_asked(self, caplog: pytest.LogCaptureFixture) -> None:
         mw = LoggingMiddleware(include_error_message=True)
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot.middleware"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots.middleware"):
             with pytest.raises(RuntimeError):
                 await MiddlewareStack([mw]).bind(boom)(command_ctx())
         assert "private chat text in error" in caplog.text
@@ -130,13 +130,13 @@ class TestLogging:
         async def cancelled(subject: Any) -> None:
             raise asyncio.CancelledError
 
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot.middleware"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots.middleware"):
             with pytest.raises(asyncio.CancelledError):
                 await MiddlewareStack([LoggingMiddleware()]).bind(cancelled)(command_ctx())
         assert "cancelled" in caplog.text
 
     async def test_costs_nothing_when_logging_is_off(self) -> None:
-        logger = logging.getLogger("AnarchyBot.test_off")
+        logger = logging.getLogger("AnarchyBots.test_off")
         logger.setLevel(logging.CRITICAL)
         mw = LoggingMiddleware(logger)
         assert await MiddlewareStack([mw]).bind(ok)(object()) == "done"
@@ -180,7 +180,7 @@ class TestTiming:
         def broken(info: SubjectInfo, secs: float, outcome: str) -> None:
             raise RuntimeError("metrics backend down")
 
-        with caplog.at_level(logging.WARNING, logger="AnarchyBot.middleware"):
+        with caplog.at_level(logging.WARNING, logger="AnarchyBots.middleware"):
             assert (
                 await MiddlewareStack([TimingMiddleware(broken)]).bind(ok)(request_spec()) == "done"
             )
@@ -232,7 +232,7 @@ class TestMetrics:
         assert metrics.series_count == 0
 
     async def test_disabled_recorder_costs_nothing(self) -> None:
-        from AnarchyBot.observability import NullMetrics
+        from AnarchyBots.observability import NullMetrics
 
         assert (
             await MiddlewareStack([MetricsMiddleware(NullMetrics())]).bind(ok)(message_event())
@@ -305,7 +305,7 @@ class TestPolicy:
             raise RuntimeError("tenant db unreachable")
 
         mw = PolicyMiddleware(broken)
-        with caplog.at_level(logging.WARNING, logger="AnarchyBot.middleware"):
+        with caplog.at_level(logging.WARNING, logger="AnarchyBots.middleware"):
             with pytest.raises(PolicyDeniedError) as info:
                 await MiddlewareStack([mw]).bind(ok)(message_event())
         assert info.value.reason == "policy check failed"
@@ -345,7 +345,7 @@ class TestErrorMiddleware:
         mw = ErrorMiddleware(
             lambda exc, subject: Suppress("known flaky handler", result="fallback")
         )
-        with caplog.at_level(logging.WARNING, logger="AnarchyBot.middleware"):
+        with caplog.at_level(logging.WARNING, logger="AnarchyBots.middleware"):
             assert await MiddlewareStack([mw]).bind(boom)(message_event()) == "fallback"
         assert "suppressed RuntimeError" in caplog.text
         assert "known flaky handler" in caplog.text
@@ -411,7 +411,7 @@ class TestComposition:
                 PolicyMiddleware(lambda s: False),
             ]
         )
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot.middleware"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots.middleware"):
             assert await stack.bind(ok)(message_event()) is None
         assert "denied" in caplog.text
         assert "suppressed PolicyDeniedError" in caplog.text

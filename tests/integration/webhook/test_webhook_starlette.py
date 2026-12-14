@@ -9,13 +9,13 @@ from typing import Any
 import pytest
 from wh_support import NOW, OTHER_BOT_ID, OTHER_SECRET, SECRET, VECTORS, ASGIClient, build_delivery
 
-from AnarchyBot.config import EventConfig
-from AnarchyBot.events import Event, EventDispatcher
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID
-from AnarchyBot.webhook import WebhookRouter, WebhookWorker
-from AnarchyBot.webhook.starlette_app import create_webhook_app, webhook_routes
+from AnarchyBots.config import EventConfig
+from AnarchyBots.events import Event, EventDispatcher
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID
+from AnarchyBots.webhook import WebhookRouter, WebhookWorker
+from AnarchyBots.webhook.starlette_app import create_webhook_app, webhook_routes
 
 pytestmark = pytest.mark.integration
 
@@ -327,7 +327,7 @@ def test_custom_path_and_validation(router: WebhookRouter) -> None:
 def test_the_resolver_backed_router_works_through_http(
     storage: MemoryStorage, clock: FakeClock
 ) -> None:
-    from AnarchyBot.webhook import BotWebhookConfig
+    from AnarchyBots.webhook import BotWebhookConfig
 
     async def resolver(route: str) -> BotWebhookConfig | None:
         return BotWebhookConfig(SAMPLE_BOT_ID, (SECRET,)) if route == "tenant-route-00001" else None

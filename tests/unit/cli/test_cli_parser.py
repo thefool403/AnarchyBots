@@ -8,10 +8,10 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from AnarchyBot import __version__
-from AnarchyBot.cli import main
-from AnarchyBot.cli._context import find_forbidden_flag
-from AnarchyBot.cli._parser import COMMAND_NAMES, build_parser, parse_arguments, version_text
+from AnarchyBots import __version__
+from AnarchyBots.cli import main
+from AnarchyBots.cli._context import find_forbidden_flag
+from AnarchyBots.cli._parser import COMMAND_NAMES, build_parser, parse_arguments, version_text
 
 
 def parse(*argv: str) -> tuple[int, dict[str, object], str, str]:

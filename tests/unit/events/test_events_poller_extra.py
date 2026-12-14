@@ -12,9 +12,9 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-import AnarchyBot.events.poller as poller_module
-from AnarchyBot.config import EventConfig
-from AnarchyBot.events import (
+import AnarchyBots.events.poller as poller_module
+from AnarchyBots.config import EventConfig
+from AnarchyBots.events import (
     AckHandle,
     Event,
     EventDispatcher,
@@ -25,9 +25,9 @@ from AnarchyBot.events import (
     PollerLeaseLostError,
     QueueSink,
 )
-from AnarchyBot.exceptions import ClosedClientError, ConfigurationError, InvalidCursorError
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.exceptions import ClosedClientError, ConfigurationError, InvalidCursorError
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing.clock import FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
@@ -280,7 +280,7 @@ async def test_internal_guards_report_a_misused_poller() -> None:
 async def test_queue_sink_refuses_events_of_other_bots(events: Any) -> None:
     storage = MemoryStorage()
     sink = QueueSink(storage.queue, BOT)
-    from AnarchyBot.events import AckTracker
+    from AnarchyBots.events import AckTracker
 
     foreign = events.message(bot_id="99999999-9999-4999-8999-999999999999")
     (handle,) = AckTracker().open("c", 1)

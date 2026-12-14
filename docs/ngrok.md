@@ -165,9 +165,9 @@ engine from Python (see `examples/ngrok_webhook_bot.py`):
 
 ```python
 import asyncio, os, sys
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.webhook.serve import ServeConsole, serve_webhook
-from AnarchyBot.webhook.tunnel import NgrokTunnel
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.webhook.serve import ServeConsole, serve_webhook
+from AnarchyBots.webhook.tunnel import NgrokTunnel
 
 console = ServeConsole(
     secrets=[os.environ["ANARCHY_WEBHOOK_SECRET"], os.environ["NGROK_AUTHTOKEN"]]

@@ -14,7 +14,7 @@ Everything on this page about **handling** events (typed events, filters, de-dup
 ## The events
 
 Every event carries `type`, `event_id`, `event_time`, `bot_id` and (except `ping`) `thread_id` and `ndc_id`. All thirteen documented
-types have their own class in `AnarchyBot.events`; anything else becomes an `UnknownEvent` (upstream says new types and fields may
+types have their own class in `AnarchyBots.events`; anything else becomes an `UnknownEvent` (upstream says new types and fields may
 appear: ignore them, and so does the SDK).
 
 | `type` | Class | Who receives it | Notable attributes |
@@ -51,8 +51,8 @@ server.say(thread, user, "hello there")
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.events import MessageEvent, UnknownEvent
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.events import MessageEvent, UnknownEvent
 
 
 async def main() -> None:
@@ -116,7 +116,7 @@ server.say(thread, user, "!ping")
 -->
 ```python
 # doctest: run
-from AnarchyBot import AnarchyClient
+from AnarchyBots import AnarchyClient
 
 with AnarchyClient(token=TOKEN) as bot:
     seen: list[str] = []
@@ -151,9 +151,9 @@ composable predicates (`&`, `|`, `~`):
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.events import by_command, staff_only
-from AnarchyBot.testing.factories import make_event
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.events import by_command, staff_only
+from AnarchyBots.testing.factories import make_event
 
 
 async def main() -> None:
@@ -257,8 +257,8 @@ content by default. If your application keeps any, register a purger; the dispat
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.testing.factories import make_event
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.testing.factories import make_event
 
 
 class Archive:

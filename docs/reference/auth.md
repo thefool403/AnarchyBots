@@ -2,4 +2,4 @@
 
 See [Authentication](../authentication.md).
 
-::: AnarchyBot.auth
+::: AnarchyBots.auth

@@ -10,18 +10,18 @@ import fakeredis
 import fakeredis.aioredis
 import pytest
 
-import AnarchyBot.storage as storage_pkg
-from AnarchyBot.config import StorageConfig
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.storage import (
+import AnarchyBots.storage as storage_pkg
+from AnarchyBots.config import StorageConfig
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.storage import (
     MemoryStorage,
     MessageContentPurger,
     SqliteStorage,
     create_storage,
     new_owner_token,
 )
-from AnarchyBot.storage.redis import RedisStorage
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.storage.redis import RedisStorage
+from AnarchyBots.testing.clock import FakeClock
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -86,10 +86,10 @@ def test_redis_storage_attribute_is_lazy_and_correct() -> None:
 
 def test_importing_the_package_does_not_import_redis() -> None:
     code = (
-        "import sys, AnarchyBot.storage as s\n"
+        "import sys, AnarchyBots.storage as s\n"
         "s.create_storage()\n"
         "assert 'redis' not in sys.modules, 'redis was imported eagerly'\n"
-        "assert 'AnarchyBot.storage.redis' not in sys.modules\n"
+        "assert 'AnarchyBots.storage.redis' not in sys.modules\n"
     )
     result = subprocess.run(  # noqa: S603 - fixed argv, no user input
         [sys.executable, "-I", "-c", code], capture_output=True, text=True, check=False

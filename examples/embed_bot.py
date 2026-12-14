@@ -29,10 +29,10 @@ import zlib
 
 from _demo_support import DemoWorld, main_guard, open_async, parse_demo_args, run_for
 
-from AnarchyBot import AsyncAnarchyClient, Button, Embed
-from AnarchyBot.commands import CommandContext
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.testing import FakeClock
+from AnarchyBots import AsyncAnarchyClient, Button, Embed
+from AnarchyBots.commands import CommandContext
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.testing import FakeClock
 
 
 def make_png(

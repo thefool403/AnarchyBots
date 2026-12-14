@@ -11,8 +11,8 @@ import json
 
 import pytest
 
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.storage import (
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.storage import (
     CursorStore,
     DedupStore,
     EventQueue,

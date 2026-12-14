@@ -9,8 +9,8 @@ from typing import Any
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.observability.logging import StructuredMessage
-from AnarchyBot.observability.redaction import (
+from AnarchyBots.observability.logging import StructuredMessage
+from AnarchyBots.observability.redaction import (
     STANDARD_RECORD_ATTRS,
     is_content_key,
     is_sensitive_key,
@@ -216,7 +216,7 @@ class TestValueWalker:
 
 
 def _record(msg: Any, args: Any = (), *, exc_info: Any = None, **extra: Any) -> logging.LogRecord:
-    rec = logging.LogRecord("AnarchyBot.test", logging.ERROR, __file__, 1, msg, args, exc_info)
+    rec = logging.LogRecord("AnarchyBots.test", logging.ERROR, __file__, 1, msg, args, exc_info)
     for k, v in extra.items():
         setattr(rec, k, v)
     return rec

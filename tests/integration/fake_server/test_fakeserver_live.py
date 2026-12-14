@@ -10,7 +10,7 @@ from typing import Any
 import pytest
 from fakeserver_helpers import Api, err, ok
 
-from AnarchyBot.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeRoom, FakeThread
+from AnarchyBots.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeRoom, FakeThread
 
 pytestmark = pytest.mark.integration
 

@@ -2,4 +2,4 @@
 
 See [Retry and idempotency](../retry-and-idempotency.md).
 
-::: AnarchyBot.retry
+::: AnarchyBots.retry

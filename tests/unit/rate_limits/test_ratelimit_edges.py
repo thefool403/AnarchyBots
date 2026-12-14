@@ -8,16 +8,16 @@ from typing import Any
 import pytest
 from rl_helpers import make_rule, req
 
-from AnarchyBot.config import RateLimitConfig
-from AnarchyBot.exceptions import RateLimitWaitTimeoutError
-from AnarchyBot.rate_limits import (
+from AnarchyBots.config import RateLimitConfig
+from AnarchyBots.exceptions import RateLimitWaitTimeoutError
+from AnarchyBots.rate_limits import (
     IPCoordinator,
     MemoryBackend,
     RateLimiter,
     RedisBackend,
     Reservation,
 )
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.testing.clock import FakeClock
 
 SEND = "POST /threads/:threadId/messages"
 ICON = "PUT /me/icon"
@@ -80,7 +80,7 @@ async def test_failure_to_return_a_reservation_is_logged_not_raised(
         def sleep_sync(self, delay: float) -> None:
             raise RuntimeError("sleep failed")
 
-    caplog.set_level(logging.WARNING, logger="AnarchyBot.rate_limits")
+    caplog.set_level(logging.WARNING, logger="AnarchyBots.rate_limits")
     boom = Boom(start=1000.0)
     rl = RateLimiter(RateLimitConfig(), bot_key="bot-1", clock=boom, backend=FailingRelease())
     for _ in range(3):

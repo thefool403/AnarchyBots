@@ -2,4 +2,4 @@
 
 See [Commands](../commands.md).
 
-::: AnarchyBot.commands
+::: AnarchyBots.commands

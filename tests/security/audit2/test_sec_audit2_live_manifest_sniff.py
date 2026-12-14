@@ -15,8 +15,8 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.live.errors import AudioSourceError
-from AnarchyBot.live.ffmpeg import FFmpegSource
+from AnarchyBots.live.errors import AudioSourceError
+from AnarchyBots.live.ffmpeg import FFmpegSource
 
 if TYPE_CHECKING:
     from pathlib import Path

@@ -12,11 +12,11 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-import AnarchyBot.utils as utils
-from AnarchyBot.exceptions import MissingDependencyError, ProtocolError, ValidationError
-from AnarchyBot.utils.json import dumps_compact, loads_limited
-from AnarchyBot.utils.optional import require
-from AnarchyBot.utils.time import parse_utc, to_wire, utcnow
+import AnarchyBots.utils as utils
+from AnarchyBots.exceptions import MissingDependencyError, ProtocolError, ValidationError
+from AnarchyBots.utils.json import dumps_compact, loads_limited
+from AnarchyBots.utils.optional import require
+from AnarchyBots.utils.time import parse_utc, to_wire, utcnow
 
 
 # --------------------------------------------------------------------------- time
@@ -226,8 +226,8 @@ def _run_python(code: str) -> subprocess.CompletedProcess[str]:
 
 def test_importing_exceptions_first_has_no_import_cycle() -> None:
     code = (
-        "import AnarchyBot.exceptions, AnarchyBot.utils.ids, AnarchyBot.utils.time, "
-        "AnarchyBot.utils.json; print('ok')"
+        "import AnarchyBots.exceptions, AnarchyBots.utils.ids, AnarchyBots.utils.time, "
+        "AnarchyBots.utils.json; print('ok')"
     )
     out = _run_python(code)
     assert out.returncode == 0, out.stderr
@@ -237,13 +237,13 @@ def test_importing_exceptions_first_has_no_import_cycle() -> None:
 @pytest.mark.parametrize(
     "first",
     [
-        "AnarchyBot.utils.ids",
-        "AnarchyBot.utils.json",
-        "AnarchyBot.utils.time",
-        "AnarchyBot.utils.optional",
-        "AnarchyBot.utils",
+        "AnarchyBots.utils.ids",
+        "AnarchyBots.utils.json",
+        "AnarchyBots.utils.time",
+        "AnarchyBots.utils.optional",
+        "AnarchyBots.utils",
     ],
 )
 def test_any_utils_module_can_be_imported_first(first: str) -> None:
-    out = _run_python(f"import {first}; import AnarchyBot.exceptions")
+    out = _run_python(f"import {first}; import AnarchyBots.exceptions")
     assert out.returncode == 0, out.stderr

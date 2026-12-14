@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from AnarchyBot.rate_limits import BucketRequest, RateLimitRule
+from AnarchyBots.rate_limits import BucketRequest, RateLimitRule
 
 if TYPE_CHECKING:
-    from AnarchyBot.rate_limits.rules import Scope
+    from AnarchyBots.rate_limits.rules import Scope
 
 
 def make_rule(

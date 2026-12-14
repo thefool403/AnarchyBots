@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from AnarchyBot.live import GrantExpiredError, GrantLease
-from AnarchyBot.live.mock_adapter import _fresh_grant
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.live import GrantExpiredError, GrantLease
+from AnarchyBots.live.mock_adapter import _fresh_grant
+from AnarchyBots.testing.clock import FakeClock
 
 
 def test_fresh_grant_is_usable_once() -> None:

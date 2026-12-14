@@ -7,7 +7,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.utils.redact import (
+from AnarchyBots.utils.redact import (
     REDACTED,
     SENSITIVE_KEYS,
     preview,

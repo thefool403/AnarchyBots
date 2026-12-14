@@ -13,7 +13,7 @@ The SDK contains a client-side limiter that follows the upstream rules so well-b
 ## The upstream rules
 
 Copied from the [upstream Limits table](https://api.anarchyapps.org/developers/bots#limites) (a test checks this table
-against `AnarchyBot.rate_limits.DEFAULT_RULES`).
+against `AnarchyBots.rate_limits.DEFAULT_RULES`).
 
 | Rule | Burst | Refill | Cap | Scope in the SDK | Routes |
 |---|---|---|---|---|---|
@@ -55,8 +55,8 @@ Practical consequences: `GET /me` is limited (call it at start-up, not in a loop
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.testing import FakeClock
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.testing import FakeClock
 
 clock = FakeClock()  # virtual time, so this demo returns at once instead of waiting 6 s
 
@@ -98,8 +98,8 @@ or to follow an upstream change before a new SDK release.
 
 ```python
 # doctest: run-async
-from AnarchyBot import AsyncAnarchyClient, ClientConfig
-from AnarchyBot.config import RateLimitConfig, RuleOverride
+from AnarchyBots import AsyncAnarchyClient, ClientConfig
+from AnarchyBots.config import RateLimitConfig, RuleOverride
 
 config = ClientConfig(
     rate_limit=RateLimitConfig(
@@ -118,8 +118,8 @@ by the bots that leave through the same address; share one `IPCoordinator`:
 
 ```python
 # doctest: run-async
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.rate_limits import IPCoordinator
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.rate_limits import IPCoordinator
 
 egress = IPCoordinator(name="office-nat")  # one per egress address, never a module-level global
 async with (
@@ -147,7 +147,7 @@ concurrent workers cannot over-spend:
 
 ```python
 # doctest: skip
-from AnarchyBot import AsyncAnarchyClient, ClientConfig
+from AnarchyBots import AsyncAnarchyClient, ClientConfig
 
 config = ClientConfig.distributed(
     "redis://redis:6379/0"

@@ -8,15 +8,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.storage import (
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.storage import (
     QueueFullError,
     SqliteStorage,
     StorageClosedError,
     StorageError,
     StorageUnavailableError,
 )
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.testing.clock import FakeClock
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -195,7 +195,7 @@ def test_payloads_are_stored_as_opaque_bytes(tmp_path: Path) -> None:
 
 
 def test_constructors_reject_nonsensical_bounds() -> None:
-    from AnarchyBot.storage.sqlite import SqliteDedupStore, SqliteEventQueue
+    from AnarchyBots.storage.sqlite import SqliteDedupStore, SqliteEventQueue
 
     with SqliteStorage(":memory:") as storage:
         with pytest.raises(ValueError, match="capacity"):

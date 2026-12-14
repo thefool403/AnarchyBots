@@ -8,10 +8,10 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.commands import CommandApp
-from AnarchyBot.events import MessageLikeEvent, parse_event
-from AnarchyBot.events.types import InteractionEvent
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.commands import CommandApp
+from AnarchyBots.events import MessageLikeEvent, parse_event
+from AnarchyBots.events.types import InteractionEvent
+from AnarchyBots.testing.clock import FakeClock
 
 BOT_ID = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 STAFF_UID = "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"

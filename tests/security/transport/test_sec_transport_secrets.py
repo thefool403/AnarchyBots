@@ -10,9 +10,9 @@ from typing import Any
 import httpx
 import pytest
 
-from AnarchyBot.config import ClientConfig, NetworkConfig
-from AnarchyBot.exceptions import AnarchyError
-from AnarchyBot.transport import TransportHooks
+from AnarchyBots.config import ClientConfig, NetworkConfig
+from AnarchyBots.exceptions import AnarchyError
+from AnarchyBots.transport import TransportHooks
 
 PROXY_PASSWORD = "s3cr3tpr0xypass"
 PROXY_URL = f"http://proxyuser:{PROXY_PASSWORD}@proxy.example.test:3128"
@@ -125,7 +125,7 @@ async def test_token_is_redacted_in_hook_views_on_failures(make, transport_kit):
 async def test_token_never_in_url_query_or_log_records(make, transport_kit, caplog):
     k = transport_kit
     caplog.set_level(logging.DEBUG)
-    for name in ("AnarchyBot", "httpx", "httpcore"):
+    for name in ("AnarchyBots", "httpx", "httpcore"):
         logging.getLogger(name).setLevel(logging.DEBUG)
     h = make(
         k.ok(),
@@ -134,7 +134,7 @@ async def test_token_never_in_url_query_or_log_records(make, transport_kit, capl
         k.fixture_response("errors/rate_limited.json"),
         k.ok(),
         hooks=TransportHooks(
-            on_request=(lambda i: logging.getLogger("AnarchyBot.test").debug("req %r", i),)
+            on_request=(lambda i: logging.getLogger("AnarchyBots.test").debug("req %r", i),)
         ),
     )
     await h.request(k.get_me())
@@ -199,9 +199,9 @@ async def test_server_set_cookies_are_never_replayed(make, transport_kit):
 
 
 def test_environment_proxies_and_ca_variables_are_ignored(monkeypatch, transport_kit):
-    from AnarchyBot.auth import StaticCredentialProvider
-    from AnarchyBot.transport import AsyncTransport, Transport
-    from AnarchyBot.transport._httpx import build_client_kwargs
+    from AnarchyBots.auth import StaticCredentialProvider
+    from AnarchyBots.transport import AsyncTransport, Transport
+    from AnarchyBots.transport._httpx import build_client_kwargs
 
     k = transport_kit
     for var in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy"):
@@ -231,7 +231,7 @@ def test_environment_proxies_and_ca_variables_are_ignored(monkeypatch, transport
 
 
 def test_proxy_comes_only_from_the_admin_approved_network_config():
-    from AnarchyBot.transport._httpx import build_client_kwargs
+    from AnarchyBots.transport._httpx import build_client_kwargs
 
     cfg = ClientConfig(network=NetworkConfig(admin_approved=True, proxy_url=PROXY_URL))
     assert build_client_kwargs(cfg, injected_transport=False)["proxy"] == PROXY_URL
@@ -242,9 +242,9 @@ def test_proxy_comes_only_from_the_admin_approved_network_config():
 async def test_clients_never_share_credentials_or_state(transport_kit):
     import asyncio
 
-    from AnarchyBot.auth import StaticCredentialProvider
-    from AnarchyBot.testing.clock import FakeClock
-    from AnarchyBot.transport import AsyncTransport
+    from AnarchyBots.auth import StaticCredentialProvider
+    from AnarchyBots.testing.clock import FakeClock
+    from AnarchyBots.transport import AsyncTransport
 
     k = transport_kit
     tokens = [f"anb_test_bot{i:03d}_" + "x" * 20 for i in range(20)]
@@ -277,12 +277,12 @@ def test_no_module_level_mutable_state_in_transport_or_retry():
     import pkgutil
     from collections import OrderedDict, deque
 
-    import AnarchyBot.retry
-    import AnarchyBot.transport
+    import AnarchyBots.retry
+    import AnarchyBots.transport
 
     mutable = (dict, list, set, bytearray, OrderedDict, deque)
     offenders: list[str] = []
-    for package in (AnarchyBot.transport, AnarchyBot.retry):
+    for package in (AnarchyBots.transport, AnarchyBots.retry):
         for info in pkgutil.iter_modules(package.__path__, package.__name__ + "."):
             module = importlib.import_module(info.name)
             for name, value in vars(module).items():

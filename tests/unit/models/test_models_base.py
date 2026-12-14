@@ -9,8 +9,8 @@ from typing import Any
 import pydantic
 import pytest
 
-from AnarchyBot.exceptions import AnarchyError, ValidationError
-from AnarchyBot.models import (
+from AnarchyBots.exceptions import AnarchyError, ValidationError
+from AnarchyBots.models import (
     AnarchyModel,
     BotInfo,
     Button,
@@ -21,7 +21,7 @@ from AnarchyBot.models import (
     convert_validation_error,
     parse_uuid,
 )
-from AnarchyBot.models._types import to_snake
+from AnarchyBots.models._types import to_snake
 
 
 class TestErrorConversion:
@@ -206,7 +206,7 @@ class TestIdentifiers:
 
 
 def test_every_public_model_is_an_anarchy_model() -> None:
-    import AnarchyBot.models as models
+    import AnarchyBots.models as models
 
     classes: list[Any] = [
         getattr(models, n) for n in models.__all__ if isinstance(getattr(models, n), type)

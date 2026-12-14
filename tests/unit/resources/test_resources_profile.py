@@ -8,9 +8,9 @@ from typing import TYPE_CHECKING, Any
 import pytest
 from rest_harness import ME_BODY, Script
 
-from AnarchyBot import UNSET
-from AnarchyBot.exceptions import InvalidGalleryError, ValidationError
-from AnarchyBot.models import GalleryEntry, Profile, ProfileResult
+from AnarchyBots import UNSET
+from AnarchyBots.exceptions import InvalidGalleryError, ValidationError
+from AnarchyBots.models import GalleryEntry, Profile, ProfileResult
 
 if TYPE_CHECKING:
     from rest_harness import Api

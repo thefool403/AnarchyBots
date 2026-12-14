@@ -11,9 +11,9 @@ from typing import Any
 import httpx
 import pytest
 
-from AnarchyBot.config import ClientConfig, HTTPConfig, NetworkConfig
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.multibot import MultiBotManager
+from AnarchyBots.config import ClientConfig, HTTPConfig, NetworkConfig
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.multibot import MultiBotManager
 
 N = 100
 
@@ -107,7 +107,7 @@ async def test_a_client_that_disables_verification_does_not_get_the_shared_conte
 
 
 async def test_clients_added_from_outside_keep_their_own_context() -> None:
-    from AnarchyBot import AsyncAnarchyClient
+    from AnarchyBots import AsyncAnarchyClient
 
     manager = MultiBotManager()
     outside = AsyncAnarchyClient(token(1))

@@ -9,9 +9,9 @@ from typing import Any
 import httpx
 import pytest
 
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.transport import Transport, TransportHooks
-from AnarchyBot.transport.hooks import HookRunner
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.transport import Transport, TransportHooks
+from AnarchyBots.transport.hooks import HookRunner
 
 
 def recording_hooks(events: list[tuple[Any, ...]]) -> TransportHooks:
@@ -111,7 +111,7 @@ async def test_response_hook_exception_is_logged_not_propagated(make, transport_
     def broken(_info: Any) -> None:
         raise RuntimeError("metrics backend down")
 
-    caplog.set_level(logging.WARNING, logger="AnarchyBot.transport")
+    caplog.set_level(logging.WARNING, logger="AnarchyBots.transport")
     h = make(
         k.ok(), hooks=TransportHooks(on_response=(broken,), on_error=(broken,), on_retry=(broken,))
     )
@@ -151,8 +151,8 @@ def test_collect_merges_bundles_and_rejects_foreign_objects():
 
 
 def test_sync_transport_rejects_coroutine_hooks_at_construction(transport_kit):
-    from AnarchyBot.auth import StaticCredentialProvider
-    from AnarchyBot.config import ClientConfig
+    from AnarchyBots.auth import StaticCredentialProvider
+    from AnarchyBots.config import ClientConfig
 
     async def hook(_info: Any) -> None:
         return None
@@ -167,8 +167,8 @@ def test_sync_transport_rejects_coroutine_hooks_at_construction(transport_kit):
 
 
 async def test_sync_transport_rejects_hooks_returning_awaitables(transport_kit):
-    from AnarchyBot.auth import StaticCredentialProvider
-    from AnarchyBot.config import ClientConfig
+    from AnarchyBots.auth import StaticCredentialProvider
+    from AnarchyBots.config import ClientConfig
 
     async def coro() -> None:
         return None
@@ -186,9 +186,9 @@ async def test_sync_transport_rejects_hooks_returning_awaitables(transport_kit):
 
 
 async def test_async_hooks_are_awaited_on_the_async_transport(transport_kit):
-    from AnarchyBot.auth import StaticCredentialProvider
-    from AnarchyBot.config import ClientConfig
-    from AnarchyBot.transport import AsyncTransport
+    from AnarchyBots.auth import StaticCredentialProvider
+    from AnarchyBots.config import ClientConfig
+    from AnarchyBots.transport import AsyncTransport
 
     k = transport_kit
     seen: list[str] = []

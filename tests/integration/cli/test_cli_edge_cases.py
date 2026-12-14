@@ -9,9 +9,9 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.cli import _commands
-from AnarchyBot.cli.app import _exit_status
-from AnarchyBot.models import BotIdentity
+from AnarchyBots.cli import _commands
+from AnarchyBots.cli.app import _exit_status
+from AnarchyBots.models import BotIdentity
 
 if TYPE_CHECKING:
     from conftest import World  # pragma: no cover
@@ -184,7 +184,7 @@ class TestDoctorVariants:
 
 
 class TestEntryPoints:
-    @pytest.mark.parametrize("module", ["AnarchyBot", "AnarchyBot.cli"])
+    @pytest.mark.parametrize("module", ["AnarchyBots", "AnarchyBots.cli"])
     def test_python_dash_m(
         self, module: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
     ) -> None:

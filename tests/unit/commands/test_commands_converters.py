@@ -9,7 +9,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.commands import (
+from AnarchyBots.commands import (
     CommandRegistrationError,
     Converter,
     Rest,
@@ -17,7 +17,7 @@ from AnarchyBot.commands import (
     UsageError,
     tokenize,
 )
-from AnarchyBot.commands.converters import MISSING, bind_arguments, build_params
+from AnarchyBots.commands.converters import MISSING, bind_arguments, build_params
 
 
 class Color(enum.Enum):

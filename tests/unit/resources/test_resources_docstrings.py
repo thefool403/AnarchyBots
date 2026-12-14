@@ -7,8 +7,8 @@ import re
 
 import pytest
 
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.resources import (
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.resources import (
     AsyncEventsResource,
     AsyncLiveResource,
     AsyncMediaResource,

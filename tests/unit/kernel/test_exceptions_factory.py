@@ -7,8 +7,8 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot import exceptions as exc
-from AnarchyBot.exceptions import error_from_response, parse_retry_after
+from AnarchyBots import exceptions as exc
+from AnarchyBots.exceptions import error_from_response, parse_retry_after
 
 TOKEN = "anb_test_0123456789abcdef0123456789abcdef"
 

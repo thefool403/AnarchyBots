@@ -6,9 +6,9 @@ import threading
 
 import pytest
 
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.retry import IdempotencyTracker, request_digest
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.retry import IdempotencyTracker, request_digest
+from AnarchyBots.testing.clock import FakeClock
 
 D1 = request_digest("POST", "/threads/1/messages?", b'{"content":"a"}')
 D2 = request_digest("POST", "/threads/1/messages?", b'{"content":"b"}')

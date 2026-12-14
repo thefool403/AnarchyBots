@@ -8,13 +8,13 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.multibot import (
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.multibot import (
     ManagerConfig,
     UnknownBotError,
     WorkerState,
 )
-from AnarchyBot.testing import FakeClock
+from AnarchyBots.testing import FakeClock
 
 pytestmark = pytest.mark.integration
 
@@ -169,7 +169,7 @@ async def test_a_stop_that_hangs_is_cut_off_at_the_deadline(
         await asyncio.sleep(3600)
 
     monkeypatch.setattr(client.runtime, "stop_polling", never_returns)
-    monkeypatch.setattr("AnarchyBot.multibot.worker._STOP_GRACE", 0.05)
+    monkeypatch.setattr("AnarchyBots.multibot.worker._STOP_GRACE", 0.05)
     began = asyncio.get_running_loop().time()
     await asyncio.wait_for(manager.stop(name, timeout=0.05), 5)
     assert asyncio.get_running_loop().time() - began < 3

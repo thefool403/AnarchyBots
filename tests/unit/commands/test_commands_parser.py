@@ -6,7 +6,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.commands import (
+from AnarchyBots.commands import (
     CommandRegistrationError,
     UsageError,
     normalize_prefixes,
@@ -14,7 +14,7 @@ from AnarchyBot.commands import (
     quote_token,
     tokenize,
 )
-from AnarchyBot.commands.parser import MAX_TOKENS, NAME_RE
+from AnarchyBots.commands.parser import MAX_TOKENS, NAME_RE
 
 
 def values(text: str) -> tuple[str, ...]:

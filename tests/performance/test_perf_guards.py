@@ -22,14 +22,14 @@ import httpx
 import pytest
 from pydantic import BaseModel
 
-import AnarchyBot
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.config import ClientConfig, RateLimitConfig
-from AnarchyBot.events.types import MessageEvent, parse_event
-from AnarchyBot.models import Thread
-from AnarchyBot.testing import FakeAnarchyServer, factories
-from AnarchyBot.transport.hooks import LazyRedactedHeaders, RequestInfo, ResponseInfo
-from AnarchyBot.utils.redact import redact_headers
+import AnarchyBots
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.config import ClientConfig, RateLimitConfig
+from AnarchyBots.events.types import MessageEvent, parse_event
+from AnarchyBots.models import Thread
+from AnarchyBots.testing import FakeAnarchyServer, factories
+from AnarchyBots.transport.hooks import LazyRedactedHeaders, RequestInfo, ResponseInfo
+from AnarchyBots.utils.redact import redact_headers
 
 pytestmark = pytest.mark.performance
 
@@ -39,7 +39,7 @@ TOKEN_LIKE = "anb_test_" + "a" * 40
 # --------------------------------------------------------------------------- 1. models
 def _sdk_models() -> list[type[BaseModel]]:
     found: list[type[BaseModel]] = []
-    for info in pkgutil.walk_packages(AnarchyBot.__path__, prefix="AnarchyBot."):
+    for info in pkgutil.walk_packages(AnarchyBots.__path__, prefix="AnarchyBots."):
         if info.name.endswith(("__main__", ".cli")) or ".cli." in info.name:
             continue
         try:

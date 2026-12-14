@@ -6,7 +6,7 @@ import asyncio
 
 import pytest
 
-from AnarchyBot.live import (
+from AnarchyBots.live import (
     AudioFormatError,
     AudioFrame,
     AudioOutputError,
@@ -16,8 +16,8 @@ from AnarchyBot.live import (
     PlaybackState,
     SilenceSource,
 )
-from AnarchyBot.live.errors import AudioSourceError
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.live.errors import AudioSourceError
+from AnarchyBots.testing.clock import FakeClock
 
 RATE = 8000
 

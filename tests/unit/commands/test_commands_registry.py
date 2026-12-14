@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.commands import (
+from AnarchyBots.commands import (
     Command,
     CommandApp,
     CommandRegistrationError,
@@ -14,7 +14,7 @@ from AnarchyBot.commands import (
     Group,
     require_staff,
 )
-from AnarchyBot.commands.command import MAX_DEPTH, MAX_PER_GROUP
+from AnarchyBots.commands.command import MAX_DEPTH, MAX_PER_GROUP
 
 
 async def noop(ctx: Any) -> None:

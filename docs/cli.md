@@ -9,7 +9,7 @@ pip install AnarchyBots            # the CLI works with the core install
 pip install "AnarchyBots[cli]"     # optional: nicer tables on a colour terminal (adds `rich`)
 
 anarchy-bot --version
-python -m AnarchyBot --version        # same program
+python -m AnarchyBots --version        # same program
 ```
 
 The CLI is built on the standard library (`argparse`); `rich` is only used for table rendering when it is
@@ -294,14 +294,14 @@ Status values: `ok`, `info`, `warn`, `skip`, `fail`. Exit status is `1` only whe
 
 ## Using the CLI from Python (and in tests)
 
-`AnarchyBot.cli.main` is a plain function of its inputs, so tests never need a subprocess, a real terminal or
+`AnarchyBots.cli.main` is a plain function of its inputs, so tests never need a subprocess, a real terminal or
 the real network:
 
 ```python
 import io
-from AnarchyBot import AnarchyClient
-from AnarchyBot.cli import main
-from AnarchyBot.testing import FakeAnarchyServer
+from AnarchyBots import AnarchyClient
+from AnarchyBots.cli import main
+from AnarchyBots.testing import FakeAnarchyServer
 
 server = FakeAnarchyServer()
 bot = server.create_bot(name="DJ")

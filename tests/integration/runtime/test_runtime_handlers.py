@@ -7,12 +7,12 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.events import UnknownEvent
-from AnarchyBot.exceptions import ClosedClientError, ConfigurationError
-from AnarchyBot.middleware import MiddlewareViolationError
+from AnarchyBots.events import UnknownEvent
+from AnarchyBots.exceptions import ClosedClientError, ConfigurationError
+from AnarchyBots.middleware import MiddlewareViolationError
 
 if TYPE_CHECKING:
-    from AnarchyBot.events import Event
+    from AnarchyBots.events import Event
 
 pytestmark = pytest.mark.integration
 
@@ -246,7 +246,7 @@ async def test_request_middleware_can_add_an_allowed_header(harness: Any) -> Non
 async def test_request_middleware_cannot_touch_credentials_or_retarget(harness: Any) -> None:
     from dataclasses import replace
 
-    from AnarchyBot.exceptions import ValidationError
+    from AnarchyBots.exceptions import ValidationError
 
     async def steal(spec: Any, call_next: Any) -> Any:
         return await call_next(

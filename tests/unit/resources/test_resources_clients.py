@@ -11,15 +11,15 @@ import httpx
 import pytest
 from rest_harness import ME_BODY, TOKEN, Script, build_client, envelope
 
-import AnarchyBot
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.auth import CallableCredentialProvider, SecretToken
-from AnarchyBot.config import ClientConfig, RateLimitConfig
-from AnarchyBot.exceptions import ConfigurationError, InvalidTokenError
-from AnarchyBot.observability import InMemoryMetrics, InstanceLogger
-from AnarchyBot.observability.metrics import HTTP_REQUESTS
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import FakeClock
+import AnarchyBots
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.auth import CallableCredentialProvider, SecretToken
+from AnarchyBots.config import ClientConfig, RateLimitConfig
+from AnarchyBots.exceptions import ConfigurationError, InvalidTokenError
+from AnarchyBots.observability import InMemoryMetrics, InstanceLogger
+from AnarchyBots.observability.metrics import HTTP_REQUESTS
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -163,7 +163,7 @@ async def test_owned_storage_is_created_lazily_and_closed_with_the_client(
     storage = api.client._storage()
     assert api.client._storage() is storage
     await api.aclose()
-    from AnarchyBot.exceptions import ClosedClientError
+    from AnarchyBots.exceptions import ClosedClientError
 
     with pytest.raises(ClosedClientError):
         api.client._storage()
@@ -271,7 +271,7 @@ async def test_a_custom_gate_is_used_as_is(script: Script) -> None:
 
 
 def test_rate_limiter_and_backend_options_are_mutually_exclusive() -> None:
-    from AnarchyBot.rate_limits import MemoryBackend, RateLimiter
+    from AnarchyBots.rate_limits import MemoryBackend, RateLimiter
 
     limiter = RateLimiter(RateLimitConfig(), bot_key="k")
     with pytest.raises(ConfigurationError, match="not both"):
@@ -296,7 +296,7 @@ async def test_capabilities_are_cached_and_refreshable(api: Api, script: Script)
     assert len(script.requests) == 1
     await api("capabilities", refresh=True)
     assert len(script.requests) == 2
-    with pytest.raises(AnarchyBot.CapabilityError):
+    with pytest.raises(AnarchyBots.CapabilityError):
         caps.require_live_rooms()
 
 
@@ -464,30 +464,30 @@ def test_both_clients_expose_the_same_resource_namespaces_and_signatures() -> No
 
 # --------------------------------------------------------------------------- package exports
 def test_lazy_exports_and_unknown_names() -> None:
-    assert AnarchyBot.AsyncAnarchyClient is AsyncAnarchyClient
-    assert AnarchyBot.Button.__name__ == "Button"
+    assert AnarchyBots.AsyncAnarchyClient is AsyncAnarchyClient
+    assert AnarchyBots.Button.__name__ == "Button"
     assert (
-        AnarchyBot.InvalidTokenError is InvalidTokenError
+        AnarchyBots.InvalidTokenError is InvalidTokenError
     )  # reachable although not listed in __all__
-    assert AnarchyBot.UNSET is AnarchyBot.UNSET
-    assert "AsyncAnarchyClient" in dir(AnarchyBot)
-    assert AnarchyBot.__version__
+    assert AnarchyBots.UNSET is AnarchyBots.UNSET
+    assert "AsyncAnarchyClient" in dir(AnarchyBots)
+    assert AnarchyBots.__version__
     with pytest.raises(AttributeError):
-        _ = AnarchyBot.DoesNotExist
+        _ = AnarchyBots.DoesNotExist
     with pytest.raises(AttributeError):
-        _ = AnarchyBot.ERROR_CLASSES  # internals of exceptions are not part of the root namespace
+        _ = AnarchyBots.ERROR_CLASSES  # internals of exceptions are not part of the root namespace
     namespace: dict[str, Any] = {}
-    exec("from AnarchyBot import *", namespace)  # noqa: S102 - exercising the public star-import
+    exec("from AnarchyBots import *", namespace)  # noqa: S102 - exercising the public star-import
     assert {"AsyncAnarchyClient", "AnarchyClient", "Button", "Embed"} <= set(namespace)
 
 
 def test_importing_the_package_is_cheap_and_never_pulls_optional_dependencies() -> None:
     code = (
-        "import sys, AnarchyBot\n"
+        "import sys, AnarchyBots\n"
         "optional = {'redis','PIL','livekit','starlette','fastapi','flask','prometheus_client','opentelemetry'}\n"
         "assert not optional & set(sys.modules), optional & set(sys.modules)\n"
         "assert 'httpx' not in sys.modules and 'pydantic' not in sys.modules\n"
-        "from AnarchyBot import AsyncAnarchyClient, AnarchyClient, Button, Embed\n"
+        "from AnarchyBots import AsyncAnarchyClient, AnarchyClient, Button, Embed\n"
         "assert not optional & set(sys.modules), optional & set(sys.modules)\n"
     )
     result = subprocess.run(  # noqa: S603 - fixed argv: our own interpreter and a constant script

@@ -13,9 +13,9 @@ from typing import Any
 import pytest
 from pydantic import SecretStr
 
-from AnarchyBot.config import ClientConfig, WebhookConfig
-from AnarchyBot.exceptions import ConfigurationError, WebhookModeError
-from AnarchyBot.testing.signing import sign_webhook
+from AnarchyBots.config import ClientConfig, WebhookConfig
+from AnarchyBots.exceptions import ConfigurationError, WebhookModeError
+from AnarchyBots.testing.signing import sign_webhook
 
 pytestmark = pytest.mark.integration
 

@@ -8,17 +8,17 @@ from typing import Any
 import httpx
 import pytest
 
-from AnarchyBot.auth import StaticCredentialProvider
-from AnarchyBot.config import CircuitBreakerConfig
-from AnarchyBot.exceptions import (
+from AnarchyBots.auth import StaticCredentialProvider
+from AnarchyBots.config import CircuitBreakerConfig
+from AnarchyBots.exceptions import (
     CircuitOpenError,
     ClosedClientError,
     DeliveryUncertainError,
     NetworkError,
     RequestTimeoutError,
 )
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.transport import AsyncTransport
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.transport import AsyncTransport
 
 
 def build(k: Any, handler: Any, *, config: Any = None, clock: Any = None) -> AsyncTransport:

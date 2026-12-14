@@ -14,8 +14,8 @@ from typing import Any
 
 import pytest
 
-import AnarchyBot.live as live_package
-from AnarchyBot.live import (
+import AnarchyBots.live as live_package
+from AnarchyBots.live import (
     AudioSourceError,
     FFmpegSource,
     LocalFileSource,
@@ -271,7 +271,7 @@ def test_ffmpeg_is_started_without_a_shell_and_without_secrets(
     monkeypatch.setattr(asyncio, "create_subprocess_shell", no_shell)
     monkeypatch.setattr(subprocess, "getoutput", no_shell)
     monkeypatch.setattr(os, "system", no_shell)
-    import AnarchyBot.live.ffmpeg as ffmpeg_module
+    import AnarchyBots.live.ffmpeg as ffmpeg_module
 
     monkeypatch.setattr(ffmpeg_module.shutil, "which", lambda _n: "/usr/bin/ffmpeg")
     source = FFmpegSource(path, sample_rate=RATE, spawn=spawn)
@@ -288,7 +288,7 @@ def test_ffmpeg_is_started_without_a_shell_and_without_secrets(
 
 
 def test_build_args_rejects_nonsense_even_if_called_directly() -> None:
-    from AnarchyBot.live import FFmpegError
+    from AnarchyBots.live import FFmpegError
 
     with pytest.raises(FFmpegError):
         build_ffmpeg_args(
@@ -324,7 +324,7 @@ def test_live_package_source_has_no_shell_eval_pickle_or_http_client() -> None:
 
 def test_importing_live_loads_no_network_client(tmp_path: Path) -> None:
     code = (
-        "import sys, AnarchyBot.live; "
+        "import sys, AnarchyBots.live; "
         "bad = [m for m in ('requests', 'aiohttp', 'urllib.request', 'livekit') if m in sys.modules]; "
         "print(bad)"
     )

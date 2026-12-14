@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.commands import (
+from AnarchyBots.commands import (
     CommandApp,
     CommandContext,
     CommandError,
@@ -17,9 +17,9 @@ from AnarchyBot.commands import (
     RestText,
     require_staff,
 )
-from AnarchyBot.config import EventConfig
-from AnarchyBot.events import EventDispatcher
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.config import EventConfig
+from AnarchyBots.events import EventDispatcher
+from AnarchyBots.testing.clock import FakeClock
 
 BOT_ID = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 STAFF_UID = "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
@@ -439,7 +439,7 @@ class TestGroups:
         assert ran == [("mod warn", "bob", "being rude"), ("mod warn", "carol", "none"), "group"]
 
     async def test_group_without_handler_shows_its_subcommands(self, app, client, make) -> None:
-        from AnarchyBot.commands import Group
+        from AnarchyBots.commands import Group
 
         mod = app.add_command(Group(None, name="mod", description="Moderation tools"))
         assert isinstance(mod, Group)
@@ -551,7 +551,7 @@ class TestHooksAndErrors:
         @app.command("x")
         async def x(ctx: CommandContext) -> None: ...
 
-        with caplog.at_level(logging.WARNING, logger="AnarchyBot.commands"):
+        with caplog.at_level(logging.WARNING, logger="AnarchyBots.commands"):
             await app.process_message(make.message("!x"))
         assert "after_invoke hook raised RuntimeError" in caplog.text
         assert "secret detail" not in caplog.text
@@ -563,7 +563,7 @@ class TestHooksAndErrors:
         async def x(ctx: CommandContext) -> None:
             raise ValueError("private chat text")
 
-        with caplog.at_level(logging.ERROR, logger="AnarchyBot.commands"):
+        with caplog.at_level(logging.ERROR, logger="AnarchyBots.commands"):
             with pytest.raises(ValueError, match="private chat text"):
                 await app.process_message(make.message("!x"))
         assert "command x failed with ValueError" in caplog.text
@@ -617,7 +617,7 @@ class TestHooksAndErrors:
         async def bad(ctx: Any, exc: BaseException) -> bool:
             raise RuntimeError("handler bug")
 
-        with caplog.at_level(logging.WARNING, logger="AnarchyBot.commands"):
+        with caplog.at_level(logging.WARNING, logger="AnarchyBots.commands"):
             with pytest.raises(ValueError, match="boom"):
                 await app.process_message(make.message("!x"))
         assert "error handler raised RuntimeError" in caplog.text
@@ -641,7 +641,7 @@ class TestHooksAndErrors:
         @app.command("x")
         async def x(ctx: CommandContext, n: int) -> None: ...
 
-        with caplog.at_level(logging.WARNING, logger="AnarchyBot.commands"):
+        with caplog.at_level(logging.WARNING, logger="AnarchyBots.commands"):
             assert await app.process_message(make.message("!x nope")) is True
         assert "could not send a command reply (ConnectionError)" in caplog.text
 
@@ -834,7 +834,7 @@ class TestDispatcherIntegration:
             assert app.detach(fake) is False
 
     async def test_handle_event_ignores_unrelated_event_types(self, app, client) -> None:
-        from AnarchyBot.events import parse_event
+        from AnarchyBots.events import parse_event
 
         await app.handle_event(
             parse_event(

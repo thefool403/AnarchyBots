@@ -16,7 +16,7 @@ import asyncio
 import contextlib
 import signal
 
-from AnarchyBot import AsyncAnarchyClient, Button
+from AnarchyBots import AsyncAnarchyClient, Button
 
 
 async def run_worker(token: str, stop: asyncio.Event) -> None:
@@ -77,7 +77,7 @@ per bot, namespaced by the verified bot id) or Redis:
 
 ```python
 # doctest: skip
-from AnarchyBot import AsyncAnarchyClient, ClientConfig, StorageConfig
+from AnarchyBots import AsyncAnarchyClient, ClientConfig, StorageConfig
 
 config = ClientConfig.docker_worker()  # SQLite at /data/anarchy-bot.sqlite3, INFO logs, modest pool
 # ...or choose the path yourself:

@@ -7,8 +7,8 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.config import LiveConfig
-from AnarchyBot.exceptions import (
+from AnarchyBots.config import LiveConfig
+from AnarchyBots.exceptions import (
     APIError,
     LiveRoomError,
     PermissionDeniedError,
@@ -16,7 +16,7 @@ from AnarchyBot.exceptions import (
     ValidationError,
     error_from_response,
 )
-from AnarchyBot.live import (
+from AnarchyBots.live import (
     AudioOutputError,
     GrantExpiredError,
     LiveRoomSession,
@@ -37,8 +37,8 @@ from AnarchyBot.live import (
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable
 
-    from AnarchyBot.events.types import Event
-    from AnarchyBot.testing.clock import FakeClock
+    from AnarchyBots.events.types import Event
+    from AnarchyBots.testing.clock import FakeClock
 
     from .conftest import Harness  # pragma: no cover
 
@@ -212,7 +212,7 @@ async def test_join_api_error_fails_without_connecting_or_leaving(
 
 
 async def test_missing_rtc_dependency_fails_before_any_request(clock: FakeClock) -> None:
-    from AnarchyBot.exceptions import MissingDependencyError
+    from AnarchyBots.exceptions import MissingDependencyError
 
     def no_livekit() -> MockRtcAdapter:
         raise MissingDependencyError(extra="live", package="livekit")
@@ -761,7 +761,7 @@ async def test_pause_and_resume_pass_through(
 async def test_wrong_format_is_refused_and_the_room_stays_ready(
     make_harness: Callable[..., Harness], join_ready: Callable[..., Awaitable[None]]
 ) -> None:
-    from AnarchyBot.live import AudioFormatError
+    from AnarchyBots.live import AudioFormatError
 
     h = make_harness()
     await join_ready(h.session)
@@ -831,7 +831,7 @@ async def test_participant_events_reach_listeners_and_listener_bugs_are_containe
 
     s.add_room_event_listener(bad)
     remove = s.add_room_event_listener(lambda e: seen.append(e.type))
-    with caplog.at_level("WARNING", logger="AnarchyBot.live.session"):
+    with caplog.at_level("WARNING", logger="AnarchyBots.live.session"):
         for kind in ("room.join", "room.leave", "room.speaker"):
             assert await s.handle_event(live_event(kind)) is True
     assert seen == ["room.join", "room.leave", "room.speaker"]
@@ -847,8 +847,8 @@ async def test_state_listeners_and_metrics(
     make_harness: Callable[..., Harness],
     join_ready: Callable[..., Awaitable[None]],
 ) -> None:
-    from AnarchyBot.observability.labels import live_state_label
-    from AnarchyBot.observability.metrics import LIVE_TRANSITIONS, InMemoryMetrics
+    from AnarchyBots.observability.labels import live_state_label
+    from AnarchyBots.observability.metrics import LIVE_TRANSITIONS, InMemoryMetrics
 
     metrics = InMemoryMetrics()
     h = make_harness(metrics=metrics)

@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from AnarchyBot.media import (
+from AnarchyBots.media import (
     MIME_GIF,
     MIME_JPEG,
     MIME_PNG,
@@ -139,7 +139,7 @@ class TestTrailingDataPolicy:
         pytest.importorskip("PIL")
         from PIL import Image
 
-        from AnarchyBot.media import fit_image
+        from AnarchyBots.media import fit_image
 
         buffer = io.BytesIO()
         Image.new("RGB", (16, 16), (10, 20, 30)).save(buffer, "PNG")

@@ -1,6 +1,6 @@
 """How to unit-test YOUR bot: FakeAnarchyServer + FakeClock, no network, no real sleeping.
 
-The SDK ships ``AnarchyBot.testing``: an in-process fake of every documented endpoint (stateful: chats,
+The SDK ships ``AnarchyBots.testing``: an in-process fake of every documented endpoint (stateful: chats,
 messages, idempotency, cursors, failure injection) and a deterministic clock. This file contains a tiny bot
 (``PingBot``) and five checks showing the patterns you will want in your own suite:
 
@@ -14,8 +14,8 @@ Run the checks (zero setup, no network):   python examples/testing_custom_bot.py
 Use the same pattern with pytest (pytest + pytest-asyncio, ``asyncio_mode = "auto"``)::
 
     import pytest
-    from AnarchyBot import AsyncAnarchyClient
-    from AnarchyBot.testing import FakeAnarchyServer, FakeClock
+    from AnarchyBots import AsyncAnarchyClient
+    from AnarchyBots.testing import FakeAnarchyServer, FakeClock
     from my_bot import PingBot
 
     @pytest.fixture
@@ -48,9 +48,9 @@ from collections.abc import Awaitable, Callable, Sequence
 
 from _demo_support import DemoWorld, demo_server, main_guard, parse_demo_args
 
-from AnarchyBot import AsyncAnarchyClient, Button
-from AnarchyBot.events import InteractionEvent, MessageEvent, parse_event
-from AnarchyBot.testing import FakeClock, factories
+from AnarchyBots import AsyncAnarchyClient, Button
+from AnarchyBots.events import InteractionEvent, MessageEvent, parse_event
+from AnarchyBots.testing import FakeClock, factories
 
 
 # ------------------------------------------------------------------------------- the bot under test

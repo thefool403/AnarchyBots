@@ -12,7 +12,7 @@ retry/idempotency engine and testing tools included.
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
+from AnarchyBots import AsyncAnarchyClient
 
 
 async def main() -> None:

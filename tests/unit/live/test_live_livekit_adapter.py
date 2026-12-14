@@ -9,15 +9,15 @@ from typing import Any, ClassVar
 
 import pytest
 
-from AnarchyBot.exceptions import MissingDependencyError
-from AnarchyBot.live import (
+from AnarchyBots.exceptions import MissingDependencyError
+from AnarchyBots.live import (
     AudioFrame,
     AudioOutputError,
     LiveKitAdapter,
     RtcAdapter,
     RtcConnectionError,
 )
-from AnarchyBot.live.mock_adapter import _fresh_grant
+from AnarchyBots.live.mock_adapter import _fresh_grant
 
 RATE = 48_000
 SECRET = "mock-token-not-a-real-jwt"
@@ -276,7 +276,7 @@ async def test_disconnect_callback_failures_are_contained(caplog: pytest.LogCapt
 
     adapter.set_disconnect_callback(bad)
     await connected(adapter)
-    with caplog.at_level("WARNING", logger="AnarchyBot.live.livekit"):
+    with caplog.at_level("WARNING", logger="AnarchyBots.live.livekit"):
         room_cls.instances[0].handlers["disconnected"](4)
     assert "disconnect callback failed" in caplog.text
 
@@ -311,7 +311,7 @@ def test_importing_the_live_package_does_not_import_livekit() -> None:
     import subprocess
 
     code = (
-        "import sys, AnarchyBot.live; "
+        "import sys, AnarchyBots.live; "
         "print(any(m == 'livekit' or m.startswith('livekit.') for m in sys.modules))"
     )
     out = subprocess.run(  # noqa: S603 - fixed argv, no untrusted input

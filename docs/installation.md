@@ -20,18 +20,18 @@ uv add AnarchyBots
 Check it:
 
 ```bash
-python -c "import AnarchyBot; print(AnarchyBot.__version__)"
+python -c "import AnarchyBots; print(AnarchyBots.__version__)"
 ```
 
-!!! note "Two names: install `AnarchyBots`, import `AnarchyBot`"
-    The package on PyPI (<https://pypi.org/project/anarchybots/>) is called **`AnarchyBots`**: that is what you give to
-    `pip install` and in a `requirements.txt` (`AnarchyBots==<version>`). In Python you write `import AnarchyBot`.
+!!! note "One name everywhere"
+    The package on PyPI (<https://pypi.org/project/anarchybots/>) is **`AnarchyBots`**: use that name for `pip install`,
+    in a `requirements.txt` (`AnarchyBots==<version>`) and in Python (`import AnarchyBots`).
     For the newest unreleased code install from GitHub: `pip install "git+https://github.com/thefool403/anarchybot.git"`,
     or from a source checkout: `pip install .` (editable: `pip install -e .`), or `uv build` and install `dist/*.whl`.
 
 ## Extras
 
-Optional features are separate extras, so the core stays small. **A missing extra never breaks `import AnarchyBot`**: the
+Optional features are separate extras, so the core stays small. **A missing extra never breaks `import AnarchyBots`**: the
 feature raises `MissingDependencyError` whose message contains the exact command to run.
 
 | Extra | Install | Adds | Needed for |
@@ -110,7 +110,7 @@ Run the tests on another interpreter with `uv run --python 3.11 pytest` (3.11 to
 
 ```bash
 anarchy-bot --version       # the CLI entry point (see the CLI guide)
-python -c "from AnarchyBot import AsyncAnarchyClient, AnarchyClient, Button, Embed; print('ok')"
+python -c "from AnarchyBots import AsyncAnarchyClient, AnarchyClient, Button, Embed; print('ok')"
 ```
 
 Upgrade with `pip install -U AnarchyBots`; read the [changelog](versioning.md) first when moving between minor versions of a

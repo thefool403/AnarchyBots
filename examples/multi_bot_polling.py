@@ -33,10 +33,10 @@ from typing import Any
 
 from _demo_support import demo_server, main_guard, parse_demo_args
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.events import MessageEvent
-from AnarchyBot.exceptions import AnarchyError
-from AnarchyBot.multibot import ManagerConfig, MultiBotManager
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.events import MessageEvent
+from AnarchyBots.exceptions import AnarchyError
+from AnarchyBots.multibot import ManagerConfig, MultiBotManager
 
 REVOKED_DEMO_TOKEN = "anb_demo_this_token_was_revoked_0000"
 

@@ -9,15 +9,15 @@ from typing import Any
 import httpx
 import pytest
 
-from AnarchyBot.auth import StaticCredentialProvider
-from AnarchyBot.config import ClientConfig
-from AnarchyBot.observability import metrics as mdef
-from AnarchyBot.observability.hooks import ObservabilityHooks
-from AnarchyBot.observability.logging import InstanceLogger, get_logger
-from AnarchyBot.observability.metrics import InMemoryMetrics
-from AnarchyBot.observability.tracing import RecordingTracer
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.transport import AsyncTransport, RequestSpec, Transport
+from AnarchyBots.auth import StaticCredentialProvider
+from AnarchyBots.config import ClientConfig
+from AnarchyBots.observability import metrics as mdef
+from AnarchyBots.observability.hooks import ObservabilityHooks
+from AnarchyBots.observability.logging import InstanceLogger, get_logger
+from AnarchyBots.observability.metrics import InMemoryMetrics
+from AnarchyBots.observability.tracing import RecordingTracer
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.transport import AsyncTransport, RequestSpec, Transport
 
 from .conftest import TOKEN
 
@@ -123,7 +123,7 @@ class TestAsyncTransport:
         assert hooks.faults == 0
 
     async def test_api_error_is_counted_once_and_raised(self) -> None:
-        from AnarchyBot.exceptions import NotInChatError
+        from AnarchyBots.exceptions import NotInChatError
 
         metrics, _, hooks = fixture_parts()
         handler = httpx.MockTransport(lambda r: error(403, "not_in_chat", 3210))
@@ -173,13 +173,13 @@ class TestAsyncTransport:
             **transport_kwargs(httpx.MockTransport(lambda r: next(calls)), hooks)
         )
         try:
-            with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+            with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
                 await transport.request(me_spec())
         finally:
             await transport.aclose()
         series = [str(s) for spec in mdef.ALL_METRICS for s in metrics.series(spec)]
         spans = [(s.name, s.attributes, s.error_type) for s in tracer.spans]
-        sdk_logs = [r.getMessage() for r in caplog.records if r.name.split(".")[0] == "AnarchyBot"]
+        sdk_logs = [r.getMessage() for r in caplog.records if r.name.split(".")[0] == "AnarchyBots"]
         assert sdk_logs, "the SDK logged nothing, so this test would pass vacuously"
 
         # Secrets must not appear anywhere: not in the SDK's telemetry and not in ANY other logger's
@@ -196,7 +196,7 @@ class TestAsyncTransport:
         assert "anb_" not in everything
         assert "Authorization" not in everything
 
-        # URLs must not appear in the SDK's own telemetry. Only ``AnarchyBot.*`` records count here:
+        # URLs must not appear in the SDK's own telemetry. Only ``AnarchyBots.*`` records count here:
         # httpx logs ``HTTP Request: GET https://...`` on its *own* logger whenever some earlier test in
         # the same worker left the root logger at INFO (e.g. an example calling ``basicConfig``); that
         # line is third-party output, carries no secret, and is not what this test is about.

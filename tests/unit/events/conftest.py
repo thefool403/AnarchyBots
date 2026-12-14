@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.events import Event, MessageLikeEvent, parse_event
+from AnarchyBots.events import Event, MessageLikeEvent, parse_event
 
 if TYPE_CHECKING:
     from collections.abc import Callable

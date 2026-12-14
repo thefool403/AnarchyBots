@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.constants import Limits
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.models import (
+from AnarchyBots.constants import Limits
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.models import (
     Button,
     ChatMessage,
     EditMessageRequest,
@@ -19,7 +19,7 @@ from AnarchyBot.models import (
     Message,
     SendMessageRequest,
 )
-from AnarchyBot.utils.sentinel import UNSET
+from AnarchyBots.utils.sentinel import UNSET
 
 MEDIA_URL = "https://cdn.example.test/media/Qx7b2r1-640-480v2_00.webp"
 BOT_ID = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"

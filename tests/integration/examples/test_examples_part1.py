@@ -20,8 +20,8 @@ from typing import TYPE_CHECKING, Any
 import pytest
 import yaml
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.testing import FakeAnarchyServer, FakeClock
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.testing import FakeAnarchyServer, FakeClock
 
 if TYPE_CHECKING:
     from types import ModuleType

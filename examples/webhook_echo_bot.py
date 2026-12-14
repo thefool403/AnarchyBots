@@ -41,10 +41,10 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.events import MessageEvent
-from AnarchyBot.exceptions import AnarchyError
-from AnarchyBot.testing import sign_webhook
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.events import MessageEvent
+from AnarchyBots.exceptions import AnarchyError
+from AnarchyBots.testing import sign_webhook
 
 MAX_BODY_BYTES = 256 * 1024  # a signed event is small; refuse anything bigger BEFORE verifying
 

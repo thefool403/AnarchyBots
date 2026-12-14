@@ -12,11 +12,11 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from wh_support import NOW, OTHER_BOT_ID, OTHER_SECRET, SECRET, Delivery, build_delivery
 
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID
-from AnarchyBot.webhook import WebhookReceiver, WebhookResult, WebhookVerifier
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID
+from AnarchyBots.webhook import WebhookReceiver, WebhookResult, WebhookVerifier
 
 
 class FlakyQueue:
@@ -300,7 +300,7 @@ async def test_failed_unmark_is_remembered_so_the_retry_still_succeeds(
     queue = FlakyQueue(storage.queue, failures=1)
     receiver = make_receiver(storage, clock, dedup=dedup, queue=queue)
     delivery = build_delivery()
-    with caplog.at_level(logging.ERROR, logger="AnarchyBot"):
+    with caplog.at_level(logging.ERROR, logger="AnarchyBots"):
         first = await receiver.handle(delivery.body, delivery.headers)
     assert first.status == 503
     # the mark is still in the store (forget failed), yet the retry must be queued
@@ -323,7 +323,7 @@ async def test_unexpected_hook_errors_never_break_the_pipeline(
 
     receiver = make_receiver(storage, clock, on_result=hook)
     delivery = build_delivery()
-    with caplog.at_level(logging.ERROR, logger="AnarchyBot"):
+    with caplog.at_level(logging.ERROR, logger="AnarchyBots"):
         result = await receiver.handle(delivery.body, delivery.headers)
     assert result.ok
     assert [r.action for r in seen] == ["accepted"]
@@ -656,7 +656,7 @@ async def test_from_config_builds_a_working_receiver(
 ) -> None:
     from pydantic import SecretStr
 
-    from AnarchyBot.config import WebhookConfig
+    from AnarchyBots.config import WebhookConfig
 
     config = WebhookConfig(secrets=(SecretStr(SECRET),), require_https_proxy_header=True)
     receiver = WebhookReceiver.from_config(

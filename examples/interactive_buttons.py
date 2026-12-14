@@ -31,14 +31,14 @@ import time
 
 from _demo_support import DemoWorld, main_guard, open_async, parse_demo_args, run_for
 
-from AnarchyBot import AsyncAnarchyClient, Button
-from AnarchyBot.commands import (
+from AnarchyBots import AsyncAnarchyClient, Button
+from AnarchyBots.commands import (
     CommandContext,
     InteractionContext,
     MessageOwnerRegistry,
     OwnerAuthorizer,
 )
-from AnarchyBot.testing import FakeClock
+from AnarchyBots.testing import FakeClock
 
 
 def register(bot: AsyncAnarchyClient) -> MessageOwnerRegistry:

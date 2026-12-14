@@ -7,7 +7,7 @@ serves four places:
 | Stack | Subject | Where |
 |---|---|---|
 | request | `RequestSpec` → `ApiResponse` | around `transport.request()` (`AsyncMiddlewareTransport`) |
-| event | `Event` | `EventDispatcher.add_middleware(mw)` (owned by `AnarchyBot.events`) |
+| event | `Event` | `EventDispatcher.add_middleware(mw)` (owned by `AnarchyBots.events`) |
 | command | `CommandContext` | `CommandApp.use(mw)` |
 | interaction | `InteractionContext` | `CommandApp.use_interaction(mw)` |
 
@@ -39,14 +39,14 @@ your request middleware (this page)  ─▶  rate limiter (charged on EVERY atte
 ```
 
 Rate limiting, authentication and retries are **engine components**, not middleware: the transport already
-runs them for every attempt (`AnarchyBot.rate_limits`, `AnarchyBot.auth`, `AnarchyBot.retry`). Configure
+runs them for every attempt (`AnarchyBots.rate_limits`, `AnarchyBots.auth`, `AnarchyBots.retry`). Configure
 them through `ClientConfig`; do not re-implement them as layers.
 
 ## Request middleware and its guard rails
 
 ```python
 from dataclasses import replace
-from AnarchyBot.middleware import AsyncMiddlewareTransport
+from AnarchyBots.middleware import AsyncMiddlewareTransport
 
 
 async def tag_tenant(spec, call_next):
@@ -86,7 +86,7 @@ content, user ids, message ids, tokens and request bodies are never read, logged
 |---|---|
 | `LoggingMiddleware` | start/end with duration and outcome; failures log the exception **type** only (opt in to messages) |
 | `TimingMiddleware(callback)` | `callback(info, seconds, outcome)`; a failing callback is logged, never raised |
-| `MetricsMiddleware(recorder)` | event/command latency + outcome through the bounded-cardinality recorders of `AnarchyBot.observability` (requests come from `ObservabilityHooks`) |
+| `MetricsMiddleware(recorder)` | event/command latency + outcome through the bounded-cardinality recorders of `AnarchyBots.observability` (requests come from `ObservabilityHooks`) |
 | `PolicyMiddleware(predicate)` | gate on your own sync/async predicate; **fails closed** |
 | `ErrorMiddleware(handler)` | translate an error, or suppress it *explicitly* with a logged reason |
 
@@ -105,13 +105,13 @@ internals: a predicate and one header.
 import logging
 from dataclasses import replace
 
-from AnarchyBot.middleware import (
+from AnarchyBots.middleware import (
     AsyncMiddlewareTransport,
     LoggingMiddleware,
     PolicyDecision,
     PolicyMiddleware,
 )
-from AnarchyBot.commands import CommandApp
+from AnarchyBots.commands import CommandApp
 
 log = logging.getLogger("saas.policy")
 

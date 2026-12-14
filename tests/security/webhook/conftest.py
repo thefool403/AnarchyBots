@@ -11,9 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "unit" / "webhook")
 
 from wh_support import NOW, SAMPLE_BOT_ID, SECRET
 
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.webhook import WebhookReceiver, WebhookVerifier
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.webhook import WebhookReceiver, WebhookVerifier
 
 
 @pytest.fixture

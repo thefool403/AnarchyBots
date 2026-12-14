@@ -6,8 +6,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from AnarchyBot.config import ClientConfig, HTTPConfig
-from AnarchyBot.exceptions import ConfigurationError
+from AnarchyBots.config import ClientConfig, HTTPConfig
+from AnarchyBots.exceptions import ConfigurationError
 
 
 def test_defaults_match_the_architecture_contract() -> None:

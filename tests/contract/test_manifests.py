@@ -1,7 +1,7 @@
 """Contract manifests + synthetic fixtures: structure, consistency, cross-checks.
 
 Two independent transcriptions of the upstream docs exist: the JSON manifests/fixtures
-(``contracts/``, ``tests/fixtures/``) and the SDK's Python tables (``AnarchyBot.constants`` /
+(``contracts/``, ``tests/fixtures/``) and the SDK's Python tables (``AnarchyBots.constants`` /
 ``exceptions`` / ``rate_limits.rules``). The ``TestCrossCheck*`` classes compare them. A cross-check
 is **skipped only while the target module does not exist yet**; once it exists a missing or
 mismatching name is a failure.
@@ -653,8 +653,8 @@ def _require(obj: Any, name: str, module: str) -> Any:
 
 class TestCrossCheckConstants:
     def test_limits(self, api: dict[str, Any]) -> None:
-        mod = _need("AnarchyBot.constants")
-        limits = _require(mod, "Limits", "AnarchyBot.constants")
+        mod = _need("AnarchyBots.constants")
+        limits = _require(mod, "Limits", "AnarchyBots.constants")
         problems = []
         for lim in api["limits"]:
             const = lim["sdk_constant"]
@@ -670,29 +670,29 @@ class TestCrossCheckConstants:
         assert not problems, problems
 
     def test_event_types(self, events: dict[str, Any]) -> None:
-        mod = _need("AnarchyBot.constants")
-        assert set(_require(mod, "EVENT_TYPES", "AnarchyBot.constants")) == set(
+        mod = _need("AnarchyBots.constants")
+        assert set(_require(mod, "EVENT_TYPES", "AnarchyBots.constants")) == set(
             events["event_types"]
         )
-        assert len(_require(mod, "EVENT_TYPES", "AnarchyBot.constants")) == 13
+        assert len(_require(mod, "EVENT_TYPES", "AnarchyBots.constants")) == 13
 
     def test_api_prefix_and_base_url(self, api: dict[str, Any]) -> None:
-        mod = _need("AnarchyBot.constants")
-        assert _require(mod, "API_PREFIX", "AnarchyBot.constants") == api["api_prefix"]
+        mod = _need("AnarchyBots.constants")
+        assert _require(mod, "API_PREFIX", "AnarchyBots.constants") == api["api_prefix"]
         assert (
-            _require(mod, "DEFAULT_BASE_URL", "AnarchyBot.constants")
-            + _require(mod, "API_PREFIX", "AnarchyBot.constants")
+            _require(mod, "DEFAULT_BASE_URL", "AnarchyBots.constants")
+            + _require(mod, "API_PREFIX", "AnarchyBots.constants")
             == api["base_url"]
         )
 
     def test_staff_roles_and_prefix_symbols(self) -> None:
-        mod = _need("AnarchyBot.constants")
+        mod = _need("AnarchyBots.constants")
         assert (mod.ROLE_AGENT, mod.ROLE_LEADER, mod.ROLE_CURATOR) == (100, 101, 102)
         assert set(mod.STAFF_ROLES) == {100, 101, 102}
         assert set(mod.ALLOWED_PREFIX_SYMBOLS) == set("!$%&*+-=~>;")
 
     def test_error_table_if_provided(self, errors: dict[str, Any]) -> None:
-        mod = _need("AnarchyBot.constants")
+        mod = _need("AnarchyBots.constants")
         if not hasattr(mod, "ERROR_TABLE"):
             pytest.skip(
                 "constants.ERROR_TABLE is not part of the frozen interface and is not provided"
@@ -717,11 +717,11 @@ class TestCrossCheckExceptions:
     def test_error_classes_cover_exactly_the_documented_causes(
         self, errors: dict[str, Any]
     ) -> None:
-        mod = _need("AnarchyBot.exceptions")
-        classes = _require(mod, "ERROR_CLASSES", "AnarchyBot.exceptions")
+        mod = _need("AnarchyBots.exceptions")
+        classes = _require(mod, "ERROR_CLASSES", "AnarchyBots.exceptions")
         causes = {r["cause"] for r in errors["errors"]}
         assert set(classes) == causes
-        assert set(_require(mod, "KNOWN_ERROR_CAUSES", "AnarchyBot.exceptions")) == causes
+        assert set(_require(mod, "KNOWN_ERROR_CAUSES", "AnarchyBots.exceptions")) == causes
         assert len({classes[c] for c in causes}) == len(causes), (
             "every cause needs its own subclass"
         )
@@ -731,9 +731,9 @@ class TestCrossCheckExceptions:
     def test_error_from_response_maps_every_fixture(
         self, errors: dict[str, Any], api: dict[str, Any]
     ) -> None:
-        mod = _need("AnarchyBot.exceptions")
-        classes = _require(mod, "ERROR_CLASSES", "AnarchyBot.exceptions")
-        factory = _require(mod, "error_from_response", "AnarchyBot.exceptions")
+        mod = _need("AnarchyBots.exceptions")
+        classes = _require(mod, "ERROR_CLASSES", "AnarchyBots.exceptions")
+        factory = _require(mod, "error_from_response", "AnarchyBots.exceptions")
         for row in errors["errors"]:
             fx = fixture(f"errors/{row['cause']}.json")
             resp, req = fx["response"], fx["request"]
@@ -766,13 +766,13 @@ class TestCrossCheckExceptions:
         assert exc.rule == "bot-send"
 
     def test_shared_anarchy_status_maps_to_different_classes(self) -> None:
-        mod = _need("AnarchyBot.exceptions")
+        mod = _need("AnarchyBots.exceptions")
         c = mod.ERROR_CLASSES
         assert len({c["room_not_found"], c["room_kicked"], c["too_many_rooms"]}) == 3
 
     def test_unknown_cause_falls_back_to_unknown_api_error(self) -> None:
-        mod = _need("AnarchyBot.exceptions")
-        factory = _require(mod, "error_from_response", "AnarchyBot.exceptions")
+        mod = _need("AnarchyBots.exceptions")
+        factory = _require(mod, "error_from_response", "AnarchyBots.exceptions")
         for name in ("unknown_cause__4xx", "unknown_cause__5xx"):
             fx = fixture(f"errors/_http/{name}.json")
             resp = fx["response"]
@@ -788,8 +788,8 @@ class TestCrossCheckExceptions:
             assert exc.http_status == resp["status"]
 
     def test_server_message_echoing_the_token_is_redacted(self) -> None:
-        mod = _need("AnarchyBot.exceptions")
-        factory = _require(mod, "error_from_response", "AnarchyBot.exceptions")
+        mod = _need("AnarchyBots.exceptions")
+        factory = _require(mod, "error_from_response", "AnarchyBots.exceptions")
         fx = fixture("errors/_http/error_message_echoes_token.json")
         resp = fx["response"]
         exc = factory(
@@ -805,8 +805,8 @@ class TestCrossCheckExceptions:
 
 class TestCrossCheckRateLimits:
     def test_default_rules_match_manifest(self, rates: dict[str, Any]) -> None:
-        mod = _need("AnarchyBot.rate_limits.rules")
-        rules = _require(mod, "DEFAULT_RULES", "AnarchyBot.rate_limits.rules")
+        mod = _need("AnarchyBots.rate_limits.rules")
+        rules = _require(mod, "DEFAULT_RULES", "AnarchyBots.rate_limits.rules")
         assert set(rules) == EXPECTED_RULES
         problems = []
         for r in rates["rules"]:
@@ -823,8 +823,8 @@ class TestCrossCheckRateLimits:
         assert not problems, problems
 
     def test_rule_registry_routes_match_manifest(self, rates: dict[str, Any]) -> None:
-        mod = _need("AnarchyBot.rate_limits.rules")
-        registry_cls = _require(mod, "RuleRegistry", "AnarchyBot.rate_limits.rules")
+        mod = _need("AnarchyBots.rate_limits.rules")
+        registry_cls = _require(mod, "RuleRegistry", "AnarchyBots.rate_limits.rules")
         try:
             registry = registry_cls()
         except TypeError:

@@ -12,8 +12,8 @@ import time
 
 import pytest
 
-from AnarchyBot.exceptions import APIError, ProtocolError, ValidationError, error_from_response
-from AnarchyBot.utils.redact import preview, redact_headers, redact_mapping, redact_text
+from AnarchyBots.exceptions import APIError, ProtocolError, ValidationError, error_from_response
+from AnarchyBots.utils.redact import preview, redact_headers, redact_mapping, redact_text
 
 BUDGET_SECONDS = 1.0
 

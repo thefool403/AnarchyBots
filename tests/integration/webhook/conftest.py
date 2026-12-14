@@ -11,9 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "unit" / "webhook")
 
 from wh_support import NOW, OTHER_BOT_ID, OTHER_SECRET, SAMPLE_BOT_ID, SECRET
 
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.webhook import WebhookRouter
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.webhook import WebhookRouter
 
 ROUTE_A = "route-for-bot-a-0001"
 ROUTE_B = "route-for-bot-b-0002"

@@ -6,10 +6,10 @@ import asyncio
 
 import pytest
 
-from AnarchyBot.config import RateLimitConfig
-from AnarchyBot.exceptions import RateLimitWaitTimeoutError
-from AnarchyBot.rate_limits import IPCoordinator, MemoryBackend, RateLimiter
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.config import RateLimitConfig
+from AnarchyBots.exceptions import RateLimitWaitTimeoutError
+from AnarchyBots.rate_limits import IPCoordinator, MemoryBackend, RateLimiter
+from AnarchyBots.testing.clock import FakeClock
 
 N = 100
 SEND = "POST /threads/:threadId/messages"

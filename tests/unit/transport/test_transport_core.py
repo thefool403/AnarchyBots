@@ -10,8 +10,8 @@ from typing import Any
 import httpx
 import pytest
 
-from AnarchyBot.config import CircuitBreakerConfig
-from AnarchyBot.exceptions import (
+from AnarchyBots.config import CircuitBreakerConfig
+from AnarchyBots.exceptions import (
     ERROR_CLASSES,
     APIError,
     CircuitOpenError,
@@ -29,7 +29,7 @@ from AnarchyBot.exceptions import (
     UnknownAPIError,
     ValidationError,
 )
-from AnarchyBot.transport import RequestSpec
+from AnarchyBots.transport import RequestSpec
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
 ERROR_CAUSES = sorted(p.stem for p in (FIXTURES / "errors").glob("*.json"))
@@ -773,7 +773,7 @@ async def test_rate_limits_and_client_errors_do_not_trip_the_breaker(make, trans
 
 # ============================================================================ credentials
 async def test_replace_credentials_takes_effect_on_next_attempt(make, transport_kit):
-    from AnarchyBot.auth import StaticCredentialProvider
+    from AnarchyBots.auth import StaticCredentialProvider
 
     k = transport_kit
     h = make(k.ok(), k.ok())
@@ -794,7 +794,7 @@ async def test_invalid_token_is_never_retried(make, transport_kit):
 
 
 async def test_failing_credential_provider_surfaces_configuration_error(flavor, transport_kit):
-    from AnarchyBot.auth import CallableCredentialProvider
+    from AnarchyBots.auth import CallableCredentialProvider
 
     k = transport_kit
 
@@ -812,7 +812,7 @@ async def test_failing_credential_provider_surfaces_configuration_error(flavor, 
 
 # ============================================================================ lifecycle
 async def test_closed_transport_rejects_requests_and_close_is_idempotent(make, transport_kit):
-    from AnarchyBot.exceptions import ClosedClientError
+    from AnarchyBots.exceptions import ClosedClientError
 
     k = transport_kit
     h = make(k.ok())

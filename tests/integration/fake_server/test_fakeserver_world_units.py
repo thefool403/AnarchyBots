@@ -13,7 +13,7 @@ import httpx
 import pytest
 from fakeserver_helpers import Api, ok
 
-from AnarchyBot.testing import (
+from AnarchyBots.testing import (
     FakeAnarchyCore,
     FakeAnarchyServer,
     FakeBot,
@@ -25,11 +25,11 @@ from AnarchyBot.testing import (
     reference_verify,
     sign_webhook,
 )
-from AnarchyBot.testing._events import EventQueue, InvalidCursorError
-from AnarchyBot.testing._images import image_dimensions, sniff_image
-from AnarchyBot.testing._spec import ERROR_TABLE, EVENT_TYPES
-from AnarchyBot.testing._util import iso, new_uuid
-from AnarchyBot.testing._validate import (
+from AnarchyBots.testing._events import EventQueue, InvalidCursorError
+from AnarchyBots.testing._images import image_dimensions, sniff_image
+from AnarchyBots.testing._spec import ERROR_TABLE, EVENT_TYPES
+from AnarchyBots.testing._util import iso, new_uuid
+from AnarchyBots.testing._validate import (
     ApiError,
     embed_summary,
     parse_json_object,

@@ -33,15 +33,15 @@ from typing import TYPE_CHECKING, TextIO, cast
 import httpx
 from _demo_support import demo_server, main_guard, open_async, parse_demo_args
 
-from AnarchyBot.exceptions import AnarchyError
-from AnarchyBot.webhook.serve import ServeConsole, describe_missing_setup, serve_webhook
-from AnarchyBot.webhook.tunnel import NgrokTunnel, TunnelInfo
+from AnarchyBots.exceptions import AnarchyError
+from AnarchyBots.webhook.serve import ServeConsole, describe_missing_setup, serve_webhook
+from AnarchyBots.webhook.tunnel import NgrokTunnel, TunnelInfo
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from AnarchyBot import AsyncAnarchyClient
-    from AnarchyBot.events import MessageEvent
+    from AnarchyBots import AsyncAnarchyClient
+    from AnarchyBots.events import MessageEvent
 
 
 def register_handlers(bot: AsyncAnarchyClient, thread_id: str) -> None:

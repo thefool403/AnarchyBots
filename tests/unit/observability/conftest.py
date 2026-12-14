@@ -9,8 +9,8 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.exceptions import NetworkError
-from AnarchyBot.transport.hooks import ErrorInfo, RequestInfo, ResponseInfo, RetryInfo
+from AnarchyBots.exceptions import NetworkError
+from AnarchyBots.transport.hooks import ErrorInfo, RequestInfo, ResponseInfo, RetryInfo
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -131,8 +131,8 @@ def token() -> str:
 
 @pytest.fixture
 def anarchy_logger_state() -> Iterator[logging.Logger]:
-    """The ``AnarchyBot`` logger with its handlers/level restored after the test."""
-    logger = logging.getLogger("AnarchyBot")
+    """The ``AnarchyBots`` logger with its handlers/level restored after the test."""
+    logger = logging.getLogger("AnarchyBots")
     handlers = list(logger.handlers)
     level = logger.level
     propagate = logger.propagate

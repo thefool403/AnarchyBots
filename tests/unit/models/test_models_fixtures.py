@@ -13,7 +13,7 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.models import (
+from AnarchyBots.models import (
     ApiEnvelope,
     BotIdentity,
     ChatMessage,

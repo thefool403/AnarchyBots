@@ -12,8 +12,8 @@ from __future__ import annotations
 import asyncio
 from typing import Any
 
-from AnarchyBot.config import EventConfig
-from AnarchyBot.events import Event, EventDispatcher, parse_event
+from AnarchyBots.config import EventConfig
+from AnarchyBots.events import Event, EventDispatcher, parse_event
 
 BOT = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 _USER = {"uid": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d", "nickname": "Ana"}

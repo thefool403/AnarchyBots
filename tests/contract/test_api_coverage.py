@@ -46,8 +46,8 @@ def gen() -> Any:
 
 @pytest.fixture(scope="module")
 def clients() -> Any:
-    from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-    from AnarchyBot.testing import FakeAnarchyServer
+    from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+    from AnarchyBots.testing import FakeAnarchyServer
 
     server = FakeAnarchyServer()
     bot = server.create_bot(kind="community", name="coverage")
@@ -124,8 +124,8 @@ def test_every_documented_endpoint_has_fixtures_and_a_contract_case(gen: Any) ->
 
 # --------------------------------------------------------------------------------------------- events
 def test_every_documented_event_type_has_its_own_typed_class_that_the_fixture_parses_into() -> None:
-    from AnarchyBot.constants import EVENT_TYPES
-    from AnarchyBot.events.types import EVENT_CLASSES, UnknownEvent, parse_event
+    from AnarchyBots.constants import EVENT_TYPES
+    from AnarchyBots.events.types import EVENT_CLASSES, UnknownEvent, parse_event
 
     spec = _manifest("events-v1")
     types = [t["type"] for t in spec["types"]]
@@ -140,7 +140,7 @@ def test_every_documented_event_type_has_its_own_typed_class_that_the_fixture_pa
 
 # --------------------------------------------------------------------------------------------- errors
 def test_every_documented_error_cause_maps_to_a_dedicated_exception_class() -> None:
-    from AnarchyBot.exceptions import ERROR_CLASSES, KNOWN_ERROR_CAUSES, UnknownAPIError
+    from AnarchyBots.exceptions import ERROR_CLASSES, KNOWN_ERROR_CAUSES, UnknownAPIError
 
     causes = [e["cause"] for e in _manifest("errors-v1")["errors"]]
     assert len(causes) == 33
@@ -152,7 +152,7 @@ def test_every_documented_error_cause_maps_to_a_dedicated_exception_class() -> N
 
 # --------------------------------------------------------------------------------------------- rate rules
 def test_every_documented_rate_rule_and_route_is_in_the_registry() -> None:
-    from AnarchyBot.rate_limits.rules import DEFAULT_RULES, RuleRegistry
+    from AnarchyBots.rate_limits.rules import DEFAULT_RULES, RuleRegistry
 
     spec = _manifest("rate-limits-v1")
     assert {r["name"] for r in spec["rules"]} == set(DEFAULT_RULES)

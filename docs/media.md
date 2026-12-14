@@ -49,7 +49,7 @@ account). Reuse the returned URL for several sends, or let the client do it:
 ```python
 bot = AsyncAnarchyClient(
     token=TOKEN, media_cache=True
-)  # or a configured AnarchyBot.media.MediaCache(ttl=...)
+)  # or a configured AnarchyBots.media.MediaCache(ttl=...)
 await bot.media.upload(data)  # request
 await bot.media.upload(data)  # cache hit: no request (use_cache=False forces an upload)
 bot.media.cache.invalidate(url)  # explicit invalidation; cache.clear() drops everything
@@ -60,5 +60,5 @@ The cache is per client, bounded and expiring; it is **off** by default.
 ## Resizing (optional)
 
 Images over 512 KB are rejected, not silently shrunk. With the `media` extra (`pip install "AnarchyBots[media]"`,
-Pillow) `AnarchyBot.media.fit_image(data, max_bytes=...)` resizes or converts with decompression-bomb protection
+Pillow) `AnarchyBots.media.fit_image(data, max_bytes=...)` resizes or converts with decompression-bomb protection
 before you upload. Pillow is only imported when you call it.

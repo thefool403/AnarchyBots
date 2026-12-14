@@ -10,11 +10,11 @@ from typing import TYPE_CHECKING, Any
 import httpx
 import pytest
 
-from AnarchyBot.auth import SecretToken, authorization_header
-from AnarchyBot.events import parse_event
-from AnarchyBot.events.types import UnknownEvent
-from AnarchyBot.media.source import read_media_source
-from AnarchyBot.storage.sqlite import SqliteStorage
+from AnarchyBots.auth import SecretToken, authorization_header
+from AnarchyBots.events import parse_event
+from AnarchyBots.events.types import UnknownEvent
+from AnarchyBots.media.source import read_media_source
+from AnarchyBots.storage.sqlite import SqliteStorage
 
 if TYPE_CHECKING:
     from pathlib import Path

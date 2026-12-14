@@ -9,7 +9,7 @@ import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.storage import MemoryStorage, SqliteStorage, new_owner_token
+from AnarchyBots.storage import MemoryStorage, SqliteStorage, new_owner_token
 
 N_BOTS = 100
 
@@ -117,7 +117,7 @@ def test_property_distinct_bot_ids_have_distinct_keyspaces(a: str, b: str, curso
 
 @pytest.mark.parametrize("trick", ["a:b", "a{b}", "a*", "a?", "a[1]", "a b", "a\nb", "../a", "a/b"])
 async def test_key_injection_in_bot_id_is_rejected(env, trick) -> None:
-    from AnarchyBot.exceptions import ValidationError
+    from AnarchyBots.exceptions import ValidationError
 
     with pytest.raises(ValidationError):
         await env.storage.cursors.set(trick, "1")

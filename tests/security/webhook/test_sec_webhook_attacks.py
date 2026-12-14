@@ -16,12 +16,12 @@ import time
 import pytest
 from wh_support import NOW, OTHER_BOT_ID, OTHER_SECRET, SECRET, build_delivery
 
-from AnarchyBot.exceptions import ConfigurationError, WebhookVerificationError
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID
-from AnarchyBot.testing.signing import compute_signature
-from AnarchyBot.webhook import (
+from AnarchyBots.exceptions import ConfigurationError, WebhookVerificationError
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID
+from AnarchyBots.testing.signing import compute_signature
+from AnarchyBots.webhook import (
     MAX_SECRETS,
     WebhookReceiver,
     WebhookRouter,
@@ -44,7 +44,7 @@ def test_signature_lengths_are_checked_before_any_constant_time_compare(
         operands.append((len(a), len(b)))
         return real(a, b)
 
-    monkeypatch.setattr("AnarchyBot.webhook.verify.hmac.compare_digest", spy)
+    monkeypatch.setattr("AnarchyBots.webhook.verify.hmac.compare_digest", spy)
     for length in range(140):
         delivery = build_delivery()
         delivery.headers["X-Anarchy-Bot-Signature"] = "v1=" + "a" * length
@@ -65,7 +65,7 @@ def test_comparison_is_constant_time_primitive_for_every_secret(
         calls += 1
         return real(a, b)
 
-    monkeypatch.setattr("AnarchyBot.webhook.verify.hmac.compare_digest", spy)
+    monkeypatch.setattr("AnarchyBots.webhook.verify.hmac.compare_digest", spy)
     verifier = WebhookVerifier([SECRET, OTHER_SECRET, "third"], clock=clock)
     delivery = build_delivery(secret=OTHER_SECRET)
     verifier.verify(delivery.body, delivery.headers)
@@ -168,8 +168,8 @@ async def test_unauthenticated_bodies_are_never_json_parsed(
     def forbidden(*args, **kwargs):  # type: ignore[no-untyped-def]
         raise AssertionError("an unauthenticated body was parsed")
 
-    monkeypatch.setattr("AnarchyBot.webhook.verify.loads_limited", forbidden)
-    monkeypatch.setattr("AnarchyBot.webhook.verify.parse_event", forbidden)
+    monkeypatch.setattr("AnarchyBots.webhook.verify.loads_limited", forbidden)
+    monkeypatch.setattr("AnarchyBots.webhook.verify.parse_event", forbidden)
     bomb = b"[" * 100_000
     for headers in (
         {},

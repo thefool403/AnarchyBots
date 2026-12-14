@@ -31,8 +31,8 @@ from collections.abc import Callable, Sequence
 
 from _demo_support import main_guard, open_async, parse_demo_args
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.events import MessageEvent
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.events import MessageEvent
 
 
 def install_signal_handlers(

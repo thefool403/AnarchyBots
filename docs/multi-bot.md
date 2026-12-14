@@ -7,7 +7,7 @@ at all - see [distributed-workers.md](distributed-workers.md).)
 
 ```python
 import asyncio
-from AnarchyBot.multibot import MultiBotManager
+from AnarchyBots.multibot import MultiBotManager
 
 
 async def main(tokens: dict[str, str]) -> None:
@@ -74,7 +74,7 @@ state; the SDK never closes, mutates or logs it.
 
 ```python
 import ssl
-from AnarchyBot.multibot import MultiBotManager
+from AnarchyBots.multibot import MultiBotManager
 
 manager = MultiBotManager()  # builds and shares a default context
 manager = MultiBotManager(tls_context=ssl.create_default_context())  # or bring your own

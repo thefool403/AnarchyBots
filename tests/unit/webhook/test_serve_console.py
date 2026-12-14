@@ -10,9 +10,9 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.transport.hooks import ErrorInfo, RequestInfo, ResponseInfo
-from AnarchyBot.webhook.receiver import WebhookResult
-from AnarchyBot.webhook.serve import (
+from AnarchyBots.transport.hooks import ErrorInfo, RequestInfo, ResponseInfo
+from AnarchyBots.webhook.receiver import WebhookResult
+from AnarchyBots.webhook.serve import (
     DELIVERY_HINTS,
     LOG_CATEGORIES,
     ServeConsole,
@@ -330,8 +330,8 @@ class TestCommunityAndUpdates:
         assert "Update available" not in self.guide()
 
     def test_the_lookup_only_happens_on_a_terminal(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        from AnarchyBot import _updates
-        from AnarchyBot.webhook import serve
+        from AnarchyBots import _updates
+        from AnarchyBots.webhook import serve
 
         monkeypatch.setattr(
             _updates, "latest_release", lambda _env, **_kw: _updates.Release("99.0.0")

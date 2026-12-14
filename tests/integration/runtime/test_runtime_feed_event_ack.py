@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.events import AckHandle, Acknowledgement, AckTracker, EventCompletion
+from AnarchyBots.events import AckHandle, Acknowledgement, AckTracker, EventCompletion
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable

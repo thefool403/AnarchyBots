@@ -5,9 +5,9 @@ from __future__ import annotations
 import io
 from typing import TYPE_CHECKING, Any
 
-from AnarchyBot.cli import main
-from AnarchyBot.events.poller import MissedEvents, PollerError
-from AnarchyBot.exceptions import NetworkError
+from AnarchyBots.cli import main
+from AnarchyBots.events.poller import MissedEvents, PollerError
+from AnarchyBots.exceptions import NetworkError
 
 if TYPE_CHECKING:
     import pytest

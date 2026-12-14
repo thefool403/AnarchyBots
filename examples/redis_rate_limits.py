@@ -44,10 +44,10 @@ import time
 
 from _demo_support import DemoWorld, demo_server, get_token_from_env, main_guard, parse_demo_args
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.auth import SecretToken
-from AnarchyBot.config import ClientConfig, StorageConfig
-from AnarchyBot.rate_limits import IPCoordinator, RedisBackend
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.auth import SecretToken
+from AnarchyBots.config import ClientConfig, StorageConfig
+from AnarchyBots.rate_limits import IPCoordinator, RedisBackend
 
 REDIS_ENV = "ANARCHY_REDIS_URL"
 

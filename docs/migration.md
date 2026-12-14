@@ -71,7 +71,7 @@ server.say(thread, user, "!ping")
 import asyncio
 import contextlib
 
-from AnarchyBot import AsyncAnarchyClient, Button
+from AnarchyBots import AsyncAnarchyClient, Button
 
 
 async def main() -> None:

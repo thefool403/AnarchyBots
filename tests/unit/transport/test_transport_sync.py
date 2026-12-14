@@ -9,10 +9,10 @@ from typing import Any
 import httpx
 import pytest
 
-from AnarchyBot.auth import StaticCredentialProvider
-from AnarchyBot.exceptions import ClosedClientError, RequestTimeoutError
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.transport import Transport
+from AnarchyBots.auth import StaticCredentialProvider
+from AnarchyBots.exceptions import ClosedClientError, RequestTimeoutError
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.transport import Transport
 
 
 def build(k: Any, handler: Any, *, config: Any = None, clock: Any = None) -> Transport:

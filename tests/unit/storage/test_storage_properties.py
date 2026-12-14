@@ -6,9 +6,9 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from hypothesis.stateful import RuleBasedStateMachine, invariant, rule
 
-from AnarchyBot.storage import MemoryStorage, QueueFullError
-from AnarchyBot.storage.memory import MemoryDedupStore
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.storage import MemoryStorage, QueueFullError
+from AnarchyBots.storage.memory import MemoryDedupStore
+from AnarchyBots.testing.clock import FakeClock
 
 BOT = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 event_ids = st.sampled_from([f"e{i}" for i in range(12)])

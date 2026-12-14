@@ -5,8 +5,8 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from AnarchyBot.config import CircuitBreakerConfig, ClientConfig, HTTPConfig, RetryConfig
-from AnarchyBot.exceptions import (
+from AnarchyBots.config import CircuitBreakerConfig, ClientConfig, HTTPConfig, RetryConfig
+from AnarchyBots.exceptions import (
     APIError,
     CircuitOpenError,
     DeliveryUncertainError,
@@ -16,8 +16,8 @@ from AnarchyBot.exceptions import (
     RequestTimeoutError,
     ValidationError,
 )
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.transport import RawResponse, RequestExecutor, RequestSpec
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.transport import RawResponse, RequestExecutor, RequestSpec
 
 
 def make_executor(**retry: object) -> tuple[RequestExecutor, FakeClock]:

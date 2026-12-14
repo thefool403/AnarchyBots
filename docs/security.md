@@ -12,8 +12,8 @@ The token sends messages **and**, for a bot without a webhook, reads every event
 password.
 
 ```python
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.auth import EnvCredentialProvider
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.auth import EnvCredentialProvider
 
 # Opt in to the environment explicitly; the SDK never reads it behind your back.
 async with AsyncAnarchyClient(credentials=EnvCredentialProvider("ANARCHY_BOT_TOKEN")) as bot:
@@ -53,7 +53,7 @@ code, not by an end user or by environment variables:
 | Turn TLS verification off | `admin_approved=True, allow_insecure_tls=True` — **do not do this outside a throw-away test** |
 
 ```python
-from AnarchyBot.config import ClientConfig
+from AnarchyBots.config import ClientConfig
 
 config = ClientConfig.development(
     local_base_url="http://127.0.0.1:8080"
@@ -78,7 +78,7 @@ config = ClientConfig.development(
 
 ## 3. Logging and diagnostics
 
-* The SDK never configures global logging. It writes to the `AnarchyBot.*` loggers.
+* The SDK never configures global logging. It writes to the `AnarchyBots.*` loggers.
 * Exceptions, `repr`s, hook views and log records are redacted: `anb_…` tokens, `Authorization`/`Bot`/`Bearer`
   values, LiveKit JWT grants, webhook signatures (`v1=…`), URL passwords (proxy URLs) and `token=`/`secret=`
   style fields. Server text echoed into an error is bounded and redacted, and the *exact* token is also
@@ -89,12 +89,12 @@ config = ClientConfig.development(
 
 ```python
 import logging
-from AnarchyBot.observability import InstanceLogger
+from AnarchyBots.observability import InstanceLogger
 
 log = InstanceLogger(logging.getLogger("myapp.bot"), secrets=[my_database_password])
 ```
 
-* If you attach your own handler to `AnarchyBot.*`, add `AnarchyBot.observability.RedactingFilter` to it.
+* If you attach your own handler to `AnarchyBots.*`, add `AnarchyBots.observability.RedactingFilter` to it.
 * Metrics use a fixed, low-cardinality label set (endpoint template, method, status class, error cause,
   rule). Never add user, message or thread identifiers as labels.
 * Error reporters that capture local variables (Sentry with `include_local_variables`, `rich` tracebacks with
@@ -106,7 +106,7 @@ Use the framework-independent core (or the Starlette / FastAPI / Flask adapters;
 [`webhooks.md`](webhooks.md)):
 
 ```python
-from AnarchyBot.webhook import WebhookVerifier
+from AnarchyBots.webhook import WebhookVerifier
 
 verifier = WebhookVerifier([current_secret, previous_secret])  # both accepted during a rotation
 delivery = verifier.verify(
@@ -171,7 +171,7 @@ A chat member chooses every character of a message, a nickname and a command arg
   propagate:
 
 ```python
-class MyPurger:  # implements AnarchyBot.storage.MessageContentPurger
+class MyPurger:  # implements AnarchyBots.storage.MessageContentPurger
     async def purge(self, bot_id: str, thread_id: str, message_id: str) -> None: ...
 
 
@@ -202,7 +202,7 @@ dispatcher.add_purger(MyPurger())  # called on every `message.deleted` event
 * Pin and audit dependencies: `pip-audit` and `bandit` run in CI; the core depends only on `httpx` and
   `pydantic`. Optional extras (`redis`, `media`, `live`, `webhook`, …) add their own risk surface only when
   installed.
-* Tests use `AnarchyBot.testing.FakeAnarchyServer`; real-API tests are opt-in (`-m live_api`) and must use a
+* Tests use `AnarchyBots.testing.FakeAnarchyServer`; real-API tests are opt-in (`-m live_api`) and must use a
   dedicated test bot and community — never load-test the production API.
 
 ## 10. Checklist before going live

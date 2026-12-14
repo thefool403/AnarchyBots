@@ -8,12 +8,12 @@ from typing import TYPE_CHECKING, Any
 import pytest
 from rest_harness import ME_BODY, Script
 
-from AnarchyBot import AnarchyClient, Embed
-from AnarchyBot.config import ClientConfig
-from AnarchyBot.exceptions import ConfigurationError, ProtocolError
-from AnarchyBot.media import MediaCache
-from AnarchyBot.resources._context import ClientContext
-from AnarchyBot.resources._ops import parse_model
+from AnarchyBots import AnarchyClient, Embed
+from AnarchyBots.config import ClientConfig
+from AnarchyBots.exceptions import ConfigurationError, ProtocolError
+from AnarchyBots.media import MediaCache
+from AnarchyBots.resources._context import ClientContext
+from AnarchyBots.resources._ops import parse_model
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -115,7 +115,7 @@ async def test_an_unregistrable_url_from_the_server_never_breaks_the_call(
 
 
 def test_context_rejects_an_unknown_upload_content_type_mode() -> None:
-    from AnarchyBot.observability.logging import InstanceLogger
+    from AnarchyBots.observability.logging import InstanceLogger
 
     with pytest.raises(ConfigurationError, match="upload_content_type"):
         ClientContext(config=ClientConfig(), log=InstanceLogger(), upload_content_type="weird")  # type: ignore[arg-type]
@@ -126,7 +126,7 @@ def test_context_rejects_an_unknown_upload_content_type_mode() -> None:
 
 
 def test_parse_model_turns_builder_validation_errors_into_protocol_errors() -> None:
-    from AnarchyBot.transport import ApiResponse
+    from AnarchyBots.transport import ApiResponse
 
     resp = ApiResponse(200, {}, {}, 0, None, None, False, None, 1, {})
     with pytest.raises(ProtocolError) as caught:
@@ -147,7 +147,7 @@ async def test_listeners_see_every_verified_identity(api: Api, script: Script) -
 async def test_merge_bot_info_without_identity_is_a_no_op(make_api: Callable[..., Api]) -> None:
     api = make_api()
     try:
-        from AnarchyBot.models import BotInfo
+        from AnarchyBots.models import BotInfo
 
         info: Any = BotInfo.model_validate(dict(ME_BODY["bot"]))
         api.client._ctx.merge_bot_info(info)

@@ -10,16 +10,16 @@ from typing import TYPE_CHECKING
 import pytest
 from wh_support import SECRET, build_delivery
 
-from AnarchyBot.config import EventConfig
-from AnarchyBot.events import Event, EventDispatcher
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID, make_event
-from AnarchyBot.webhook import WebhookReceiver, WebhookVerifier, WebhookWorker
+from AnarchyBots.config import EventConfig
+from AnarchyBots.events import Event, EventDispatcher
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID, make_event
+from AnarchyBots.webhook import WebhookReceiver, WebhookVerifier, WebhookWorker
 
 if TYPE_CHECKING:
-    from AnarchyBot.storage.protocols import QueuedEvent
+    from AnarchyBots.storage.protocols import QueuedEvent
 
 
 async def put_event(

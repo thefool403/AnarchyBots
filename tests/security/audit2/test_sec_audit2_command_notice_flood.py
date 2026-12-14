@@ -14,9 +14,9 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.commands import CommandApp, CommandContext, Cooldown, require_staff
-from AnarchyBot.events import MessageLikeEvent, parse_event
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.commands import CommandApp, CommandContext, Cooldown, require_staff
+from AnarchyBots.events import MessageLikeEvent, parse_event
+from AnarchyBots.testing.clock import FakeClock
 
 BOT_ID = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 THREAD = "48213"

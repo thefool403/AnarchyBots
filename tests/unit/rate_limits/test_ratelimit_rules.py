@@ -6,9 +6,9 @@ import dataclasses
 
 import pytest
 
-from AnarchyBot.config import RuleOverride
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.rate_limits import (
+from AnarchyBots.config import RuleOverride
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.rate_limits import (
     ALL_ROUTES,
     DEFAULT_RULES,
     IP_RULE_NAME,

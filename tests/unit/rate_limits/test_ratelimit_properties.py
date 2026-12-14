@@ -8,7 +8,7 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 from rl_helpers import make_rule, req
 
-from AnarchyBot.rate_limits import MemoryBackend, RateLimitRule
+from AnarchyBots.rate_limits import MemoryBackend, RateLimitRule
 
 SETTINGS = settings(
     max_examples=200,

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from AnarchyBot.media import MediaCache, MediaUrlGuard, UntrustedMediaUrlError
+from AnarchyBots.media import MediaCache, MediaUrlGuard, UntrustedMediaUrlError
 
 pytestmark = pytest.mark.security
 

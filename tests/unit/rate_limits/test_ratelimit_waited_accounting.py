@@ -8,9 +8,9 @@ always, Windows 3.13+) a few microseconds of overhead made every send count as "
 
 from __future__ import annotations
 
-from AnarchyBot.config import RateLimitConfig
-from AnarchyBot.rate_limits import RateLimiter
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.config import RateLimitConfig
+from AnarchyBots.rate_limits import RateLimiter
+from AnarchyBots.testing.clock import FakeClock
 
 
 class TickingClock(FakeClock):

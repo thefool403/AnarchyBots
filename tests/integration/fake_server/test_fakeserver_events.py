@@ -11,8 +11,8 @@ import httpx
 import pytest
 from fakeserver_helpers import Api, err, ok
 
-from AnarchyBot.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeThread
-from AnarchyBot.testing._spec import EVENT_TYPES
+from AnarchyBots.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeThread
+from AnarchyBots.testing._spec import EVENT_TYPES
 
 pytestmark = pytest.mark.integration
 

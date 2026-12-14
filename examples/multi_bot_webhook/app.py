@@ -39,14 +39,14 @@ import httpx
 from _demo_support import demo_server, main_guard, parse_demo_args
 from secrets_resolver import TenantDirectory
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.events import MessageEvent
-from AnarchyBot.exceptions import AnarchyError
-from AnarchyBot.multibot import MultiBotManager
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import sign_webhook
-from AnarchyBot.webhook import WebhookRouter
-from AnarchyBot.webhook.starlette_app import create_webhook_app
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.events import MessageEvent
+from AnarchyBots.exceptions import AnarchyError
+from AnarchyBots.multibot import MultiBotManager
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import sign_webhook
+from AnarchyBots.webhook import WebhookRouter
+from AnarchyBots.webhook.starlette_app import create_webhook_app
 
 
 def register_handlers(client: AsyncAnarchyClient, name: str, thread_id: str) -> None:

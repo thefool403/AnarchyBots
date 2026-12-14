@@ -11,8 +11,8 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.config import EventConfig
-from AnarchyBot.events import (
+from AnarchyBots.config import EventConfig
+from AnarchyBots.events import (
     Event,
     EventDispatcher,
     EventPage,
@@ -25,7 +25,7 @@ from AnarchyBot.events import (
     QueueSink,
     iter_events_sync,
 )
-from AnarchyBot.exceptions import (
+from AnarchyBots.exceptions import (
     AuthenticationError,
     ClosedClientError,
     ConfigurationError,
@@ -38,9 +38,9 @@ from AnarchyBot.exceptions import (
     ServiceUnavailableError,
     WebhookModeError,
 )
-from AnarchyBot.observability.metrics import EVENTS_MISSED, InMemoryMetrics
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.observability.metrics import EVENTS_MISSED, InMemoryMetrics
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing.clock import FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence

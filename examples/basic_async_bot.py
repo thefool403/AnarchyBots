@@ -21,7 +21,7 @@ from collections.abc import Sequence
 
 from _demo_support import main_guard, open_async, parse_demo_args
 
-from AnarchyBot import Button, Embed
+from AnarchyBots import Button, Embed
 
 
 async def main(argv: Sequence[str] | None = None) -> int:

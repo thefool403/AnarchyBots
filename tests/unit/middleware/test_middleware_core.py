@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.middleware import MiddlewareStack, SyncMiddlewareStack
+from AnarchyBots.middleware import MiddlewareStack, SyncMiddlewareStack
 
 
 def tracer(name: str, log: list[str]) -> Any:

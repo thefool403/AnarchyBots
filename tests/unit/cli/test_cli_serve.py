@@ -10,10 +10,10 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.cli import main
+from AnarchyBots.cli import main
 
 if TYPE_CHECKING:
-    from AnarchyBot.webhook.serve import ServeConsole
+    from AnarchyBots.webhook.serve import ServeConsole
 
 TOKEN = "anb_test_stubstubstubstub"
 SECRET = "whsec_test_synthetic_0123456789"
@@ -56,8 +56,8 @@ class Harness:
             self.tunnels.append(options)
             return SimpleNamespace(name="ngrok", options=options)
 
-        monkeypatch.setattr("AnarchyBot.cli._commands.serve_webhook", fake_serve)
-        monkeypatch.setattr("AnarchyBot.cli._commands._make_ngrok_tunnel", fake_tunnel)
+        monkeypatch.setattr("AnarchyBots.cli._commands.serve_webhook", fake_serve)
+        monkeypatch.setattr("AnarchyBots.cli._commands._make_ngrok_tunnel", fake_tunnel)
 
     def run(
         self,

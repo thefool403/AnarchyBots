@@ -2,7 +2,7 @@
 
 Checks, with only ``httpx`` + ``pydantic`` installed:
 
-1. every ``AnarchyBot.*`` module imports, or fails with ``MissingDependencyError`` - never a bare
+1. every ``AnarchyBots.*`` module imports, or fails with ``MissingDependencyError`` - never a bare
    ``ImportError`` / ``ModuleNotFoundError`` for an optional package;
 2. ``utils.optional.require`` produces an actionable message naming the exact ``pip install`` command
    for every documented extra whose backing package is absent.
@@ -18,9 +18,9 @@ import importlib.util
 import pkgutil
 import sys
 
-import AnarchyBot
-from AnarchyBot.exceptions import MissingDependencyError
-from AnarchyBot.utils.optional import require
+import AnarchyBots
+from AnarchyBots.exceptions import MissingDependencyError
+from AnarchyBots.utils.optional import require
 
 #: extra name -> (importable module that the extra provides, PyPI distribution name)
 EXTRAS: dict[str, tuple[str, str]] = {
@@ -41,7 +41,7 @@ EXTRAS: dict[str, tuple[str, str]] = {
 
 def check_imports() -> list[str]:
     problems: list[str] = []
-    for info in pkgutil.walk_packages(AnarchyBot.__path__, prefix="AnarchyBot."):
+    for info in pkgutil.walk_packages(AnarchyBots.__path__, prefix="AnarchyBots."):
         name = info.name
         if name.endswith(".__main__"):
             continue
@@ -88,7 +88,7 @@ def main() -> int:
         for problem in problems:
             print(f"  - {problem}")
         return 1
-    print(f"OK: all AnarchyBot modules import; python {sys.version.split()[0]}")
+    print(f"OK: all AnarchyBots modules import; python {sys.version.split()[0]}")
     return 0
 
 

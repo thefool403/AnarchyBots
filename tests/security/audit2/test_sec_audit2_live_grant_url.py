@@ -17,9 +17,9 @@ from typing import Any
 import pytest
 from pydantic import SecretStr
 
-from AnarchyBot.live.errors import RtcConnectionError
-from AnarchyBot.live.livekit_adapter import LiveKitAdapter
-from AnarchyBot.models.live import LiveGrant
+from AnarchyBots.live.errors import RtcConnectionError
+from AnarchyBots.live.livekit_adapter import LiveKitAdapter
+from AnarchyBots.models.live import LiveGrant
 
 TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJib3QifQ.c2lnbmF0dXJl"  # a made-up JWT-shaped value
 

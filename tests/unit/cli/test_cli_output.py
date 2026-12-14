@@ -10,8 +10,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from AnarchyBot.cli import _output
-from AnarchyBot.cli._output import Printer, mask_url, plain_table, prune_wire, safe_text
+from AnarchyBots.cli import _output
+from AnarchyBots.cli._output import Printer, mask_url, plain_table, prune_wire, safe_text
 
 #: Built from code points: this file must never contain a literal bidi/control character.
 RLO = chr(0x202E)

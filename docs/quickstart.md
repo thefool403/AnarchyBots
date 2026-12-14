@@ -39,7 +39,7 @@ TOKEN = os.environ["ANARCHY_BOT_TOKEN"]
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
+from AnarchyBots import AsyncAnarchyClient
 
 
 async def main() -> None:
@@ -59,7 +59,7 @@ The client owns one connection pool: create it once per bot and share it between
 
 ```python
 # doctest: run
-from AnarchyBot import AnarchyClient
+from AnarchyBots import AnarchyClient
 
 with AnarchyClient(token=TOKEN) as bot:
     identity = bot.me()
@@ -75,7 +75,7 @@ needs an event loop and never calls `asyncio.run`.
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient, Button, Embed
+from AnarchyBots import AsyncAnarchyClient, Button, Embed
 
 
 async def main() -> None:
@@ -113,7 +113,7 @@ server.say(thread, user, "!ping")
 import asyncio
 import contextlib
 
-from AnarchyBot import AsyncAnarchyClient, Button
+from AnarchyBots import AsyncAnarchyClient, Button
 
 
 async def main() -> None:
@@ -157,7 +157,7 @@ server.say(thread, user, "!ping")
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
+from AnarchyBots import AsyncAnarchyClient
 
 
 async def main() -> None:
@@ -192,8 +192,8 @@ a failing handler never stops the bot. Delivery is **at-least-once**, so keep ha
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.exceptions import MessageNotFoundError, RateLimitError
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.exceptions import MessageNotFoundError, RateLimitError
 
 
 async def main() -> None:

@@ -39,17 +39,17 @@ import argparse
 
 from _demo_support import DemoWorld, main_guard, open_async, parse_demo_args, run_for
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.config import LiveConfig
-from AnarchyBot.exceptions import CapabilityError, MissingDependencyError
-from AnarchyBot.live import (
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.config import LiveConfig
+from AnarchyBots.exceptions import CapabilityError, MissingDependencyError
+from AnarchyBots.live import (
     LiveRoomManager,
     MockRtcAdapter,
     RejoinCooldownError,
     RoomState,
     ToneSource,
 )
-from AnarchyBot.testing import FakeClock
+from AnarchyBots.testing import FakeClock
 
 TONE_HZ = 440.0
 

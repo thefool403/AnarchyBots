@@ -1,4 +1,4 @@
-"""Hierarchy, cause mapping and multi-family inheritance of ``AnarchyBot.exceptions``."""
+"""Hierarchy, cause mapping and multi-family inheritance of ``AnarchyBots.exceptions``."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot import exceptions as exc
-from AnarchyBot.constants import ERROR_TABLE, Limits
+from AnarchyBots import exceptions as exc
+from AnarchyBots.constants import ERROR_TABLE, Limits
 
 ALL_CAUSES = sorted(ERROR_TABLE)
 

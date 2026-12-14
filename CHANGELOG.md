@@ -7,6 +7,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the import package is renamed from `AnarchyBot` to `AnarchyBots`, so the install name and the import name
+  are now the same. Replace `import AnarchyBot` with `import AnarchyBots` and `from AnarchyBot import ...` with
+  `from AnarchyBots import ...`. The `anarchy-bot` command is unchanged. Versions up to 0.3.2 keep the old import name.
+
 ## [0.3.2] - 2026-12-15
 
 ### Fixed

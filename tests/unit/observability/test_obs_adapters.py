@@ -8,10 +8,10 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.exceptions import MissingDependencyError
-from AnarchyBot.observability import metrics as mdef
-from AnarchyBot.observability.otel import OpenTelemetryMetrics, OpenTelemetryTracer
-from AnarchyBot.observability.prometheus import PrometheusMetrics
+from AnarchyBots.exceptions import MissingDependencyError
+from AnarchyBots.observability import metrics as mdef
+from AnarchyBots.observability.otel import OpenTelemetryMetrics, OpenTelemetryTracer
+from AnarchyBots.observability.prometheus import PrometheusMetrics
 
 prom = pytest.importorskip("prometheus_client")
 otel_sdk_metrics = pytest.importorskip("opentelemetry.sdk.metrics")
@@ -23,7 +23,7 @@ BOT = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 class TestLazyImports:
     def test_importing_the_sdk_never_imports_optional_telemetry_libs(self) -> None:
         code = (
-            "import sys, AnarchyBot.observability as o;"
+            "import sys, AnarchyBots.observability as o;"
             "bad=[m for m in ('prometheus_client','opentelemetry') if m in sys.modules];"
             "print(','.join(bad)); sys.exit(1 if bad else 0)"
         )

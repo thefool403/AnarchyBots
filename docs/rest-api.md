@@ -6,7 +6,7 @@ shortcuts. Everything below is the **SDK's** surface; the upstream reference is
 <https://api.anarchyapps.org/developers/bots> and wins wherever they differ.
 
 ```python
-from AnarchyBot import AsyncAnarchyClient, Button, Embed
+from AnarchyBots import AsyncAnarchyClient, Button, Embed
 
 async with AsyncAnarchyClient(token=TOKEN) as bot:
     identity = await bot.me()  # GET /me (call once at start-up)

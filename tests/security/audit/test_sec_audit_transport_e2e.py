@@ -18,18 +18,18 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.auth import StaticCredentialProvider
-from AnarchyBot.config import ClientConfig, RetryConfig
-from AnarchyBot.exceptions import (
+from AnarchyBots.auth import StaticCredentialProvider
+from AnarchyBots.config import ClientConfig, RetryConfig
+from AnarchyBots.exceptions import (
     AnarchyError,
     NetworkError,
     ProtocolError,
     RateLimitError,
     ValidationError,
 )
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.transport import AsyncTransport, RequestSpec
-from AnarchyBot.transport.parsing import parse_retry_after
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.transport import AsyncTransport, RequestSpec
+from AnarchyBots.transport.parsing import parse_retry_after
 
 # Not ``anb_``-shaped on purpose: explicit-secret redaction must not depend on the documented prefix.
 TOKEN = "tok_Zq81Lm02b9X7c3Pq81aLm02bZk3c9"
@@ -94,7 +94,7 @@ def _sdk_frame_locals(exc: BaseException) -> str:
         seen.add(id(current))
         summary = traceback.TracebackException.from_exception(current, capture_locals=True).stack
         for frame in summary:
-            if "/AnarchyBot/" in frame.filename.replace("\\", "/"):
+            if "/AnarchyBots/" in frame.filename.replace("\\", "/"):
                 out.extend(f"{k}={v}" for k, v in (frame.locals or {}).items())
         pending.extend([current.__cause__, current.__context__])
     return "\n".join(out)
@@ -117,7 +117,7 @@ def _everything_said_about(exc: BaseException) -> str:
 async def test_token_in_a_low_level_error_message_never_surfaces(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    caplog.set_level(logging.DEBUG, logger="AnarchyBot")
+    caplog.set_level(logging.DEBUG, logger="AnarchyBots")
     hooks = Recorder()
 
     def handler(request: httpx.Request) -> httpx.Response:

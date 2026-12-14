@@ -8,7 +8,7 @@ import threading
 import pytest
 from rl_helpers import make_rule, req
 
-from AnarchyBot.rate_limits import MemoryBackend, RateLimitBackend
+from AnarchyBots.rate_limits import MemoryBackend, RateLimitBackend
 
 NOW = 100.0
 

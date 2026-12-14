@@ -16,7 +16,7 @@ A sample can be preceded by an HTML comment ``<!-- doctest-setup ... -->`` (invi
 Python body is executed first in the same namespace, e.g. to make a user write ``!ping`` in the fake chat.
 
 Blocks without a marker are only syntax-checked (``ast.parse``), so a typo can never sit in the docs
-unnoticed. Executed blocks run against an in-process :class:`~AnarchyBot.testing.FakeAnarchyServer` and
+unnoticed. Executed blocks run against an in-process :class:`~AnarchyBots.testing.FakeAnarchyServer` and
 **never touch the network**: while a block runs, the SDK clients' constructors get the fake server's transport
 injected (unless the block passes its own ``httpx_transport``), so samples can be written exactly as a user
 would write them (``AsyncAnarchyClient(token=TOKEN)``).
@@ -162,7 +162,7 @@ def check_syntax(block: Block) -> None:
 
 def _has_custom_origin(config: Any) -> bool:
     """A sample that points the client at its own ``base_url`` (e.g. ``fake.serve()``) keeps real HTTP."""
-    from AnarchyBot.constants import DEFAULT_BASE_URL
+    from AnarchyBots.constants import DEFAULT_BASE_URL
 
     http = getattr(config, "http", None)
     base_url = getattr(http, "base_url", DEFAULT_BASE_URL)
@@ -173,7 +173,7 @@ class Harness:
     """The fake world a sample runs in. Create one per executed block (state never leaks)."""
 
     def __init__(self) -> None:
-        from AnarchyBot.testing import FakeAnarchyServer
+        from AnarchyBots.testing import FakeAnarchyServer
 
         # Upstream only starts keeping events after the first ``GET /events``; the samples' hidden setup
         # writes messages *before* the sample starts polling, so keep events from the start here.
@@ -206,8 +206,8 @@ class Harness:
         }
 
     def __enter__(self) -> Harness:
-        from AnarchyBot.async_client import AsyncAnarchyClient
-        from AnarchyBot.client import AnarchyClient
+        from AnarchyBots.async_client import AsyncAnarchyClient
+        from AnarchyBots.client import AnarchyClient
 
         for cls, make in (
             (AsyncAnarchyClient, self.server.async_transport),

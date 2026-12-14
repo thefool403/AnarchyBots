@@ -7,10 +7,10 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.config import EventConfig, LiveConfig
-from AnarchyBot.events import EventDispatcher
-from AnarchyBot.exceptions import CapabilityError
-from AnarchyBot.live import (
+from AnarchyBots.config import EventConfig, LiveConfig
+from AnarchyBots.events import EventDispatcher
+from AnarchyBots.exceptions import CapabilityError
+from AnarchyBots.live import (
     LiveRoomManager,
     LiveRoomSession,
     MockLiveAPI,
@@ -22,15 +22,15 @@ from AnarchyBot.live import (
     RtcConnectionError,
     ToneSource,
 )
-from AnarchyBot.live.manager import ROOM_EVENT_TYPES
-from AnarchyBot.models.live import LiveRoom
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID
+from AnarchyBots.live.manager import ROOM_EVENT_TYPES
+from AnarchyBots.models.live import LiveRoom
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from AnarchyBot.events.types import Event
-    from AnarchyBot.testing.clock import FakeClock
+    from AnarchyBots.events.types import Event
+    from AnarchyBots.testing.clock import FakeClock
 
 S = RoomState
 BOT = SAMPLE_BOT_ID
@@ -317,7 +317,7 @@ async def test_one_failing_session_does_not_block_the_shutdown_of_the_others(
         raise RuntimeError("cleanup bug")
 
     first.aclose = boom  # type: ignore[method-assign]
-    with caplog.at_level("WARNING", logger="AnarchyBot.live.manager"):
+    with caplog.at_level("WARNING", logger="AnarchyBots.live.manager"):
         await fx.manager.shutdown()
     assert second.closed
     assert "closing a live-room session failed" in caplog.text
@@ -332,8 +332,8 @@ async def test_async_context_manager_shuts_down(fx: Fixture) -> None:
 
 
 async def test_metrics_follow_the_rooms(clock: FakeClock, live_event: Callable[..., Event]) -> None:
-    from AnarchyBot.observability.labels import live_state_label
-    from AnarchyBot.observability.metrics import LIVE_ROOMS, LIVE_TRANSITIONS, InMemoryMetrics
+    from AnarchyBots.observability.labels import live_state_label
+    from AnarchyBots.observability.metrics import LIVE_ROOMS, LIVE_TRANSITIONS, InMemoryMetrics
 
     metrics = InMemoryMetrics()
     fx = Fixture(clock, live_event)

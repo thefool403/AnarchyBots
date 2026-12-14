@@ -2,7 +2,7 @@
 
 Every example can run in two modes:
 
-* ``--demo`` - zero setup: an in-process :class:`~AnarchyBot.testing.FakeAnarchyServer` plays the
+* ``--demo`` - zero setup: an in-process :class:`~AnarchyBots.testing.FakeAnarchyServer` plays the
   Anarchy API with synthetic credentials and a scripted chat, so the example runs for a few seconds
   and exits 0. Nothing leaves your machine.
 * real mode - the bot token is read from the ``ANARCHY_BOT_TOKEN`` environment variable (never from
@@ -40,9 +40,9 @@ import time
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.auth import SecretToken
-from AnarchyBot.testing import (
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.auth import SecretToken
+from AnarchyBots.testing import (
     FakeAnarchyServer,
     FakeBot,
     FakeThread,
@@ -118,7 +118,7 @@ def parse_demo_args(
 
 
 def get_token_from_env(var: str = TOKEN_ENV) -> SecretToken:
-    """Return the bot token from ``var`` as a :class:`~AnarchyBot.auth.SecretToken` (repr is masked).
+    """Return the bot token from ``var`` as a :class:`~AnarchyBots.auth.SecretToken` (repr is masked).
 
     Exits with a clear message naming the variable when it is missing; the value is never printed.
     """
@@ -168,8 +168,8 @@ class DemoWorld:
     release; the context managers exist so examples read like real resources).
 
     Attributes:
-        server: the :class:`~AnarchyBot.testing.FakeAnarchyServer` (full admin API for scripting).
-        bot / bots: the default bot (and all bots) as :class:`~AnarchyBot.testing.FakeBot`; their
+        server: the :class:`~AnarchyBots.testing.FakeAnarchyServer` (full admin API for scripting).
+        bot / bots: the default bot (and all bots) as :class:`~AnarchyBots.testing.FakeBot`; their
             ``token`` is synthetic and only handed to the SDK clients, never printed.
         thread: the default chat (``thread_id`` ``"48213"``).
         user / staff: two people - ``Ana`` (not a member, role ``None``) and ``Leo`` (leader, role 101).

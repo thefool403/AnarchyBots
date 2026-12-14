@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.commands import (
+from AnarchyBots.commands import (
     CommandApp,
     CommandContext,
     Group,
@@ -91,7 +91,7 @@ class TestIsolatedCallbacks:
         async def unknown(event: Any, name: str) -> None:
             raise RuntimeError("x")
 
-        with caplog.at_level(logging.WARNING, logger="AnarchyBot.commands"):
+        with caplog.at_level(logging.WARNING, logger="AnarchyBots.commands"):
             assert await app.process_message(make.message("!nope")) is False
         assert "unknown-command handler raised RuntimeError" in caplog.text
 
@@ -112,7 +112,7 @@ class TestAccessors:
         ctx = InteractionContext(
             app=app, event=make.interaction("x"), client=None, route="x", suffix=""
         )
-        from AnarchyBot.commands import CommandError
+        from AnarchyBots.commands import CommandError
 
         with pytest.raises(CommandError):
             await ctx.reply("hi")

@@ -9,8 +9,8 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.constants import EVENT_TYPES, ROLE_AGENT, ROLE_CURATOR, ROLE_LEADER
-from AnarchyBot.events import (
+from AnarchyBots.constants import EVENT_TYPES, ROLE_AGENT, ROLE_CURATOR, ROLE_LEADER
+from AnarchyBots.events import (
     EVENT_CLASSES,
     Event,
     EventPage,
@@ -31,7 +31,7 @@ from AnarchyBot.events import (
     is_known_event_type,
     parse_event,
 )
-from AnarchyBot.exceptions import ProtocolError
+from AnarchyBots.exceptions import ProtocolError
 
 EXPECTED_CLASS = {
     "message": MessageEvent,

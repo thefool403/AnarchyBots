@@ -6,8 +6,8 @@ import io
 
 import pytest
 
-from AnarchyBot.constants import Limits
-from AnarchyBot.media import (
+from AnarchyBots.constants import Limits
+from AnarchyBots.media import (
     MediaSourceError,
     MediaTooLargeError,
     UnsupportedMediaTypeError,

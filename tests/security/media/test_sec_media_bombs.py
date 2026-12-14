@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-from AnarchyBot.media import (
+from AnarchyBots.media import (
     MediaTooLargeError,
     fit_image,
     probe_image,

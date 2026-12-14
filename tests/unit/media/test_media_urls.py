@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from AnarchyBot.exceptions import MediaError, ValidationError
-from AnarchyBot.media import MediaUrlGuard, UntrustedMediaUrlError, canonical_media_url
+from AnarchyBots.exceptions import MediaError, ValidationError
+from AnarchyBots.media import MediaUrlGuard, UntrustedMediaUrlError, canonical_media_url
 
 GOOD = "https://cdn.anarchy.example/media/Qx7b2r1-640-480v2_00.webp"
 

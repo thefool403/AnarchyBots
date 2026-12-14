@@ -8,10 +8,10 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.config import ClientConfig, EventConfig
-from AnarchyBot.events import MissedEvents, PollerConflictError
-from AnarchyBot.exceptions import AuthenticationError, WebhookModeError
-from AnarchyBot.storage import MemoryStorage
+from AnarchyBots.config import ClientConfig, EventConfig
+from AnarchyBots.events import MissedEvents, PollerConflictError
+from AnarchyBots.exceptions import AuthenticationError, WebhookModeError
+from AnarchyBots.storage import MemoryStorage
 
 pytestmark = pytest.mark.integration
 

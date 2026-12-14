@@ -13,10 +13,10 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.auth import StaticCredentialProvider
-from AnarchyBot.config import ClientConfig
-from AnarchyBot.exceptions import NetworkError, ProtocolError, RequestTimeoutError
-from AnarchyBot.transport import AsyncTransport, RequestSpec, Transport
+from AnarchyBots.auth import StaticCredentialProvider
+from AnarchyBots.config import ClientConfig
+from AnarchyBots.exceptions import NetworkError, ProtocolError, RequestTimeoutError
+from AnarchyBots.transport import AsyncTransport, RequestSpec, Transport
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator

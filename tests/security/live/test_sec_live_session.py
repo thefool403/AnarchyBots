@@ -9,10 +9,10 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.config import LiveConfig
-from AnarchyBot.events import parse_event
-from AnarchyBot.exceptions import error_from_response
-from AnarchyBot.live import (
+from AnarchyBots.config import LiveConfig
+from AnarchyBots.events import parse_event
+from AnarchyBots.exceptions import error_from_response
+from AnarchyBots.live import (
     LiveKitAdapter,
     LiveRoomManager,
     LiveRoomSession,
@@ -23,8 +23,8 @@ from AnarchyBot.live import (
     RtcConnectionError,
     ToneSource,
 )
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID, make_event
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID, make_event
 
 SECRET = "mock-token-not-a-real-jwt"
 GRANT_URL = "livekit.invalid"
@@ -338,7 +338,7 @@ async def test_the_livekit_adapter_connects_with_auto_subscribe_disabled() -> No
 
     rtc = SimpleNamespace(Room=Room, RoomOptions=SimpleNamespace_kwargs)
     adapter = LiveKitAdapter(rtc_module=rtc)
-    from AnarchyBot.live.mock_adapter import _fresh_grant
+    from AnarchyBots.live.mock_adapter import _fresh_grant
 
     await adapter.connect(_fresh_grant("bot:x:1"))
     assert options == [{"auto_subscribe": False, "dynacast": False}]

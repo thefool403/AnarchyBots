@@ -7,9 +7,9 @@ import threading
 
 import pytest
 
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.media import MediaCache, MediaCacheStats
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.media import MediaCache, MediaCacheStats
+from AnarchyBots.testing.clock import FakeClock
 
 
 def digest(label: str) -> str:

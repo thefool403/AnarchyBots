@@ -13,15 +13,15 @@ from typing import Any
 import psutil
 import pytest
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.config import ClientConfig, RateLimitConfig, RuleOverride
-from AnarchyBot.exceptions import ClosedClientError, ConfigurationError
-from AnarchyBot.multibot import ManagerConfig, ManagerFullError, MultiBotManager, WorkerState
-from AnarchyBot.rate_limits import IPCoordinator
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.testing.signing import sign_webhook
-from AnarchyBot.utils.clock import SystemClock
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.config import ClientConfig, RateLimitConfig, RuleOverride
+from AnarchyBots.exceptions import ClosedClientError, ConfigurationError
+from AnarchyBots.multibot import ManagerConfig, ManagerFullError, MultiBotManager, WorkerState
+from AnarchyBots.rate_limits import IPCoordinator
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.testing.signing import sign_webhook
+from AnarchyBots.utils.clock import SystemClock
 
 pytestmark = pytest.mark.integration
 

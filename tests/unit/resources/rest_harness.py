@@ -14,9 +14,9 @@ from typing import TYPE_CHECKING, Any
 
 import httpx
 
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.config import ClientConfig, RateLimitConfig
-from AnarchyBot.testing import FakeClock
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.config import ClientConfig, RateLimitConfig
+from AnarchyBots.testing import FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping

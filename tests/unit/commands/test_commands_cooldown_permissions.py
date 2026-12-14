@@ -9,7 +9,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.commands import (
+from AnarchyBots.commands import (
     AllowAll,
     CommandRegistrationError,
     Cooldown,
@@ -24,8 +24,8 @@ from AnarchyBot.commands import (
     require_roles,
     require_staff,
 )
-from AnarchyBot.commands.cooldown import as_cooldowns
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.commands.cooldown import as_cooldowns
+from AnarchyBots.testing.clock import FakeClock
 
 
 def ctx(role: Any = None, uid: str = "u1") -> Any:
@@ -265,7 +265,7 @@ class TestPolicies:
         def boom(c: Any) -> bool:
             raise RuntimeError("db is down: password=hunter2")
 
-        with caplog.at_level("WARNING", logger="AnarchyBot.commands"):
+        with caplog.at_level("WARNING", logger="AnarchyBots.commands"):
             decision = await evaluate_policy(boom, ctx(101))
         assert not decision.allowed
         assert "RuntimeError" in caplog.text

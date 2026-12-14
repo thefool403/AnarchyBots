@@ -44,11 +44,11 @@ from pathlib import Path
 
 from _demo_support import DemoWorld, main_guard, open_async, parse_demo_args, run_for
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.commands import CommandContext
-from AnarchyBot.config import LiveConfig
-from AnarchyBot.exceptions import AnarchyError, MissingDependencyError
-from AnarchyBot.live import (
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.commands import CommandContext
+from AnarchyBots.config import LiveConfig
+from AnarchyBots.exceptions import AnarchyError, MissingDependencyError
+from AnarchyBots.live import (
     FFmpegNotFoundError,
     LiveRoomManager,
     LiveRoomSession,
@@ -57,7 +57,7 @@ from AnarchyBot.live import (
     PlaylistRunner,
     QueueItem,
 )
-from AnarchyBot.testing import FakeClock
+from AnarchyBots.testing import FakeClock
 
 AUDIO_SUFFIXES = {".wav", ".mp3", ".ogg", ".flac", ".m4a", ".opus"}
 

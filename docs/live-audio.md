@@ -26,7 +26,7 @@ licences for whatever it plays**; Anarchy does not download, store or relay audi
 pip install "AnarchyBots[live]"        # adds LiveKit (module: livekit.rtc)
 ```
 
-* The core REST client works **without** the extra. `import AnarchyBot.live` never imports LiveKit; only
+* The core REST client works **without** the extra. `import AnarchyBots.live` never imports LiveKit; only
   constructing `LiveKitAdapter` does, and a missing package raises `MissingDependencyError` with the exact
   command above *before any grant is requested*.
 * **FFmpeg is optional and separate** (it is a program, not a Python package). It is only needed to decode
@@ -65,17 +65,17 @@ DISCONNECTED --join--> JOINING --grant--> CONNECTING --connected--> WAITING_READ
 | `ENDED` | The room ended (`room.end`). No cooldown. |
 | `FAILED` | A join or reconnect failed (the reason was raised/logged). A manual `join()` may retry. |
 
-The transition table is explicit (`AnarchyBot.live.ALLOWED_TRANSITIONS`); anything else raises
+The transition table is explicit (`AnarchyBots.live.ALLOWED_TRANSITIONS`); anything else raises
 `InvalidRoomTransitionError`. Listen with `session.add_state_listener(cb)`.
 
 ## Quick start
 
 ```python
 import asyncio
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.events import EventDispatcher
-from AnarchyBot.config import EventConfig
-from AnarchyBot.live import LiveRoomManager
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.events import EventDispatcher
+from AnarchyBots.config import EventConfig
+from AnarchyBots.live import LiveRoomManager
 
 
 async def main() -> None:
@@ -207,7 +207,7 @@ closed**: a button press carries no role, so never make a privileged action depe
 ## Testing without LiveKit
 
 ```python
-from AnarchyBot.live import LiveRoomSession, MockLiveAPI, MockRtcAdapter
+from AnarchyBots.live import LiveRoomSession, MockLiveAPI, MockRtcAdapter
 
 api = MockLiveAPI(bot_id=BOT_ID)  # hands out synthetic grants, scriptable failures
 session = LiveRoomSession(BOT_ID, "48213", api, MockRtcAdapter, clock=FakeClock())
@@ -215,7 +215,7 @@ session = LiveRoomSession(BOT_ID, "48213", api, MockRtcAdapter, clock=FakeClock(
 
 `MockRtcAdapter.calls` records the ordered adapter calls (assert that `"publish"` never precedes the
 ready event), `simulate_disconnect()` triggers the reconnect path and `MockAudioSink` records frames.
-Use `AnarchyBot.testing.clock.FakeClock` to make back-offs and cooldowns instantaneous.
+Use `AnarchyBots.testing.clock.FakeClock` to make back-offs and cooldowns instantaneous.
 
 ## Errors
 
@@ -231,7 +231,7 @@ Use `AnarchyBot.testing.clock.FakeClock` to make back-offs and cooldowns instant
 | `AudioFormatError` / `AudioSourceError` / `FFmpegError` / `FFmpegNotFoundError` | audio source problems |
 | `InvalidRoomTransitionError` | a state-machine violation (a bug in the caller) |
 
-All derive from `AnarchyBot.exceptions.LiveRoomError`.
+All derive from `AnarchyBots.exceptions.LiveRoomError`.
 
 ## Known limits
 

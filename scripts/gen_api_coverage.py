@@ -3,7 +3,7 @@
 The matrix is *derived*, never hand-edited: every row is checked against the real code and the real tests.
 
 * REST: each documented endpoint (``contracts/api-v1.json``) is mapped to SDK methods that must exist on BOTH
-  :class:`~AnarchyBot.AsyncAnarchyClient` (awaitable) and :class:`~AnarchyBot.AnarchyClient` (blocking) with
+  :class:`~AnarchyBots.AsyncAnarchyClient` (awaitable) and :class:`~AnarchyBots.AnarchyClient` (blocking) with
   identical parameters; every response fixture of the operation must have a case in the contract test, and at
   least one unit/integration test must call a mapped method.
 * Events: the fixture of each documented type must parse into its own typed class (never ``UnknownEvent``).
@@ -120,73 +120,73 @@ NON_REST: tuple[tuple[str, str, tuple[str, ...], tuple[str, ...]], ...] = (
     (
         "`Authorization: Bot` auth, token never in URL/logs",
         "native header; SDK secret handling",
-        ("AnarchyBot/auth.py", "AnarchyBot/transport"),
+        ("AnarchyBots/auth.py", "AnarchyBots/transport"),
         ("tests/unit/config/test_auth_*.py", "tests/security/transport/*.py"),
     ),
     (
         "Envelope + `anarchy:error` parsing, one exception per cause",
         "native; SDK exceptions",
-        ("AnarchyBot/exceptions.py", "AnarchyBot/transport/parsing.py"),
+        ("AnarchyBots/exceptions.py", "AnarchyBots/transport/parsing.py"),
         ("tests/unit/kernel/test_exceptions_*.py", "tests/contract/test_rest_errors.py"),
     ),
     (
         "Rate rules + `Retry-After` + `X-RateLimit-Rule`",
         "native rules; SDK limiter (memory + Redis)",
-        ("AnarchyBot/rate_limits",),
+        ("AnarchyBots/rate_limits",),
         ("tests/unit/rate_limits/*.py",),
     ),
     (
         "`Idempotency-Key` / `Idempotent-Replayed`",
         "native header; SDK key management + retry rules",
-        ("AnarchyBot/retry/idempotency.py", "AnarchyBot/resources/messages.py"),
+        ("AnarchyBots/retry/idempotency.py", "AnarchyBots/resources/messages.py"),
         ("tests/unit/retry/*.py", "tests/integration/rest/*.py"),
     ),
     (
         "Long polling + cursor + `missed`",
         "native; SDK poller, cursor stores, lease",
-        ("AnarchyBot/events/poller.py", "AnarchyBot/storage"),
+        ("AnarchyBots/events/poller.py", "AnarchyBots/storage"),
         ("tests/unit/events/test_events_poller*.py", "tests/unit/storage/*.py"),
     ),
     (
         "Webhook signature `v1=` HMAC-SHA256, replay window, dedup",
         "native format; SDK verifier + receiver + router",
-        ("AnarchyBot/webhook/verify.py", "AnarchyBot/webhook/receiver.py"),
+        ("AnarchyBots/webhook/verify.py", "AnarchyBots/webhook/receiver.py"),
         ("tests/unit/webhook/*.py", "tests/security/webhook/*.py"),
     ),
     (
         "`command` split with the bot prefix; `trigger`",
         "native fields",
-        ("AnarchyBot/events/types.py",),
+        ("AnarchyBots/events/types.py",),
         ("tests/unit/events/*.py",),
     ),
     (
         "Slash/backslash command parsing",
         "**SDK convenience** (application-level parsing, not native slash commands)",
-        ("AnarchyBot/commands",),
+        ("AnarchyBots/commands",),
         ("tests/unit/commands/*.py", "tests/security/commands/*.py"),
     ),
     (
         "Button interactions",
         "native event; SDK router with fail-closed authorisation",
-        ("AnarchyBot/commands/interactions.py",),
+        ("AnarchyBots/commands/interactions.py",),
         ("tests/unit/commands/test_commands_interactions.py",),
     ),
     (
         "LiveKit grant, `room.*` events",
         "native grant/events; SDK room state machine + audio",
-        ("AnarchyBot/live",),
+        ("AnarchyBots/live",),
         ("tests/unit/live/*.py", "tests/security/live/*.py"),
     ),
     (
         "Media upload (PNG/JPEG/WebP/GIF, 512 KB)",
         "native; SDK validation, processing, cache, URL guard",
-        ("AnarchyBot/media", "AnarchyBot/resources/media.py"),
+        ("AnarchyBots/media", "AnarchyBots/resources/media.py"),
         ("tests/unit/media/*.py", "tests/security/media/*.py"),
     ),
     (
         "Multi-bot management",
         "**SDK convenience**",
-        ("AnarchyBot/multibot",),
+        ("AnarchyBots/multibot",),
         ("tests/unit/multibot/*.py", "tests/integration/multibot/*.py"),
     ),
 )
@@ -243,8 +243,8 @@ def _shape(fn: Any) -> tuple[tuple[str, str, str, str], ...]:
 
 def _make_clients() -> tuple[Any, Any, Any]:
     """Build one client of each flavour on the in-process fake server (no network)."""
-    from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-    from AnarchyBot.testing import FakeAnarchyServer
+    from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+    from AnarchyBots.testing import FakeAnarchyServer
 
     server = FakeAnarchyServer()
     bot = server.create_bot(kind="community", name="coverage")
@@ -371,7 +371,7 @@ def _rest(report: Report, aclient: Any, sclient: Any) -> None:
 
 
 def _events(report: Report) -> None:
-    from AnarchyBot.events.types import EVENT_CLASSES, UnknownEvent, parse_event
+    from AnarchyBots.events.types import EVENT_CLASSES, UnknownEvent, parse_event
 
     spec = _load("events-v1")
     event_tests = _files(("tests/unit/events/*.py", "tests/security/events/*.py"))
@@ -423,8 +423,8 @@ def _events(report: Report) -> None:
 
 
 def _errors(report: Report) -> None:
-    from AnarchyBot.constants import ERROR_TABLE
-    from AnarchyBot.exceptions import ERROR_CLASSES, UnknownAPIError, error_from_response
+    from AnarchyBots.constants import ERROR_TABLE
+    from AnarchyBots.exceptions import ERROR_CLASSES, UnknownAPIError, error_from_response
 
     spec = _load("errors-v1")
     err_test_exists = (ROOT / ERROR_TEST).is_file()
@@ -488,7 +488,7 @@ def _errors(report: Report) -> None:
 
 
 def _rules(report: Report) -> None:
-    from AnarchyBot.rate_limits.rules import DEFAULT_RULES, RuleRegistry
+    from AnarchyBots.rate_limits.rules import DEFAULT_RULES, RuleRegistry
 
     spec = _load("rate-limits-v1")
     registry = RuleRegistry()
@@ -547,7 +547,7 @@ def _non_rest(report: Report) -> None:
         report.non_rest.append(
             [
                 feature,
-                ", ".join(f"`{p.removeprefix('AnarchyBot/')}`" for p in paths),
+                ", ".join(f"`{p.removeprefix('AnarchyBots/')}`" for p in paths),
                 kind,
                 f"{len(tests)} test file(s)",
                 "verified" if not notes else "; ".join(notes),

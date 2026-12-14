@@ -1,6 +1,6 @@
 # Testing your bot
 
-The SDK ships `AnarchyBot.testing`, everything you need to test a bot **without the network, without real credentials
+The SDK ships `AnarchyBots.testing`, everything you need to test a bot **without the network, without real credentials
 and without waiting**:
 
 | Tool | What it is |
@@ -19,8 +19,8 @@ same fake; the examples on this documentation site are executed against it.)
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.testing import FakeAnarchyServer
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.testing import FakeAnarchyServer
 
 fake = FakeAnarchyServer()
 account = fake.create_bot(kind="developer", name="Test bot")  # .token is a synthetic anb_... token
@@ -56,8 +56,8 @@ parsed `command`, an `interaction` when a button is pressed, `message.deleted`, 
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient, Button
-from AnarchyBot.testing import FakeAnarchyServer
+from AnarchyBots import AsyncAnarchyClient, Button
+from AnarchyBots.testing import FakeAnarchyServer
 
 fake = FakeAnarchyServer(
     queue_starts_active=True
@@ -102,8 +102,8 @@ Other helpers on the fake: `press_button`, `edit_user_message`, `delete_user_mes
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.testing import FakeAnarchyServer, FakeClock
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.testing import FakeAnarchyServer, FakeClock
 
 fake = FakeAnarchyServer()
 account = fake.create_bot()
@@ -148,9 +148,9 @@ the real upstream rules (`429` + `Retry-After` + `X-RateLimit-Rule`).
 # doctest: run
 import json
 
-from AnarchyBot.exceptions import WebhookVerificationError
-from AnarchyBot.testing import factories, sign_webhook
-from AnarchyBot.webhook import WebhookVerifier
+from AnarchyBots.exceptions import WebhookVerificationError
+from AnarchyBots.testing import factories, sign_webhook
+from AnarchyBots.webhook import WebhookVerifier
 
 SECRET = "whsec_test_0123456789abcdef"  # synthetic
 BOT_ID = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
@@ -181,8 +181,8 @@ The SDK's tests use `pytest` with `pytest-asyncio` in auto mode. A typical fixtu
 import pytest
 import pytest_asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.testing import FakeAnarchyServer, FakeClock
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.testing import FakeAnarchyServer, FakeClock
 
 
 @pytest.fixture
@@ -215,9 +215,9 @@ custom origin is a deliberate, administrator-only decision, say so explicitly:
 
 ```python
 # doctest: run
-from AnarchyBot import AnarchyClient, ClientConfig
-from AnarchyBot.config import HTTPConfig, NetworkConfig
-from AnarchyBot.testing import FakeAnarchyServer
+from AnarchyBots import AnarchyClient, ClientConfig
+from AnarchyBots.config import HTTPConfig, NetworkConfig
+from AnarchyBots.testing import FakeAnarchyServer
 
 fake = FakeAnarchyServer()
 account = fake.create_bot()

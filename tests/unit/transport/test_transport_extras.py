@@ -11,9 +11,9 @@ from typing import Any
 import httpx
 import pytest
 
-from AnarchyBot.auth import CallableCredentialProvider, StaticCredentialProvider
-from AnarchyBot.config import CircuitBreakerConfig, ClientConfig, HTTPConfig, NetworkConfig
-from AnarchyBot.exceptions import (
+from AnarchyBots.auth import CallableCredentialProvider, StaticCredentialProvider
+from AnarchyBots.config import CircuitBreakerConfig, ClientConfig, HTTPConfig, NetworkConfig
+from AnarchyBots.exceptions import (
     AnarchyError,
     AuthenticationError,
     ClosedClientError,
@@ -24,10 +24,10 @@ from AnarchyBot.exceptions import (
     RateLimitError,
     ValidationError,
 )
-from AnarchyBot.retry import CircuitBreaker, Outcome
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.transport import RequestSpec, Transport, TransportHooks
-from AnarchyBot.transport._httpx import build_client_kwargs
+from AnarchyBots.retry import CircuitBreaker, Outcome
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.transport import RequestSpec, Transport, TransportHooks
+from AnarchyBots.transport._httpx import build_client_kwargs
 
 
 # ----------------------------------------------------------------------------- non-JSON 401 / 429
@@ -139,7 +139,7 @@ async def test_5xx_and_unreadable_2xx_count_as_outages(make, transport_kit):
 
 
 async def test_total_timeout_failures_feed_the_breaker(transport_kit):
-    from AnarchyBot.transport import AsyncTransport
+    from AnarchyBots.transport import AsyncTransport
 
     k = transport_kit
 
@@ -355,7 +355,7 @@ def test_http2_requires_the_optional_dependency(monkeypatch):
 
 
 async def test_http2_client_can_be_constructed(transport_kit):
-    from AnarchyBot.transport import AsyncTransport
+    from AnarchyBots.transport import AsyncTransport
 
     k = transport_kit
     transport = AsyncTransport(

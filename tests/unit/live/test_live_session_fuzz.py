@@ -10,10 +10,10 @@ from typing import Any
 from hypothesis import HealthCheck, example, given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.config import LiveConfig
-from AnarchyBot.events import parse_event
-from AnarchyBot.exceptions import LiveRoomError
-from AnarchyBot.live import (
+from AnarchyBots.config import LiveConfig
+from AnarchyBots.events import parse_event
+from AnarchyBots.exceptions import LiveRoomError
+from AnarchyBots.live import (
     LiveRoomSession,
     MockLiveAPI,
     MockRtcAdapter,
@@ -21,8 +21,8 @@ from AnarchyBot.live import (
     RoomState,
     ToneSource,
 )
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID, make_event
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID, make_event
 
 THREAD = "48213"
 KINDS = [

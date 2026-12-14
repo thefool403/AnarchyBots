@@ -37,11 +37,11 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.auth import SecretToken
-from AnarchyBot.config import ClientConfig
-from AnarchyBot.events import MessageEvent
-from AnarchyBot.exceptions import (
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.auth import SecretToken
+from AnarchyBots.config import ClientConfig
+from AnarchyBots.events import MessageEvent
+from AnarchyBots.exceptions import (
     AnarchyError,
     AuthenticationError,
     ConfigurationError,
@@ -172,7 +172,7 @@ async def serve(
 # ------------------------------------------------------------------------------------------- modes
 async def run_demo(seconds: float) -> int:
     """Zero-setup self-test with the in-process fake server (needs nothing but the SDK)."""
-    from AnarchyBot.testing import (
+    from AnarchyBots.testing import (
         FakeAnarchyServer,
     )  # shipped in the wheel; only imported for --demo
 

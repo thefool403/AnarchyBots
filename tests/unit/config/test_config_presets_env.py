@@ -11,7 +11,7 @@ import pytest
 from pydantic import SecretStr
 from pydantic import ValidationError as PydanticValidationError
 
-from AnarchyBot.config import (
+from AnarchyBots.config import (
     ClientConfig,
     EventConfig,
     HTTPConfig,
@@ -20,7 +20,7 @@ from AnarchyBot.config import (
     StorageConfig,
     WebhookConfig,
 )
-from AnarchyBot.exceptions import ConfigurationError
+from AnarchyBots.exceptions import ConfigurationError
 
 # --------------------------------------------------------------------------- immutability / secrets
 

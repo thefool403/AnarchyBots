@@ -9,9 +9,9 @@ import pathlib
 
 import pytest
 
-from AnarchyBot.constants import Limits
-from AnarchyBot.exceptions import MediaError, ValidationError
-from AnarchyBot.media import (
+from AnarchyBots.constants import Limits
+from AnarchyBots.exceptions import MediaError, ValidationError
+from AnarchyBots.media import (
     MIME_GIF,
     MIME_JPEG,
     MIME_PNG,
@@ -236,7 +236,7 @@ class TestFiles:
             read_media_source(tmp_path / "x.png")
 
     def test_bytes_like_guard_rejects_other_objects(self) -> None:
-        from AnarchyBot.media.source import _read_bytes_like
+        from AnarchyBots.media.source import _read_bytes_like
 
         with pytest.raises(MediaSourceError, match="Not a bytes-like object"):
             _read_bytes_like(12345, 10)

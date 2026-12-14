@@ -11,10 +11,10 @@ from typing import Any
 import httpx
 import pytest
 
-from AnarchyBot.auth import StaticCredentialProvider
-from AnarchyBot.config import ClientConfig, RateLimitConfig, RetryConfig
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.transport import (
+from AnarchyBots.auth import StaticCredentialProvider
+from AnarchyBots.config import ClientConfig, RateLimitConfig, RetryConfig
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.transport import (
     AsyncRateLimitGate,
     AsyncTransport,
     RateLimitGate,
@@ -173,8 +173,8 @@ async def test_429_cooldown_reaches_an_async_only_redis_backend() -> None:
     pytest.importorskip("lupa")
     from fakeredis import FakeAsyncRedis
 
-    from AnarchyBot.rate_limits import RateLimiter
-    from AnarchyBot.rate_limits.redis_backend import RedisBackend
+    from AnarchyBots.rate_limits import RateLimiter
+    from AnarchyBots.rate_limits.redis_backend import RedisBackend
 
     server = fakeredis.FakeServer()
     clock = FakeClock()
@@ -193,7 +193,7 @@ async def test_429_cooldown_reaches_an_async_only_redis_backend() -> None:
     await transport.aclose()
 
     # worker B never saw the 429, but the shared bucket is frozen: it must refuse to send right away
-    from AnarchyBot.exceptions import RateLimitWaitTimeoutError
+    from AnarchyBots.exceptions import RateLimitWaitTimeoutError
 
     with pytest.raises(RateLimitWaitTimeoutError):
         await worker_b.acquire("GET /me", max_wait=0.0)

@@ -6,13 +6,13 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot import AnarchyClient
+from AnarchyBots import AnarchyClient
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from AnarchyBot.auth import SecretToken
-    from AnarchyBot.config import ClientConfig
+    from AnarchyBots.auth import SecretToken
+    from AnarchyBots.config import ClientConfig
     from conftest import World  # pragma: no cover
 
 
@@ -206,9 +206,9 @@ class TestTimeout:
 
 class TestRealClientFactory:
     def test_the_default_factory_builds_a_real_client_with_the_given_config(self) -> None:
-        from AnarchyBot.auth import SecretToken
-        from AnarchyBot.cli._context import default_client_factory
-        from AnarchyBot.config import ClientConfig
+        from AnarchyBots.auth import SecretToken
+        from AnarchyBots.cli._context import default_client_factory
+        from AnarchyBots.config import ClientConfig
 
         token = SecretToken("anb_test_0123456789abcdef0123456789abcdef")
         client: Any = default_client_factory(token, ClientConfig(), [])

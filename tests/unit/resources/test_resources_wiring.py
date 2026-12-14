@@ -12,12 +12,12 @@ import pytest
 from pydantic import SecretStr
 from rest_harness import ME_BODY, Script, build_client
 
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.config import ClientConfig, RateLimitConfig, StorageConfig
-from AnarchyBot.exceptions import ConfigurationError, MissingDependencyError
-from AnarchyBot.rate_limits import IPCoordinator, MemoryBackend, RateLimiter, RedisBackend
-from AnarchyBot.resources import _wiring
-from AnarchyBot.resources._wiring import AsyncLimiterGate
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.config import ClientConfig, RateLimitConfig, StorageConfig
+from AnarchyBots.exceptions import ConfigurationError, MissingDependencyError
+from AnarchyBots.rate_limits import IPCoordinator, MemoryBackend, RateLimiter, RedisBackend
+from AnarchyBots.resources import _wiring
+from AnarchyBots.resources._wiring import AsyncLimiterGate
 
 REDIS_CONFIG = ClientConfig(
     rate_limit=RateLimitConfig(enabled=True),
@@ -200,7 +200,7 @@ async def test_a_failing_shared_store_never_breaks_the_request_path(
 ) -> None:
     stub = StubLimiter(supports_sync=False, fail=True)
     gate = AsyncLimiterGate(stub)  # type: ignore[arg-type]
-    with caplog.at_level(logging.WARNING, logger="AnarchyBot.client"):
+    with caplog.at_level(logging.WARNING, logger="AnarchyBots.client"):
         gate.note_response("POST /x", status=429, rule=None, retry_after=None)
         await gate.drain()
     assert "could not share a rate-limit cooldown" in caplog.text

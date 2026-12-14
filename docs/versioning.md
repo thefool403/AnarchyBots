@@ -9,15 +9,15 @@
 | `0.x` (now) | the API may change in a **minor** release; every such change is listed under *Changed* / *Removed* in `CHANGELOG.md` and, where practical, deprecated first |
 | `1.x` and later | no breaking change to the public API in a minor or patch release |
 
-**The public API** is: everything importable from `AnarchyBot` and from the packages documented in the
+**The public API** is: everything importable from `AnarchyBots` and from the packages documented in the
 [API reference](reference/index.md), and the behaviour documented in this site. Anything whose module or name starts with an
-underscore (`AnarchyBot.resources._ops`, `AnarchyBot.transport._httpx`, ...) is internal and may change at any time.
+underscore (`AnarchyBots.resources._ops`, `AnarchyBots.transport._httpx`, ...) is internal and may change at any time.
 
 **Deprecation policy.** A public name is first *deprecated*: it keeps working and emits a `DeprecationWarning` that names the
 replacement, for **at least one minor release** (after 1.0: until the next major release). The removal is announced in the
 changelog. Security fixes may tighten behaviour in a patch release; they are listed afterwards, just as upstream does.
 
-Find the version you run with `AnarchyBot.__version__` (or `anarchy-bot --version`).
+Find the version you run with `AnarchyBots.__version__` (or `anarchy-bot --version`).
 
 ## The upstream API contract
 

@@ -9,13 +9,13 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 from wh_support import NOW, build_delivery
 
-from AnarchyBot.exceptions import WebhookVerificationError
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID
-from AnarchyBot.testing.signing import compute_signature, reference_verify, sign_webhook
-from AnarchyBot.webhook import FAILURE_REASONS, WebhookVerifier
-from AnarchyBot.webhook._body import declared_length
-from AnarchyBot.webhook._headers import collect_headers
+from AnarchyBots.exceptions import WebhookVerificationError
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID
+from AnarchyBots.testing.signing import compute_signature, reference_verify, sign_webhook
+from AnarchyBots.webhook import FAILURE_REASONS, WebhookVerifier
+from AnarchyBots.webhook._body import declared_length
+from AnarchyBots.webhook._headers import collect_headers
 
 PROFILE = settings(max_examples=150, deadline=None, suppress_health_check=[HealthCheck.too_slow])
 

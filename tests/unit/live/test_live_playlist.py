@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.live import (
+from AnarchyBots.live import (
     Playback,
     PlaybackQueue,
     PlaybackResult,
@@ -261,7 +261,7 @@ async def test_callback_errors_are_logged_not_raised(caplog: pytest.LogCaptureFi
 
     runner = PlaylistRunner(queue, controller, on_start=explode, on_end=explode, on_empty=explode)
     queue.enqueue(item("a"))
-    with caplog.at_level("WARNING", logger="AnarchyBot.live.playlist"):
+    with caplog.at_level("WARNING", logger="AnarchyBots.live.playlist"):
         runner.start()
         await settle()
         controller.finish()

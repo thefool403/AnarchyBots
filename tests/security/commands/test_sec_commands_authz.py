@@ -15,9 +15,9 @@ from typing import Any
 
 import pytest
 
-import AnarchyBot.commands as commands_pkg
-import AnarchyBot.middleware as middleware_pkg
-from AnarchyBot.commands import (
+import AnarchyBots.commands as commands_pkg
+import AnarchyBots.middleware as middleware_pkg
+from AnarchyBots.commands import (
     AllowListAuthorizer,
     CommandApp,
     CommandContext,
@@ -28,7 +28,7 @@ from AnarchyBot.commands import (
     require_staff,
     tokenize,
 )
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.testing.clock import FakeClock
 
 BOT_ID = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 OWNER = "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"

@@ -11,10 +11,10 @@ import pytest
 import redis
 from pydantic import SecretStr
 
-from AnarchyBot.exceptions import ConfigurationError, MissingDependencyError
-from AnarchyBot.storage import QueueFullError, StorageUnavailableError
-from AnarchyBot.storage.redis import RedisStorage
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.exceptions import ConfigurationError, MissingDependencyError
+from AnarchyBots.storage import QueueFullError, StorageUnavailableError
+from AnarchyBots.storage.redis import RedisStorage
+from AnarchyBots.testing.clock import FakeClock
 
 BOT = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 
@@ -188,7 +188,7 @@ async def test_injected_clients_are_not_closed(server) -> None:
 
 
 def test_missing_redis_package_gives_an_actionable_error(monkeypatch) -> None:
-    import AnarchyBot.storage.redis as module
+    import AnarchyBots.storage.redis as module
 
     def boom(*a: Any, **k: Any) -> Any:
         raise MissingDependencyError(extra="redis", package="redis")
@@ -262,7 +262,7 @@ def test_payload_roundtrip_is_binary_safe(storage: RedisStorage) -> None:
 
 
 def test_constructor_bounds_and_empty_receipt_lists(storage: RedisStorage) -> None:
-    from AnarchyBot.storage.redis import RedisEventQueue
+    from AnarchyBots.storage.redis import RedisEventQueue
 
     with pytest.raises(ValueError, match="max_items"):
         RedisEventQueue(storage._backend, max_items=0)

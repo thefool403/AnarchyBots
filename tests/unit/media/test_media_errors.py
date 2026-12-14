@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-import AnarchyBot.media.errors as media_errors
-from AnarchyBot.exceptions import AnarchyError, MediaError
-from AnarchyBot.media import MediaTooLargeError
+import AnarchyBots.media.errors as media_errors
+from AnarchyBots.exceptions import AnarchyError, MediaError
+from AnarchyBots.media import MediaTooLargeError
 
 ALL = [
     media_errors.MalformedMediaError,

@@ -6,7 +6,7 @@ import logging
 
 import pytest
 
-from AnarchyBot.transport._httpx import SocksAuthLogFilter, protect_socks_logging
+from AnarchyBots.transport._httpx import SocksAuthLogFilter, protect_socks_logging
 
 USER = "proxyuser_7f3a"
 PASSWORD = "p4ss) (secret'\"9c1d"

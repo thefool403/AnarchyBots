@@ -23,9 +23,9 @@ from collections.abc import Sequence
 
 from _demo_support import main_guard, open_async, parse_demo_args
 
-from AnarchyBot import AsyncAnarchyClient, Button
-from AnarchyBot.events import InteractionEvent, MessageEvent
-from AnarchyBot.exceptions import AnarchyError
+from AnarchyBots import AsyncAnarchyClient, Button
+from AnarchyBots.events import InteractionEvent, MessageEvent
+from AnarchyBots.exceptions import AnarchyError
 
 
 def register_handlers(bot: AsyncAnarchyClient, thread_id: str) -> None:

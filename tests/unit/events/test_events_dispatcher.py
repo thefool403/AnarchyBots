@@ -9,8 +9,8 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.config import EventConfig
-from AnarchyBot.events import (
+from AnarchyBots.config import EventConfig
+from AnarchyBots.events import (
     AckTracker,
     Event,
     EventDeduplicator,
@@ -22,8 +22,8 @@ from AnarchyBot.events import (
     by_command,
     parse_event,
 )
-from AnarchyBot.exceptions import ClosedClientError
-from AnarchyBot.observability.metrics import (
+from AnarchyBots.exceptions import ClosedClientError
+from AnarchyBots.observability.metrics import (
     EVENT_QUEUE_DEPTH,
     EVENTS_PROCESSED,
     HANDLER_FAILURES,
@@ -168,7 +168,7 @@ async def test_empty_type_names_and_bad_policies_are_rejected() -> None:
 
 
 async def test_a_raising_filter_is_reported_and_means_no_match(events: Any) -> None:
-    from AnarchyBot.events import predicate
+    from AnarchyBots.events import predicate
 
     d = EventDispatcher(cfg())
     errors: list[EventError] = []

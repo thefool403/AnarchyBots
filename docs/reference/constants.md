@@ -2,6 +2,6 @@
 
 Upstream limits, header names, event types and small helpers.
 
-::: AnarchyBot.constants
+::: AnarchyBots.constants
 
-::: AnarchyBot.utils
+::: AnarchyBots.utils

@@ -18,7 +18,7 @@ create tokens and never tries: there is no undocumented token mechanism in it.
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
+from AnarchyBots import AsyncAnarchyClient
 
 
 async def main() -> None:
@@ -36,7 +36,7 @@ want that, say so (`EnvCredentialProvider`, below).
 
 | Guarantee | How |
 |---|---|
-| The token is never printed | held in a [`SecretToken`][AnarchyBot.auth.SecretToken]: `repr`/`str`/`format` show `SecretToken('anb_…***')`; it refuses pickling; `copy` returns the same object; equality is constant-time |
+| The token is never printed | held in a [`SecretToken`][AnarchyBots.auth.SecretToken]: `repr`/`str`/`format` show `SecretToken('anb_…***')`; it refuses pickling; `copy` returns the same object; equality is constant-time |
 | The token is never in a URL | only the `Authorization` header carries it, and only the transport adds it |
 | The token never reaches another host | redirects are disabled (`follow_redirects=False`); any `3xx` is a `ProtocolError`; the header is only sent to the configured origin |
 | The token is not in logs, metrics or exceptions | logging/metrics redact it; every exception `str()` is redacted, including the chained `__cause__` |
@@ -49,7 +49,7 @@ is an advisory check used by diagnostics only.
 
 ```python
 # doctest: run
-from AnarchyBot import SecretToken
+from AnarchyBots import SecretToken
 
 secret = SecretToken(TOKEN)
 print(secret)  # SecretToken('anb_…***') - safe to log by accident
@@ -76,7 +76,7 @@ let the provider return the cached value. Implement the one-method `CredentialPr
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient, CallableCredentialProvider
+from AnarchyBots import AsyncAnarchyClient, CallableCredentialProvider
 
 vault = {"current": TOKEN}  # stand-in for a secret manager that a background task keeps fresh
 provider = CallableCredentialProvider(lambda: vault["current"])
@@ -96,7 +96,7 @@ asyncio.run(main())
 
 ```python
 # doctest: run
-from AnarchyBot import AnarchyClient
+from AnarchyBots import AnarchyClient
 
 with AnarchyClient(token=TOKEN) as bot:
     bot.me()

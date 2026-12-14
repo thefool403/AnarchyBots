@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from types import MappingProxyType, SimpleNamespace
 
-from AnarchyBot.observability import metrics as mdef
-from AnarchyBot.observability.labels import OTHER
-from AnarchyBot.observability.metrics import InMemoryMetrics, NullMetrics
-from AnarchyBot.observability.recorders import (
+from AnarchyBots.observability import metrics as mdef
+from AnarchyBots.observability.labels import OTHER
+from AnarchyBots.observability.metrics import InMemoryMetrics, NullMetrics
+from AnarchyBots.observability.recorders import (
     RateLimitStatsExporter,
     record_event_processed,
     record_handler_failure,
@@ -18,7 +18,7 @@ from AnarchyBot.observability.recorders import (
     record_rate_limit_rejection,
     record_rate_limit_wait,
 )
-from AnarchyBot.rate_limits.stats import RateLimitStats, RuleStats
+from AnarchyBots.rate_limits.stats import RateLimitStats, RuleStats
 
 
 class TestEventHelpers:
@@ -149,9 +149,9 @@ class TestRateLimitStatsExporter:
         assert m.counter(mdef.RATE_LIMIT_ACQUIRED, (OTHER,)) == 1
 
     def test_works_with_a_live_limiter_snapshot(self) -> None:
-        from AnarchyBot.config import RateLimitConfig
-        from AnarchyBot.rate_limits.limiter import RateLimiter
-        from AnarchyBot.testing.clock import FakeClock
+        from AnarchyBots.config import RateLimitConfig
+        from AnarchyBots.rate_limits.limiter import RateLimiter
+        from AnarchyBots.testing.clock import FakeClock
 
         limiter = RateLimiter(RateLimitConfig(), bot_key="bot-under-test", clock=FakeClock())
         limiter.acquire_sync("GET /me")

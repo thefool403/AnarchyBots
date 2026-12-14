@@ -8,13 +8,13 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.testing import FakeAnarchyServer, FakeClock
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.testing import FakeAnarchyServer, FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator, Callable
 
-    from AnarchyBot.testing.world import FakeBot
+    from AnarchyBots.testing.world import FakeBot
 
 
 class Harness:

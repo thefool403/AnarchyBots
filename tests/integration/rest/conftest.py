@@ -7,15 +7,15 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.config import ClientConfig, RateLimitConfig
-from AnarchyBot.testing import FakeAnarchyServer, FakeClock
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.config import ClientConfig, RateLimitConfig
+from AnarchyBots.testing import FakeAnarchyServer, FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator, Callable
 
-    from AnarchyBot.testing import FakeBot, FakeThread, FakeUser
-    from AnarchyBot.testing.core import FakeAnarchyCore  # noqa: F401
+    from AnarchyBots.testing import FakeBot, FakeThread, FakeUser
+    from AnarchyBots.testing.core import FakeAnarchyCore  # noqa: F401
 
 
 @dataclass

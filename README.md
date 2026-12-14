@@ -55,11 +55,11 @@ limiter, a retry/idempotency engine and test tooling included. It covers **every
 pip install AnarchyBots
 ```
 
-The package is called **`AnarchyBots`** on PyPI, and in your code you import it as **`AnarchyBot`**:
+The package is called **`AnarchyBots`** on PyPI, and in your code you import it as **`AnarchyBots`**:
 
 ```python
 # doctest: nocheck
-from AnarchyBot import AsyncAnarchyClient
+from AnarchyBots import AsyncAnarchyClient
 ```
 
 ### Updates and community
@@ -78,7 +78,7 @@ never installed on their own, because they can change how your bot behaves.
 > Want the newest unreleased code? Install it straight from GitHub:
 > `pip install "git+https://github.com/thefool403/anarchybot.git"`.
 
-Optional features are separate extras, so the core stays small. A missing extra never breaks `import AnarchyBot`.
+Optional features are separate extras, so the core stays small. A missing extra never breaks `import AnarchyBots`.
 
 | Extra | Install | For |
 |---|---|---|
@@ -105,7 +105,7 @@ ask a community leader to add the bot to a public chat. `TOKEN` below is that to
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
+from AnarchyBots import AsyncAnarchyClient
 
 
 async def main() -> None:
@@ -121,7 +121,7 @@ The same with the **synchronous** client:
 
 ```python
 # doctest: run
-from AnarchyBot import AnarchyClient
+from AnarchyBots import AnarchyClient
 
 with AnarchyClient(token=TOKEN) as bot:
     identity = bot.me()
@@ -134,7 +134,7 @@ with AnarchyClient(token=TOKEN) as bot:
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient, Button, Embed
+from AnarchyBots import AsyncAnarchyClient, Button, Embed
 
 
 async def main() -> None:
@@ -164,7 +164,7 @@ server.say(thread, user, "!ping")
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
+from AnarchyBots import AsyncAnarchyClient
 
 
 async def main() -> None:
@@ -326,9 +326,9 @@ import asyncio
 import os
 import sys
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.webhook.serve import ServeConsole, serve_webhook
-from AnarchyBot.webhook.tunnel import NgrokTunnel
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.webhook.serve import ServeConsole, serve_webhook
+from AnarchyBots.webhook.tunnel import NgrokTunnel
 
 SECRET = os.environ["ANARCHY_WEBHOOK_SECRET"]
 NGROK = os.environ["NGROK_AUTHTOKEN"]
@@ -382,7 +382,7 @@ Full guide with troubleshooting for every message:
 
 ## Command-line tool
 
-`anarchy-bot` (also `python -m AnarchyBot`) is a developer CLI. It reads the token from `ANARCHY_BOT_TOKEN`, never from arguments,
+`anarchy-bot` (also `python -m AnarchyBots`) is a developer CLI. It reads the token from `ANARCHY_BOT_TOKEN`, never from arguments,
 never prints secrets, hides chat text by default, and never sends chat messages.
 
 | Command | What it does |
@@ -409,7 +409,7 @@ See the [CLI reference](https://github.com/thefool403/anarchybot/blob/main/docs/
 | **Building blocks** | command framework (aliases, groups, typed arguments, cooldowns, role permissions, button routing) and middleware; validated, immutable `Button` / `Embed` builders; secure media pipeline (signature sniffing, size checks, optional Pillow resizing, a guard that never forwards arbitrary URLs) |
 | **Live rooms** | state machine, LiveKit connection, local-file / PCM / FFmpeg audio sources (`[live]` extra; no music provider included) |
 | **Operations** | multi-bot manager, opt-in logging, Prometheus and OpenTelemetry metrics with bounded label cardinality |
-| **Testing** | `AnarchyBot.testing`: `FakeAnarchyServer`, `FakeClock`, webhook signing helpers |
+| **Testing** | `AnarchyBots.testing`: `FakeAnarchyServer`, `FakeClock`, webhook signing helpers |
 
 **Not included, on purpose:** SaaS billing, websites, AI providers or databases; private or undocumented endpoints; any way around
 rate limits; automatic proxy rotation; recording or listening to room audio; a music provider; native slash commands (Anarchy

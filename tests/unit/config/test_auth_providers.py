@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from AnarchyBot.auth import (
+from AnarchyBots.auth import (
     CallableCredentialProvider,
     CredentialProvider,
     EnvCredentialProvider,
@@ -12,7 +12,7 @@ from AnarchyBot.auth import (
     StaticCredentialProvider,
     resolve_credentials,
 )
-from AnarchyBot.exceptions import ConfigurationError
+from AnarchyBots.exceptions import ConfigurationError
 
 TOKEN = "anb_test_0123456789abcdef0123456789abcdef"
 

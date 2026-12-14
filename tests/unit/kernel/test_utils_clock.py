@@ -9,8 +9,8 @@ import time
 
 import pytest
 
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.utils.clock import Clock, SystemClock
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.utils.clock import Clock, SystemClock
 
 
 # --------------------------------------------------------------------------- SystemClock

@@ -6,9 +6,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from AnarchyBot.exceptions import WebhookVerificationError
-from AnarchyBot.webhook._body import declared_length, read_limited, read_limited_async
-from AnarchyBot.webhook._headers import collect_headers, single_header
+from AnarchyBots.exceptions import WebhookVerificationError
+from AnarchyBots.webhook._body import declared_length, read_limited, read_limited_async
+from AnarchyBots.webhook._headers import collect_headers, single_header
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator

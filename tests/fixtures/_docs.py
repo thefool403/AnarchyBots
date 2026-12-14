@@ -51,7 +51,7 @@ def sdk_error_classes(root: Path) -> dict[str, str]:
     try:
         import importlib  # noqa: PLC0415
 
-        mod = importlib.import_module("AnarchyBot.exceptions")
+        mod = importlib.import_module("AnarchyBots.exceptions")
         return {c: cls.__name__ for c, cls in mod.ERROR_CLASSES.items()}
     except Exception:  # noqa: BLE001 - docs generation must not depend on the package being importable
         return {}

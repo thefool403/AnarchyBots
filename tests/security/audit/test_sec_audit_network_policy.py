@@ -10,10 +10,10 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from AnarchyBot.auth import StaticCredentialProvider
-from AnarchyBot.config import ClientConfig, HTTPConfig, NetworkConfig
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.transport import AsyncTransport, Transport
+from AnarchyBots.auth import StaticCredentialProvider
+from AnarchyBots.config import ClientConfig, HTTPConfig, NetworkConfig
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.transport import AsyncTransport, Transport
 
 CREDS = StaticCredentialProvider("anb_test_0123456789abcdef")
 

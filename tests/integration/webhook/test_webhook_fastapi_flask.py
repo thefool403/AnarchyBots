@@ -17,11 +17,11 @@ from wh_support import (
     build_delivery,
 )
 
-from AnarchyBot.exceptions import MissingDependencyError
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID
-from AnarchyBot.webhook import WebhookRouter
+from AnarchyBots.exceptions import MissingDependencyError
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID
+from AnarchyBots.webhook import WebhookRouter
 
 pytestmark = pytest.mark.integration
 
@@ -34,7 +34,7 @@ ROUTE_B = "route-for-bot-b-0002"
 def fastapi_client(router: WebhookRouter) -> ASGIClient:
     from fastapi import FastAPI
 
-    from AnarchyBot.webhook.fastapi_router import create_api_router
+    from AnarchyBots.webhook.fastapi_router import create_api_router
 
     app = FastAPI()
     app.include_router(create_api_router(router), prefix="/hooks")
@@ -60,7 +60,7 @@ def test_fastapi_does_not_reserialise_the_body(name: str) -> None:
     """The signature covers the raw bytes: a re-serialised body would never verify."""
     from fastapi import FastAPI
 
-    from AnarchyBot.webhook.fastapi_router import create_api_router
+    from AnarchyBots.webhook.fastapi_router import create_api_router
 
     vector = next(v for v in VECTORS if v.name == name)
     clock = FakeClock(wall_start=float(vector.now))
@@ -98,7 +98,7 @@ def test_fastapi_hides_the_endpoint_from_the_public_schema(fastapi_client: ASGIC
 
 
 def test_fastapi_router_path_is_validated(router: WebhookRouter) -> None:
-    from AnarchyBot.webhook.fastapi_router import create_api_router
+    from AnarchyBots.webhook.fastapi_router import create_api_router
 
     with pytest.raises(ValueError, match="route"):
         create_api_router(router, path="/static")
@@ -109,7 +109,7 @@ def test_fastapi_router_path_is_validated(router: WebhookRouter) -> None:
 def flask_app(router: WebhookRouter):  # type: ignore[no-untyped-def]
     from flask import Flask
 
-    from AnarchyBot.webhook.flask_blueprint import create_blueprint
+    from AnarchyBots.webhook.flask_blueprint import create_blueprint
 
     app = Flask(__name__)
     app.register_blueprint(create_blueprint(router), url_prefix="/hooks")
@@ -170,7 +170,7 @@ def test_flask_body_limits(flask_app, router: WebhookRouter, storage: MemoryStor
     assert client.post(f"/hooks/{ROUTE_A}", data=huge, headers=delivery.headers).status_code == 413
 
     # the test client rewrites Content-Length, so build the request by hand to make the header lie
-    from AnarchyBot.webhook.flask_blueprint import handle_request
+    from AnarchyBots.webhook.flask_blueprint import handle_request
 
     with flask_app.test_request_context(
         f"/hooks/{ROUTE_A}",
@@ -187,7 +187,7 @@ def test_flask_body_limits(flask_app, router: WebhookRouter, storage: MemoryStor
 def test_flask_keeps_raw_bytes_intact(name: str) -> None:
     from flask import Flask
 
-    from AnarchyBot.webhook.flask_blueprint import create_blueprint
+    from AnarchyBots.webhook.flask_blueprint import create_blueprint
 
     vector = next(v for v in VECTORS if v.name == name)
     clock = FakeClock(wall_start=float(vector.now))
@@ -220,7 +220,7 @@ def test_flask_threaded_duplicate_deliveries_enqueue_once(
 
 
 def test_flask_blueprint_rule_is_validated(router: WebhookRouter) -> None:
-    from AnarchyBot.webhook.flask_blueprint import create_blueprint
+    from AnarchyBots.webhook.flask_blueprint import create_blueprint
 
     with pytest.raises(ValueError, match="route"):
         create_blueprint(router, rule="/static")
@@ -230,8 +230,8 @@ def test_flask_does_not_use_the_async_resolver(storage: MemoryStorage) -> None:
     """Documented limit: resolver-backed routes need the async path; Flask sees them as 404."""
     from flask import Flask
 
-    from AnarchyBot.webhook import BotWebhookConfig
-    from AnarchyBot.webhook.flask_blueprint import create_blueprint
+    from AnarchyBots.webhook import BotWebhookConfig
+    from AnarchyBots.webhook.flask_blueprint import create_blueprint
 
     calls: list[str] = []
 
@@ -257,9 +257,9 @@ def test_flask_does_not_use_the_async_resolver(storage: MemoryStorage) -> None:
 @pytest.mark.parametrize(
     ("module", "blocked", "extra"),
     [
-        ("AnarchyBot.webhook.starlette_app", "starlette", "webhook"),
-        ("AnarchyBot.webhook.fastapi_router", "fastapi", "fastapi"),
-        ("AnarchyBot.webhook.flask_blueprint", "flask", "flask"),
+        ("AnarchyBots.webhook.starlette_app", "starlette", "webhook"),
+        ("AnarchyBots.webhook.fastapi_router", "fastapi", "fastapi"),
+        ("AnarchyBots.webhook.flask_blueprint", "flask", "flask"),
     ],
 )
 def test_missing_framework_gives_an_actionable_error(
@@ -277,9 +277,9 @@ def test_missing_framework_gives_an_actionable_error(
 def test_the_core_webhook_package_needs_no_framework(monkeypatch: pytest.MonkeyPatch) -> None:
     for name in ("starlette", "fastapi", "flask"):
         monkeypatch.setitem(sys.modules, name, None)
-    for name in [m for m in sys.modules if m.startswith("AnarchyBot.webhook")]:
+    for name in [m for m in sys.modules if m.startswith("AnarchyBots.webhook")]:
         monkeypatch.delitem(sys.modules, name)
-    module = importlib.import_module("AnarchyBot.webhook")
+    module = importlib.import_module("AnarchyBots.webhook")
     assert module.WebhookVerifier is not None
     assert module.WebhookRouter is not None
 
@@ -288,7 +288,7 @@ def test_flask_unframed_bodies_are_bounded_while_streaming(
     flask_app, router: WebhookRouter, storage: MemoryStorage
 ) -> None:  # type: ignore[no-untyped-def]
     """No Content-Length at all (chunked/terminated input): the read itself enforces the limit."""
-    from AnarchyBot.webhook.flask_blueprint import handle_request
+    from AnarchyBots.webhook.flask_blueprint import handle_request
 
     delivery = build_delivery()
     with flask_app.test_request_context(

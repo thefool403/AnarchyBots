@@ -9,10 +9,10 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from AnarchyBot import exceptions as exc
-from AnarchyBot.constants import EVENT_TYPES
-from AnarchyBot.observability import labels as lbl
-from AnarchyBot.observability.labels import BotLabeler
+from AnarchyBots import exceptions as exc
+from AnarchyBots.constants import EVENT_TYPES
+from AnarchyBots.observability import labels as lbl
+from AnarchyBots.observability.labels import BotLabeler
 
 
 class TestNormalisers:
@@ -120,12 +120,12 @@ class TestCrossChecks:
         assert len(lbl.KNOWN_EVENT_TYPES) == 13
 
     def test_rules_match_the_rate_limit_registry(self) -> None:
-        from AnarchyBot.rate_limits.rules import DEFAULT_RULES
+        from AnarchyBots.rate_limits.rules import DEFAULT_RULES
 
         assert frozenset(DEFAULT_RULES) == lbl.KNOWN_RULES
 
     def test_retry_reasons_match_the_retry_engine(self) -> None:
-        from AnarchyBot.retry.policy import RetryReason
+        from AnarchyBots.retry.policy import RetryReason
 
         values = {v for k, v in vars(RetryReason).items() if k.isupper() and isinstance(v, str)}
         assert values <= lbl.KNOWN_RETRY_REASONS, values - lbl.KNOWN_RETRY_REASONS

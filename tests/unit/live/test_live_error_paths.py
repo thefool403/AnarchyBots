@@ -9,10 +9,10 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-import AnarchyBot.live.audio as audio_module
-import AnarchyBot.live.ffmpeg as ffmpeg_module
-from AnarchyBot.exceptions import error_from_response
-from AnarchyBot.live import (
+import AnarchyBots.live.audio as audio_module
+import AnarchyBots.live.ffmpeg as ffmpeg_module
+from AnarchyBots.exceptions import error_from_response
+from AnarchyBots.live import (
     AudioFormatError,
     AudioPlayer,
     AudioSourceError,
@@ -28,7 +28,7 @@ from AnarchyBot.live import (
     WavFileSource,
     validate_local_audio_path,
 )
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.testing.clock import FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable
@@ -130,7 +130,7 @@ async def test_player_survives_a_source_whose_close_fails(
             raise RuntimeError("close bug")
 
     player = AudioPlayer(MockAudioSink(RATE, 1), clock=clock)
-    with caplog.at_level("WARNING", logger="AnarchyBot.live.player"):
+    with caplog.at_level("WARNING", logger="AnarchyBots.live.player"):
         result = await (await player.play(BadClose())).wait()  # type: ignore[arg-type]
     assert result.completed
     assert "closing the audio source failed" in caplog.text
@@ -151,7 +151,7 @@ async def test_stop_before_start_survives_a_failing_source_close(
 
     player = AudioPlayer(MockAudioSink(RATE, 1), clock=clock)
     playback = await player.play(BadClose())  # type: ignore[arg-type]
-    with caplog.at_level("WARNING", logger="AnarchyBot.live.player"):
+    with caplog.at_level("WARNING", logger="AnarchyBots.live.player"):
         await player.stop()
     assert (await playback.wait()).stopped
     assert "closing the audio source failed" in caplog.text
@@ -297,8 +297,8 @@ async def test_failing_cleanup_steps_do_not_stop_the_release(
         await asyncio.sleep(0)
     from datetime import UTC, datetime
 
-    from AnarchyBot.events import parse_event
-    from AnarchyBot.testing.factories import make_event
+    from AnarchyBots.events import parse_event
+    from AnarchyBots.testing.factories import make_event
 
     stamp = datetime.fromtimestamp(clock.time(), UTC).isoformat(timespec="milliseconds")
     await session.handle_event(
@@ -312,7 +312,7 @@ async def test_failing_cleanup_steps_do_not_stop_the_release(
         )
     )
     await task
-    with caplog.at_level("WARNING", logger="AnarchyBot.live.session"):
+    with caplog.at_level("WARNING", logger="AnarchyBots.live.session"):
         await session.aclose()
     assert session.state is S.DISCONNECTED
     assert "RTC cleanup step failed" in caplog.text
@@ -332,7 +332,7 @@ async def test_a_failing_player_close_is_logged_and_the_release_continues(
         raise RuntimeError("player bug")
 
     h.session.player.aclose = boom  # type: ignore[method-assign]
-    with caplog.at_level("WARNING", logger="AnarchyBot.live.session"):
+    with caplog.at_level("WARNING", logger="AnarchyBots.live.session"):
         await h.session.aclose()
     assert "stopping playback failed" in caplog.text
     assert "disconnect" in h.adapter.calls
@@ -352,7 +352,7 @@ async def test_background_task_failures_are_logged(caplog: pytest.LogCaptureFixt
 
     task = asyncio.ensure_future(fail())
     await asyncio.gather(task, return_exceptions=True)
-    with caplog.at_level("WARNING", logger="AnarchyBot.live.session"):
+    with caplog.at_level("WARNING", logger="AnarchyBots.live.session"):
         session._log_task_failure(task)
     assert "background task failed: ValueError" in caplog.text
     cancelled = asyncio.ensure_future(asyncio.sleep(3600))

@@ -38,9 +38,9 @@ import zlib
 
 from _demo_support import main_guard, open_async, parse_demo_args
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.config import ClientConfig, RateLimitConfig
-from AnarchyBot.testing import FakeClock
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.config import ClientConfig, RateLimitConfig
+from AnarchyBots.testing import FakeClock
 
 PLAN = """\
 Plan (quota in brackets: bot-profile = burst 5, 1 per 6 s; bot-icon = burst 3, 1 per 60 s):

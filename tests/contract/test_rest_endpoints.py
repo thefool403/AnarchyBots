@@ -14,9 +14,9 @@ from typing import TYPE_CHECKING, Any
 import pytest
 from rest_harness import Script
 
-from AnarchyBot import Button, Embed
-from AnarchyBot.events.types import EventPage
-from AnarchyBot.models import (
+from AnarchyBots import Button, Embed
+from AnarchyBots.events.types import EventPage
+from AnarchyBots.models import (
     BotIdentity,
     ChatMessage,
     LiveGrant,
@@ -28,7 +28,7 @@ from AnarchyBot.models import (
     Thread,
     WebhookFailures,
 )
-from AnarchyBot.resources.results import SentMessage
+from AnarchyBots.resources.results import SentMessage
 
 if TYPE_CHECKING:
     from collections.abc import Callable

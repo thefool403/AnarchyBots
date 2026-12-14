@@ -9,11 +9,11 @@ from typing import Any
 import pytest
 from fakeserver_helpers import Api, err, ok
 
-from AnarchyBot.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeThread
-from AnarchyBot.testing._images import image_dimensions, sniff_image
-from AnarchyBot.testing._util import SystemServerClock
-from AnarchyBot.testing.asgi import serve
-from AnarchyBot.testing.factories import make_png
+from AnarchyBots.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeThread
+from AnarchyBots.testing._images import image_dimensions, sniff_image
+from AnarchyBots.testing._util import SystemServerClock
+from AnarchyBots.testing.asgi import serve
+from AnarchyBots.testing.factories import make_png
 
 pytestmark = pytest.mark.integration
 
@@ -347,7 +347,7 @@ class TestLargeImages:
         image = pytest.importorskip("PIL.Image")
         import io
 
-        from AnarchyBot.testing.factories import make_gif
+        from AnarchyBots.testing.factories import make_gif
 
         data = make_gif(64, 48)
         assert len(data) > 1000  # more than one 255-byte sub-block

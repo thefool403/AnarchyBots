@@ -8,8 +8,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.storage import _validate as v
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.storage import _validate as v
 
 
 @pytest.mark.parametrize(

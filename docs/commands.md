@@ -1,6 +1,6 @@
 # Command framework
 
-`AnarchyBot.commands` is an **optional**, application-side command framework in the spirit of popular
+`AnarchyBots.commands` is an **optional**, application-side command framework in the spirit of popular
 Python bot libraries: decorators, aliases, groups and subcommands, typed arguments, cooldowns, role
 permissions, automatic help and button routing.
 
@@ -11,9 +11,9 @@ permissions, automatic help and button routing.
     `/` and `\` styles are plain-text parsing, see [Prefixes](#prefixes).
 
 ```python
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.commands import CommandApp, Cooldown, RestText, require_staff
-from AnarchyBot.events import EventDispatcher
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.commands import CommandApp, Cooldown, RestText, require_staff
+from AnarchyBots.events import EventDispatcher
 
 async with AsyncAnarchyClient(token=TOKEN) as bot:
     app = CommandApp(bot)  # anything with messages.send / messages.edit works

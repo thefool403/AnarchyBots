@@ -101,8 +101,8 @@ class TestSinglePage:
         sent = world.server.requests  # keep the fake busy with a bot message with a button
         assert sent is not None
         client = world.factory()
-        from AnarchyBot.auth import SecretToken
-        from AnarchyBot.config import ClientConfig
+        from AnarchyBots.auth import SecretToken
+        from AnarchyBots.config import ClientConfig
 
         with client(SecretToken(world.bot.token), ClientConfig(), []) as bot:
             message = bot.send_message(

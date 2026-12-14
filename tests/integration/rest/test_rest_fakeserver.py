@@ -8,9 +8,9 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient, Button, Embed
-from AnarchyBot.config import ClientConfig, RateLimitConfig, RetryConfig
-from AnarchyBot.exceptions import (
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient, Button, Embed
+from AnarchyBots.config import ClientConfig, RateLimitConfig, RetryConfig
+from AnarchyBots.exceptions import (
     DeliveryUncertainError,
     EditWindowClosedError,
     NotEditableError,
@@ -20,7 +20,7 @@ from AnarchyBot.exceptions import (
     UnknownAPIError,
     WebhookModeError,
 )
-from AnarchyBot.media import UntrustedMediaUrlError
+from AnarchyBots.media import UntrustedMediaUrlError
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -316,7 +316,7 @@ async def test_a_developer_bot_never_reaches_the_live_endpoints(
 ) -> None:
     await call(bot.me)
     world.server.clear_requests()
-    from AnarchyBot.exceptions import CapabilityError
+    from AnarchyBots.exceptions import CapabilityError
 
     with pytest.raises(CapabilityError):
         await call(bot.live.join, "1")

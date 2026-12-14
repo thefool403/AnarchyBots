@@ -12,9 +12,9 @@ handlers by construction.
 ```python
 # worker.py - the whole container
 import asyncio, os
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.auth import EnvCredentialProvider
-from AnarchyBot.config import ClientConfig
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.auth import EnvCredentialProvider
+from AnarchyBots.config import ClientConfig
 
 
 async def main() -> None:

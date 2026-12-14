@@ -8,8 +8,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from AnarchyBot.config import RetryConfig
-from AnarchyBot.retry import Outcome, RetryPolicy, RetryReason
+from AnarchyBots.config import RetryConfig
+from AnarchyBots.retry import Outcome, RetryPolicy, RetryReason
 
 
 def policy(**kw) -> RetryPolicy:

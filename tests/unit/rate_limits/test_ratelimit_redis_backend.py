@@ -11,9 +11,9 @@ from typing import TYPE_CHECKING, Any
 import pytest
 from rl_helpers import make_rule, req
 
-from AnarchyBot.config import RateLimitConfig
-from AnarchyBot.exceptions import ConfigurationError, MissingDependencyError
-from AnarchyBot.rate_limits import (
+from AnarchyBots.config import RateLimitConfig
+from AnarchyBots.exceptions import ConfigurationError, MissingDependencyError
+from AnarchyBots.rate_limits import (
     DEFAULT_RULES,
     IPCoordinator,
     MemoryBackend,
@@ -21,7 +21,7 @@ from AnarchyBot.rate_limits import (
     RateLimiter,
     RedisBackend,
 )
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.testing.clock import FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator

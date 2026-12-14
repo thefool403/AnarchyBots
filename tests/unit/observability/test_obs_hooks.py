@@ -7,15 +7,15 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.exceptions import InvalidTokenError, NotInChatError, ProtocolError, RateLimitError
-from AnarchyBot.observability import metrics as mdef
-from AnarchyBot.observability.hooks import ObservabilityHooks
-from AnarchyBot.observability.labels import OTHER
-from AnarchyBot.observability.logging import InstanceLogger, get_logger
-from AnarchyBot.observability.metrics import InMemoryMetrics, NullMetrics
-from AnarchyBot.observability.tracing import NULL_SPAN, RecordingTracer
-from AnarchyBot.transport.hooks import TransportHooks
-from AnarchyBot.transport.stats import PoolStats
+from AnarchyBots.exceptions import InvalidTokenError, NotInChatError, ProtocolError, RateLimitError
+from AnarchyBots.observability import metrics as mdef
+from AnarchyBots.observability.hooks import ObservabilityHooks
+from AnarchyBots.observability.labels import OTHER
+from AnarchyBots.observability.logging import InstanceLogger, get_logger
+from AnarchyBots.observability.metrics import InMemoryMetrics, NullMetrics
+from AnarchyBots.observability.tracing import NULL_SPAN, RecordingTracer
+from AnarchyBots.transport.hooks import TransportHooks
+from AnarchyBots.transport.stats import PoolStats
 
 from .conftest import SEND, TOKEN, Builders, fields_of
 
@@ -280,7 +280,7 @@ class TestFaultContainment:
     ) -> None:
         hooks = ObservabilityHooks(metrics=self.Exploding())
         req = build.request()
-        with caplog.at_level(logging.WARNING, logger="AnarchyBot.observability"):
+        with caplog.at_level(logging.WARNING, logger="AnarchyBots.observability"):
             hooks.on_request(req)
             for _ in range(3):
                 hooks.on_response(build.response(req))
@@ -308,7 +308,7 @@ class TestFaultContainment:
         self, build: Builders, caplog: pytest.LogCaptureFixture
     ) -> None:
         hooks = ObservabilityHooks(metrics=self.Exploding())
-        with caplog.at_level(logging.WARNING, logger="AnarchyBot.observability"):
+        with caplog.at_level(logging.WARNING, logger="AnarchyBots.observability"):
             for _ in range(2001):
                 hooks.on_response(build.response(build.request()))
         assert hooks.faults == 2001
@@ -349,7 +349,7 @@ class TestLogging:
     ) -> None:
         hooks = self._hooks()
         req = build.request(request_id="abc")
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
             hooks.on_request(req)
             hooks.on_response(build.response(req, duration=0.0123))
         request_rec, response_rec = caplog.records
@@ -363,7 +363,7 @@ class TestLogging:
     ) -> None:
         hooks = self._hooks("WARNING")
         req = build.request()
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
             hooks.on_request(req)
             hooks.on_response(build.response(req))
             hooks.on_retry(build.retry(req))
@@ -374,7 +374,7 @@ class TestLogging:
     ) -> None:
         hooks = self._hooks("INFO")
         req = build.request()
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
             hooks.on_response(
                 build.response(
                     req, http_status=429, rule="bot-send", retry_after=3.0, will_retry=True
@@ -401,7 +401,7 @@ class TestLogging:
             logger=InstanceLogger(get_logger("transport"), level="DEBUG", secrets=[TOKEN])
         )
         req = build.request()
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
             hooks.on_request(req)
             hooks.on_response(build.response(req))
             hooks.on_error(
@@ -418,11 +418,11 @@ class TestLogging:
     def test_accepts_a_plain_stdlib_logger(
         self, build: Builders, caplog: pytest.LogCaptureFixture
     ) -> None:
-        hooks = ObservabilityHooks(logger=logging.getLogger("AnarchyBot.custom"))
-        with caplog.at_level(logging.WARNING, logger="AnarchyBot"):
+        hooks = ObservabilityHooks(logger=logging.getLogger("AnarchyBots.custom"))
+        with caplog.at_level(logging.WARNING, logger="AnarchyBots"):
             hooks.on_error(build.error(build.request(), will_retry=False))
         assert caplog.records
-        assert caplog.records[0].name == "AnarchyBot.custom"
+        assert caplog.records[0].name == "AnarchyBots.custom"
 
 
 class TestExtraSignals:
@@ -431,7 +431,7 @@ class TestExtraSignals:
         hooks = ObservabilityHooks(
             metrics=metrics, logger=InstanceLogger(get_logger("rl"), level="DEBUG")
         )
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
             hooks.on_rate_limit_wait("bot-send", 1.5)
             hooks.on_rate_limit_rejected("bot-thread", "queue_full")
             hooks.on_rate_limit_rejected(None, "weird")

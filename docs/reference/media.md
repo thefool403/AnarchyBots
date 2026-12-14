@@ -2,4 +2,4 @@
 
 See [Images](../media.md).
 
-::: AnarchyBot.media
+::: AnarchyBots.media

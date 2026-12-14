@@ -9,8 +9,8 @@ from typing import TYPE_CHECKING, Any
 import pytest
 from rest_harness import ME_BODY, Script
 
-from AnarchyBot import Button, Embed
-from AnarchyBot.exceptions import (
+from AnarchyBots import Button, Embed
+from AnarchyBots.exceptions import (
     CapabilityError,
     ClosedClientError,
     EditWindowClosedError,
@@ -19,9 +19,9 @@ from AnarchyBot.exceptions import (
     ProtocolError,
     ValidationError,
 )
-from AnarchyBot.media import MediaCache, UntrustedMediaUrlError
-from AnarchyBot.models import MediaUpload
-from AnarchyBot.resources.results import EditResult
+from AnarchyBots.media import MediaCache, UntrustedMediaUrlError
+from AnarchyBots.models import MediaUpload
+from AnarchyBots.resources.results import EditResult
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -218,7 +218,7 @@ async def test_media_cache_is_off_by_default(api: Api) -> None:
 async def test_bad_image_sources_are_rejected_locally(
     source: Any, error: str, api: Api, script: Script
 ) -> None:
-    from AnarchyBot import media as media_pkg
+    from AnarchyBots import media as media_pkg
 
     with pytest.raises(getattr(media_pkg, error)):
         await api("media.upload", source)

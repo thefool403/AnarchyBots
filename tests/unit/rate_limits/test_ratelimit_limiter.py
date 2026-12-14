@@ -10,13 +10,13 @@ from typing import TYPE_CHECKING, Any
 import pytest
 from rl_helpers import make_rule
 
-from AnarchyBot.config import RateLimitConfig, RuleOverride
-from AnarchyBot.exceptions import (
+from AnarchyBots.config import RateLimitConfig, RuleOverride
+from AnarchyBots.exceptions import (
     ConfigurationError,
     RateLimitQueueFullError,
     RateLimitWaitTimeoutError,
 )
-from AnarchyBot.rate_limits import (
+from AnarchyBots.rate_limits import (
     DEFAULT_RULES,
     IPCoordinator,
     MemoryBackend,
@@ -24,7 +24,7 @@ from AnarchyBot.rate_limits import (
     RateLimiter,
     RuleRegistry,
 )
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.testing.clock import FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable

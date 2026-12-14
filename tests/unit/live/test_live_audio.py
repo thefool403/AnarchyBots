@@ -12,8 +12,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-import AnarchyBot.live.ffmpeg as ffmpeg_module
-from AnarchyBot.live import (
+import AnarchyBots.live.ffmpeg as ffmpeg_module
+from AnarchyBots.live import (
     AudioFormatError,
     AudioFrame,
     AudioSource,

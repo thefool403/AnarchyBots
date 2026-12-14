@@ -34,15 +34,15 @@ from dataclasses import dataclass, field
 
 from _demo_support import DemoWorld, main_guard, open_async, parse_demo_args, run_for
 
-from AnarchyBot import AsyncAnarchyClient, Button, Embed
-from AnarchyBot.commands import (
+from AnarchyBots import AsyncAnarchyClient, Button, Embed
+from AnarchyBots.commands import (
     CommandContext,
     InteractionContext,
     MessageOwnerRegistry,
     OwnerAuthorizer,
 )
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.testing import FakeClock
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.testing import FakeClock
 
 MAX_POLLS = 200  # bounded memory: the oldest poll is forgotten first
 MAX_OPTIONS = 4  # + the "End poll" button = 5 buttons, the upstream maximum

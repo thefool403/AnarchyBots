@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.multibot import WorkerState
+from AnarchyBots.multibot import WorkerState
 
 pytestmark = pytest.mark.integration
 
@@ -217,7 +217,7 @@ async def test_two_names_for_one_token_are_refused(fleet: Any) -> None:
     fleet.add_bot(manager, 0, handlers=False, commands=False)
     manager.create_client("alias", fleet.bots[0].token)
     await manager.verify(fleet.name(0))
-    from AnarchyBot.multibot import DuplicateBotError
+    from AnarchyBots.multibot import DuplicateBotError
 
     with pytest.raises(DuplicateBotError, match="same bot"):
         await manager.verify("alias")

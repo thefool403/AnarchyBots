@@ -6,7 +6,7 @@ import asyncio
 
 import pytest
 
-from AnarchyBot.utils.aio import wait_within
+from AnarchyBots.utils.aio import wait_within
 
 
 async def test_returns_the_result() -> None:

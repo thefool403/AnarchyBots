@@ -6,10 +6,10 @@ from typing import TYPE_CHECKING, Any
 
 import httpx
 
-from AnarchyBot.testing.factories import make_png
+from AnarchyBots.testing.factories import make_png
 
 if TYPE_CHECKING:
-    from AnarchyBot.testing import FakeAnarchyServer, FakeBot
+    from AnarchyBots.testing import FakeAnarchyServer, FakeBot
 
 PREFIX = "/bot-api/v1"
 

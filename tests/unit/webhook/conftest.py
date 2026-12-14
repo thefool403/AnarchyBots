@@ -12,9 +12,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wh_support import NOW, SAMPLE_BOT_ID, SECRET, build_delivery
 
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.webhook import WebhookReceiver, WebhookVerifier
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.webhook import WebhookReceiver, WebhookVerifier
 
 if TYPE_CHECKING:
     from collections.abc import Callable

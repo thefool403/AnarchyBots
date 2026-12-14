@@ -2,4 +2,4 @@
 
 See [Testing your bot](../testing.md).
 
-::: AnarchyBot.testing
+::: AnarchyBots.testing

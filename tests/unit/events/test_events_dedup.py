@@ -11,9 +11,9 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.events import Deduplicator, EventDeduplicator, StoreDeduplicator
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.events import Deduplicator, EventDeduplicator, StoreDeduplicator
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing.clock import FakeClock
 
 BOT_A = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 BOT_B = "11111111-2222-4333-8444-555555555555"
@@ -157,7 +157,7 @@ async def test_store_deduplicator_survives_a_new_instance() -> None:
 
 
 def test_module_exports_are_importable() -> None:
-    import AnarchyBot.events.dedup as mod
+    import AnarchyBots.events.dedup as mod
 
     for name in mod.__all__:
         assert hasattr(mod, name)

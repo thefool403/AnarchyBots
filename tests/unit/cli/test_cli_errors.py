@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from AnarchyBot.cli._errors import describe_error
-from AnarchyBot.exceptions import (
+from AnarchyBots.cli._errors import describe_error
+from AnarchyBots.exceptions import (
     AnarchyError,
     CapabilityError,
     CircuitOpenError,

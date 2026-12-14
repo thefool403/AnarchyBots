@@ -2,10 +2,10 @@
 
 <!-- The field tables below were generated from the models; tests/unit/config/test_config_docs.py fails if a field or default drifts from the code. -->
 
-All configuration is expressed with **frozen, validated pydantic models** (`extra="forbid"`). Every default below is the real default of the model. Invalid values raise `AnarchyBot.exceptions.ConfigurationError`; its message names the field but **never echoes the value** (it could be a secret).
+All configuration is expressed with **frozen, validated pydantic models** (`extra="forbid"`). Every default below is the real default of the model. Invalid values raise `AnarchyBots.exceptions.ConfigurationError`; its message names the field but **never echoes the value** (it could be a secret).
 
 ```python
-from AnarchyBot.config import ClientConfig, HTTPConfig, RetryConfig
+from AnarchyBots.config import ClientConfig, HTTPConfig, RetryConfig
 
 config = ClientConfig(http=HTTPConfig(read_timeout=20.0), retry=RetryConfig(max_attempts=5))
 tuned = config.model_copy(update={"retry": RetryConfig(max_attempts=2)})  # re-validated!
@@ -171,7 +171,7 @@ Logging behaviour.
 | Field | Type | Default | Environment variable | Notes |
 |---|---|---|---|---|
 | `level` | `'DEBUG' or 'INFO' or 'WARNING' or 'ERROR' or 'CRITICAL'` | `'WARNING'` | `ANARCHY_LOGGING_LEVEL` | `DEBUG`/`INFO`/`WARNING`/`ERROR`/`CRITICAL` (case-insensitive). Applies only to the SDK's own logger; the SDK never configures global logging. |
-| `logger_name` | `str` | `'AnarchyBot'` | `ANARCHY_LOGGING_LOGGER_NAME` | Dotted Python logger name. |
+| `logger_name` | `str` | `'AnarchyBots'` | `ANARCHY_LOGGING_LOGGER_NAME` | Dotted Python logger name. |
 | `log_content` | `bool` | `False` | `ANARCHY_LOGGING_LOG_CONTENT` | Allow chat message content in log records (personal data — keep off). |
 
 ## `live` — `LiveConfig`
@@ -247,7 +247,7 @@ Differences from the defaults:
 - `events.handler_timeout` = `30.0` (default `60.0`)
 - `logging.level` = `'DEBUG'` (default `'WARNING'`)
 
-- `ClientConfig.development(local_base_url="http://127.0.0.1:8080")` points at a local mock server and switches on the matching `NetworkConfig` flags: an explicit, code-level administrator decision. Use `FakeAnarchyServer` from `AnarchyBot.testing` for such a server.
+- `ClientConfig.development(local_base_url="http://127.0.0.1:8080")` points at a local mock server and switches on the matching `NetworkConfig` flags: an explicit, code-level administrator decision. Use `FakeAnarchyServer` from `AnarchyBots.testing` for such a server.
 
 ### 2. Production webhook bot
 

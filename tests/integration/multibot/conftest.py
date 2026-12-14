@@ -8,15 +8,15 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.multibot import ManagerConfig, MultiBotManager
-from AnarchyBot.testing import FakeAnarchyServer, FakeClock
+from AnarchyBots.multibot import ManagerConfig, MultiBotManager
+from AnarchyBots.testing import FakeAnarchyServer, FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator, Callable
 
-    from AnarchyBot import AsyncAnarchyClient
-    from AnarchyBot.config import ClientConfig
-    from AnarchyBot.testing.world import FakeBot, FakeThread
+    from AnarchyBots import AsyncAnarchyClient
+    from AnarchyBots.config import ClientConfig
+    from AnarchyBots.testing.world import FakeBot, FakeThread
 
 
 class Fleet:

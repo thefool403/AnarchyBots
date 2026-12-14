@@ -5,8 +5,8 @@ from __future__ import annotations
 import pytest
 from pydantic import SecretStr
 
-from AnarchyBot.config import ClientConfig, HTTPConfig, NetworkConfig
-from AnarchyBot.exceptions import ConfigurationError
+from AnarchyBots.config import ClientConfig, HTTPConfig, NetworkConfig
+from AnarchyBots.exceptions import ConfigurationError
 
 PROXY = "http://proxyuser:proxypass@proxy.internal:3128"
 

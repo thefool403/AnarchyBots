@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.middleware import (
+from AnarchyBots.middleware import (
     AsyncMiddlewareTransport,
     MiddlewareStack,
     MiddlewareTransport,
@@ -18,8 +18,8 @@ from AnarchyBot.middleware import (
     validate_derived_response,
     validate_derived_spec,
 )
-from AnarchyBot.transport.spec import ApiResponse, RequestSpec
-from AnarchyBot.utils.sentinel import UNSET
+from AnarchyBots.transport.spec import ApiResponse, RequestSpec
+from AnarchyBots.utils.sentinel import UNSET
 
 
 def spec(**overrides: Any) -> RequestSpec:
@@ -194,7 +194,7 @@ class TestValidateDerivedSpec:
 
     def test_the_spec_itself_refuses_credential_headers(self) -> None:
         # defence in depth: Authorization can not even be constructed
-        from AnarchyBot.exceptions import ValidationError
+        from AnarchyBots.exceptions import ValidationError
 
         with pytest.raises(ValidationError):
             replace(spec(), headers={"Authorization": "Bot anb_x"})

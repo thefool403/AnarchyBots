@@ -40,11 +40,11 @@ from pathlib import Path
 
 from _demo_support import DemoWorld, main_guard, open_async, parse_demo_args, run_for
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.commands import CommandContext, Cooldown
-from AnarchyBot.exceptions import MediaError, MissingDependencyError
-from AnarchyBot.media import fit_image, read_media_source
-from AnarchyBot.testing import FakeClock
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.commands import CommandContext, Cooldown
+from AnarchyBots.exceptions import MediaError, MissingDependencyError
+from AnarchyBots.media import fit_image, read_media_source
+from AnarchyBots.testing import FakeClock
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 

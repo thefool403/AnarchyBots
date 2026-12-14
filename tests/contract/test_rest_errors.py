@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from AnarchyBot.config import ClientConfig, RateLimitConfig, RetryConfig
-from AnarchyBot.exceptions import (
+from AnarchyBots.config import ClientConfig, RateLimitConfig, RetryConfig
+from AnarchyBots.exceptions import (
     ERROR_CLASSES,
     APIError,
     CapabilityError,

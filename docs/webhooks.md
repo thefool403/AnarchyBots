@@ -35,7 +35,7 @@ to your public `https` URL). The two modes are exclusive: a bot with a webhook t
 
 ## What the SDK adds
 
-Pipeline (all of it in `AnarchyBot.webhook`, framework independent):
+Pipeline (all of it in `AnarchyBots.webhook`, framework independent):
 
 ```
 HTTP request ──► WebhookVerifier ──► dedup (eventId of the verified body) ──► durable EventQueue ──► 200
@@ -97,11 +97,11 @@ the caller.
 ```python
 import os
 
-from AnarchyBot.config import EventConfig
-from AnarchyBot.events import EventDispatcher
-from AnarchyBot.storage import SqliteStorage
-from AnarchyBot.webhook import WebhookRouter, WebhookWorker
-from AnarchyBot.webhook.starlette_app import (
+from AnarchyBots.config import EventConfig
+from AnarchyBots.events import EventDispatcher
+from AnarchyBots.storage import SqliteStorage
+from AnarchyBots.webhook import WebhookRouter, WebhookWorker
+from AnarchyBots.webhook.starlette_app import (
     create_webhook_app,
 )  # pip install "AnarchyBots[webhook]"
 
@@ -146,14 +146,14 @@ Register `https://your.host/webhooks/<ROUTE>` as the webhook in the portal. The 
 ```python
 # FastAPI  (pip install "AnarchyBots[fastapi]")
 from fastapi import FastAPI
-from AnarchyBot.webhook.fastapi_router import create_api_router
+from AnarchyBots.webhook.fastapi_router import create_api_router
 
 app = FastAPI()
 app.include_router(create_api_router(router), prefix="/webhooks")  # POST /webhooks/{route}
 
 # Flask  (pip install "AnarchyBots[flask]")  - blocking: registered routes only
 from flask import Flask
-from AnarchyBot.webhook.flask_blueprint import create_blueprint
+from AnarchyBots.webhook.flask_blueprint import create_blueprint
 
 app = Flask(__name__)
 app.register_blueprint(create_blueprint(router), url_prefix="/webhooks")
@@ -226,7 +226,7 @@ Security properties (tested with 100 synthetic bots):
 ### SaaS: resolving secrets from your database
 
 ```python
-from AnarchyBot.webhook import BotWebhookConfig, WebhookRouter
+from AnarchyBots.webhook import BotWebhookConfig, WebhookRouter
 
 
 async def resolve(route: str) -> BotWebhookConfig | None:
@@ -271,7 +271,7 @@ verifier.rotate(NEW_SECRET, keep_previous=0)  # drop the old one once nothing is
 
 ## Durable queue adapters
 
-Any object implementing `AnarchyBot.storage.EventQueue` works. The one hard rule: **`put` must raise when the
+Any object implementing `AnarchyBots.storage.EventQueue` works. The one hard rule: **`put` must raise when the
 event was not stored** — never swallow a failure, never "best effort".
 
 | Adapter | Use for |
@@ -286,8 +286,8 @@ Queue items are the **exact verified bytes** of the request body.
 ## Testing
 
 ```python
-from AnarchyBot.testing import FakeClock
-from AnarchyBot.testing.signing import sign_webhook
+from AnarchyBots.testing import FakeClock
+from AnarchyBots.testing.signing import sign_webhook
 
 body = b'{"type":"ping","eventId":"e-1","botId":"...","eventTime":"2026-11-11T12:00:00.000Z"}'
 headers = sign_webhook(body, SECRET, timestamp=1796040000)
@@ -298,7 +298,7 @@ assert result.action == "accepted"
 ```
 
 Test with a real framework by calling the ASGI app through `httpx.ASGITransport`; the repository's own tests do
-exactly that (`tests/integration/webhook`). `reference_verify` in `AnarchyBot.testing.signing` is a literal
+exactly that (`tests/integration/webhook`). `reference_verify` in `AnarchyBots.testing.signing` is a literal
 port of the upstream reference `verify`, usable as an independent oracle.
 
 ## Troubleshooting ("my bot receives nothing")

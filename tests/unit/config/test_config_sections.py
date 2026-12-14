@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from pydantic import SecretStr
 
-from AnarchyBot.config import (
+from AnarchyBots.config import (
     CircuitBreakerConfig,
     EventConfig,
     LiveConfig,
@@ -16,7 +16,7 @@ from AnarchyBot.config import (
     StorageConfig,
     WebhookConfig,
 )
-from AnarchyBot.exceptions import ConfigurationError
+from AnarchyBots.exceptions import ConfigurationError
 
 # --------------------------------------------------------------------------- retry
 
@@ -227,7 +227,7 @@ def test_webhook_secrets_must_be_unique_and_errors_do_not_echo_them() -> None:
 
 def test_logging_defaults_and_normalization() -> None:
     cfg = LoggingConfig()
-    assert (cfg.level, cfg.logger_name, cfg.log_content) == ("WARNING", "AnarchyBot", False)
+    assert (cfg.level, cfg.logger_name, cfg.log_content) == ("WARNING", "AnarchyBots", False)
     assert LoggingConfig(level=" debug ").level == "DEBUG"
     assert LoggingConfig(logger_name="my.app.bot").logger_name == "my.app.bot"
 

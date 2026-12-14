@@ -1,7 +1,7 @@
 # Examples
 
 The `examples/` directory of the repository holds complete, runnable programs. Every example runs with
-**zero setup** in `--demo` mode: an in-process fake Anarchy server (`AnarchyBot.testing.FakeAnarchyServer`)
+**zero setup** in `--demo` mode: an in-process fake Anarchy server (`AnarchyBots.testing.FakeAnarchyServer`)
 with synthetic credentials plays the API, the example runs for a few seconds and exits `0`. Nothing leaves
 your machine.
 

@@ -10,7 +10,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from AnarchyBot.events import (
+from AnarchyBots.events import (
     Filter,
     UnknownEvent,
     always,

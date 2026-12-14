@@ -11,7 +11,7 @@ import time
 
 import pytest
 
-from AnarchyBot import AnarchyClient
+from AnarchyBots import AnarchyClient
 
 pytestmark = pytest.mark.performance
 

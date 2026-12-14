@@ -2,4 +2,4 @@
 
 See [Webhooks](../webhooks.md).
 
-::: AnarchyBot.webhook
+::: AnarchyBots.webhook

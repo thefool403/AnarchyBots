@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from AnarchyBot.config import RateLimitConfig
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.config import RateLimitConfig
+from AnarchyBots.testing.clock import FakeClock
 
 # importlib mode does not put the test directory on sys.path; helpers live next to the tests
 _HERE = str(Path(__file__).parent)

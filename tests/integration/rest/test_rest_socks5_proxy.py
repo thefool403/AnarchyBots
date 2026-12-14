@@ -21,8 +21,8 @@ from typing import TYPE_CHECKING, Any
 import pytest
 from pydantic import SecretStr
 
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.config import (
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.config import (
     ClientConfig,
     HTTPConfig,
     LoggingConfig,
@@ -30,8 +30,8 @@ from AnarchyBot.config import (
     RateLimitConfig,
     RetryConfig,
 )
-from AnarchyBot.exceptions import ConfigurationError, MissingDependencyError, NetworkError
-from AnarchyBot.testing import FakeAnarchyServer, FakeClock
+from AnarchyBots.exceptions import ConfigurationError, MissingDependencyError, NetworkError
+from AnarchyBots.testing import FakeAnarchyServer, FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

@@ -9,10 +9,10 @@ import httpx
 import pytest
 from fakeserver_helpers import Api, err, ok
 
-from AnarchyBot.testing._spec import ERROR_TABLE
+from AnarchyBots.testing._spec import ERROR_TABLE
 
 if TYPE_CHECKING:
-    from AnarchyBot.testing import FakeAnarchyServer, FakeBot, FakeThread
+    from AnarchyBots.testing import FakeAnarchyServer, FakeBot, FakeThread
 
 pytestmark = pytest.mark.integration
 

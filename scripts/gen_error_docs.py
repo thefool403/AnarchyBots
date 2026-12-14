@@ -1,7 +1,7 @@
 """Generate the "documented causes" table of ``docs/errors.md`` from the code and the contract manifest.
 
 The table lives between the markers ``<!-- BEGIN GENERATED: causes -->`` and ``<!-- END GENERATED: causes -->``.
-It is built from ``AnarchyBot.exceptions.ERROR_CLASSES`` and ``contracts/errors-v1.json`` so it cannot drift:
+It is built from ``AnarchyBots.exceptions.ERROR_CLASSES`` and ``contracts/errors-v1.json`` so it cannot drift:
 ``tests/unit/docs/test_docs_errors.py`` fails when ``docs/errors.md`` is out of date.
 
     python scripts/gen_error_docs.py --write     # refresh docs/errors.md
@@ -54,7 +54,7 @@ def _cell(text: str) -> str:
 
 def render_cause_table() -> str:
     """Markdown table of every documented ``anarchy:error`` cause."""
-    from AnarchyBot.exceptions import ERROR_CLASSES
+    from AnarchyBots.exceptions import ERROR_CLASSES
 
     manifest = json.loads((ROOT / "contracts" / "errors-v1.json").read_text(encoding="utf-8"))
     lines = [
@@ -69,7 +69,7 @@ def render_cause_table() -> str:
         if cause in SDK_HINTS:
             advice += " " + SDK_HINTS[cause]
         retry = RETRY_NOTES.get(cause, "No")
-        exc_link = f"[`{cls.__name__}`][AnarchyBot.exceptions.{cls.__name__}]"
+        exc_link = f"[`{cls.__name__}`][AnarchyBots.exceptions.{cls.__name__}]"
         lines.append(
             f"| [`{cause}`]({entry['source']}) | {entry['http_status']} | {entry['anarchy_status']} "
             f"| {exc_link} | {bases} | {_cell(retry)} | {_cell(advice)} |"

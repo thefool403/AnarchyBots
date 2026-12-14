@@ -10,8 +10,8 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.config import EventConfig
-from AnarchyBot.events import (
+from AnarchyBots.config import EventConfig
+from AnarchyBots.events import (
     Event,
     EventDeduplicator,
     EventDispatcher,
@@ -23,8 +23,8 @@ from AnarchyBot.events import (
     parse_event,
     staff_only,
 )
-from AnarchyBot.observability.metrics import EVENTS_PROCESSED, InMemoryMetrics
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.observability.metrics import EVENTS_PROCESSED, InMemoryMetrics
+from AnarchyBots.testing.clock import FakeClock
 
 BOT = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 SECRET = "anb_test_SUPERSECRETTOKEN0123456789"

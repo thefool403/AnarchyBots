@@ -15,15 +15,15 @@ from pathlib import Path
 
 import pytest
 
-from AnarchyBot.observability.logging import InstanceLogger, LoggerLike, log_kv
+from AnarchyBots.observability.logging import InstanceLogger, LoggerLike, log_kv
 
 
 @pytest.mark.parametrize("flavour", ["logger", "adapter", "instance"])
 def test_log_kv_works_with_every_logger_flavour(
     flavour: str, caplog: pytest.LogCaptureFixture
 ) -> None:
-    base = logging.getLogger("AnarchyBot.test_typing")
-    caplog.set_level(logging.DEBUG, logger="AnarchyBot")
+    base = logging.getLogger("AnarchyBots.test_typing")
+    caplog.set_level(logging.DEBUG, logger="AnarchyBots")
     target: LoggerLike | InstanceLogger
     if flavour == "logger":
         target = base
@@ -39,7 +39,7 @@ SNIPPET = textwrap.dedent(
     """
     import logging
 
-    from AnarchyBot.observability.logging import InstanceLogger, LoggerLike, log_kv
+    from AnarchyBots.observability.logging import InstanceLogger, LoggerLike, log_kv
 
     stdlib: logging.Logger = logging.getLogger("x")
     adapter: logging.LoggerAdapter[logging.Logger] = logging.LoggerAdapter(stdlib, {})

@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.cli._context import (
+from AnarchyBots.cli._context import (
     MAX_CONFIG_BYTES,
     CliUsageError,
     build_config,
@@ -19,8 +19,8 @@ from AnarchyBot.cli._context import (
     make_context,
     resolve_token,
 )
-from AnarchyBot.config import ClientConfig
-from AnarchyBot.exceptions import ConfigurationError
+from AnarchyBots.config import ClientConfig
+from AnarchyBots.exceptions import ConfigurationError
 
 if TYPE_CHECKING:
     from pathlib import Path

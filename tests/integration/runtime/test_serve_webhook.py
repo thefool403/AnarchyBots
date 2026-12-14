@@ -13,9 +13,9 @@ from typing import TYPE_CHECKING, Any, TextIO, cast
 import httpx
 import pytest
 
-from AnarchyBot.testing.signing import sign_webhook
-from AnarchyBot.webhook.serve import ServeConsole, ServeError, serve_webhook
-from AnarchyBot.webhook.tunnel import TunnelError, TunnelInfo
+from AnarchyBots.testing.signing import sign_webhook
+from AnarchyBots.webhook.serve import ServeConsole, ServeError, serve_webhook
+from AnarchyBots.webhook.tunnel import TunnelError, TunnelInfo
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -292,7 +292,7 @@ async def test_a_missing_server_package_names_the_serve_extra(
 ) -> None:
     import sys
 
-    from AnarchyBot.exceptions import MissingDependencyError
+    from AnarchyBots.exceptions import MissingDependencyError
 
     monkeypatch.setitem(sys.modules, "uvicorn", None)  # `import uvicorn` now fails
     with pytest.raises(MissingDependencyError, match=r"AnarchyBots\[serve\]"):
@@ -303,7 +303,7 @@ async def test_the_banner_shows_the_discord_link_and_an_update_notice(
     harness: Any, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     notice = "Update available: 0.3.0 -> 0.3.1. Install it with: anarchy-bot update"
-    monkeypatch.setattr("AnarchyBot.webhook.serve._update_notice", lambda: notice)
+    monkeypatch.setattr("AnarchyBots.webhook.serve._update_notice", lambda: notice)
     lines: list[str] = []
     console = ServeConsole(out=lines.append)
     keyboard = Keyboard()
@@ -333,7 +333,7 @@ async def test_update_lookup_can_be_switched_off(
     def must_not_run() -> str:
         raise AssertionError("the update lookup ran")
 
-    monkeypatch.setattr("AnarchyBot.webhook.serve._update_notice", must_not_run)
+    monkeypatch.setattr("AnarchyBots.webhook.serve._update_notice", must_not_run)
     lines: list[str] = []
     task = harness.spawn(
         serve_webhook(

@@ -11,10 +11,10 @@ import certifi
 import httpx
 import pytest
 
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.config import ClientConfig, HTTPConfig, NetworkConfig
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.transport._httpx import (
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.config import ClientConfig, HTTPConfig, NetworkConfig
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.transport._httpx import (
     build_client_kwargs,
     build_default_tls_context,
     check_tls_context,

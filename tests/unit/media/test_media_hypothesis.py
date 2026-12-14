@@ -10,8 +10,8 @@ import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.exceptions import MediaError
-from AnarchyBot.media import (
+from AnarchyBots.exceptions import MediaError
+from AnarchyBots.media import (
     SUPPORTED_MIME_TYPES,
     MalformedMediaError,
     MediaCache,

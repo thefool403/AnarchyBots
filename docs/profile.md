@@ -10,7 +10,7 @@ Upstream: *"What you do not send does not change; null clears a color or the ani
 distinction exactly:
 
 ```python
-from AnarchyBot import UNSET
+from AnarchyBots import UNSET
 
 await bot.profile.update(name="DJ")  # only the name is sent
 await bot.profile.update(status=None)  # sends {"status": null}: clears the seat status

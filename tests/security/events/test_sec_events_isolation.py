@@ -6,8 +6,8 @@ import asyncio
 import random
 from typing import Any
 
-from AnarchyBot.config import EventConfig
-from AnarchyBot.events import (
+from AnarchyBots.config import EventConfig
+from AnarchyBots.events import (
     Event,
     EventDispatcher,
     EventPage,
@@ -16,8 +16,8 @@ from AnarchyBot.events import (
     StoreDeduplicator,
     parse_event,
 )
-from AnarchyBot.storage import MemoryStorage
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.storage import MemoryStorage
+from AnarchyBots.testing.clock import FakeClock
 
 N_BOTS = 100
 

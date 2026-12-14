@@ -10,8 +10,8 @@ import sys
 
 import pytest
 
-from AnarchyBot.media import MediaSourceError, MediaTooLargeError, read_media_source
-from AnarchyBot.media.source import validate_path_string
+from AnarchyBots.media import MediaSourceError, MediaTooLargeError, read_media_source
+from AnarchyBots.media.source import validate_path_string
 
 pytestmark = pytest.mark.security
 
@@ -139,7 +139,7 @@ class TestUrlsAreNeverFetched:
         import subprocess
 
         code = (
-            "import sys, AnarchyBot.media; "
+            "import sys, AnarchyBots.media; "
             "bad = {'httpx', 'requests', 'aiohttp', 'urllib.request', 'http.client'}; "
             "bad &= set(sys.modules); "
             "sys.exit(1 if bad else 0)"

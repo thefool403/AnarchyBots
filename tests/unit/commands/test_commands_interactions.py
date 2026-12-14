@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.commands import (
+from AnarchyBots.commands import (
     AllowListAuthorizer,
     ButtonRoute,
     ButtonRouter,
@@ -19,7 +19,7 @@ from AnarchyBot.commands import (
     PermissionDecision,
     is_valid_button_id,
 )
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.testing.clock import FakeClock
 
 BOT_ID = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 OWNER = "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
@@ -200,7 +200,7 @@ class TestPrivilegedRoutes:
         async def close(ctx: InteractionContext) -> None:
             ran.append(1)
 
-        with caplog.at_level(logging.ERROR, logger="AnarchyBot.commands"):
+        with caplog.at_level(logging.ERROR, logger="AnarchyBots.commands"):
             await app.process_interaction(make.interaction("close", uid=OWNER))
         assert ran == []
         assert "no authorizer" in caplog.text
@@ -288,7 +288,7 @@ class TestPrivilegedRoutes:
         @app.button("close", privileged=True, authorizer=AllowListAuthorizer([OWNER]))
         async def close(ctx: InteractionContext) -> None: ...
 
-        with caplog.at_level(logging.WARNING, logger="AnarchyBot.commands"):
+        with caplog.at_level(logging.WARNING, logger="AnarchyBots.commands"):
             await app.process_interaction(make.interaction("close", uid=STRANGER))
         assert "interaction-denied handler raised RuntimeError" in caplog.text
 

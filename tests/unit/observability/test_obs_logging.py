@@ -11,8 +11,8 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.config import LoggingConfig
-from AnarchyBot.observability.logging import (
+from AnarchyBots.config import LoggingConfig
+from AnarchyBots.observability.logging import (
     LOGGER_ROOT,
     InstanceLogger,
     JsonFormatter,
@@ -53,10 +53,10 @@ class _Secret:
 class TestGetLogger:
     def test_names(self) -> None:
         assert get_logger().name == LOGGER_ROOT
-        assert get_logger("transport").name == "AnarchyBot.transport"
-        assert get_logger("AnarchyBot.events").name == "AnarchyBot.events"
-        assert get_logger("AnarchyBot").name == "AnarchyBot"
-        assert get_logger(".live.").name == "AnarchyBot.live"
+        assert get_logger("transport").name == "AnarchyBots.transport"
+        assert get_logger("AnarchyBots.events").name == "AnarchyBots.events"
+        assert get_logger("AnarchyBots").name == "AnarchyBots"
+        assert get_logger(".live.").name == "AnarchyBots.live"
 
     def test_null_handler_once_and_root_logger_untouched(self) -> None:
         root = logging.getLogger()
@@ -135,7 +135,7 @@ class TestLogKv:
 
     def test_plain_logger_emits_structured_message(self, caplog: pytest.LogCaptureFixture) -> None:
         logger = get_logger("kv")
-        with caplog.at_level(logging.INFO, logger="AnarchyBot"):
+        with caplog.at_level(logging.INFO, logger="AnarchyBots"):
             log_kv(logger, logging.INFO, "thing.happened", count=3)
         (record,) = caplog.records
         assert record.getMessage() == "thing.happened count=3"
@@ -144,7 +144,7 @@ class TestLogKv:
 
     def test_logger_adapter(self, caplog: pytest.LogCaptureFixture) -> None:
         adapter = logging.LoggerAdapter(get_logger("kv"), {"extra": 1})
-        with caplog.at_level(logging.INFO, logger="AnarchyBot"):
+        with caplog.at_level(logging.INFO, logger="AnarchyBots"):
             log_kv(adapter, logging.INFO, "via.adapter", n=1)  # type: ignore[arg-type]
         assert caplog.records[0].getMessage() == "via.adapter n=1"
 
@@ -152,7 +152,7 @@ class TestLogKv:
         self, caplog: pytest.LogCaptureFixture
     ) -> None:
         il = InstanceLogger(get_logger("kv"), level="DEBUG")
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
             log_kv(il, logging.INFO, "via.instance", token=TOKEN)
         (record,) = caplog.records
         assert TOKEN not in record.getMessage()
@@ -162,14 +162,14 @@ class TestLogKv:
 class TestInstanceLogger:
     def test_level_floor_and_stdlib_have_to_agree(self, caplog: pytest.LogCaptureFixture) -> None:
         il = InstanceLogger(get_logger("t"), level="WARNING")
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
             il.info("below.floor")
             il.warning("at.floor")
         assert [r.getMessage() for r in caplog.records] == ["at.floor"]
         caplog.clear()
         loud = InstanceLogger(get_logger("t"), level="DEBUG")
         with caplog.at_level(
-            logging.ERROR, logger="AnarchyBot"
+            logging.ERROR, logger="AnarchyBots"
         ):  # the application silenced the library
             loud.warning("silenced.by.app")
             loud.error("still.allowed")
@@ -177,14 +177,14 @@ class TestInstanceLogger:
 
     def test_enabled_matches_emission(self, caplog: pytest.LogCaptureFixture) -> None:
         il = InstanceLogger(get_logger("t"), level="INFO")
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
             assert il.enabled(logging.INFO)
             assert il.isEnabledFor(logging.ERROR)
             assert not il.enabled(logging.DEBUG)
 
     def test_bot_id_is_attached_and_can_change(self, caplog: pytest.LogCaptureFixture) -> None:
         il = InstanceLogger(get_logger("t"), level="INFO")
-        with caplog.at_level(logging.INFO, logger="AnarchyBot"):
+        with caplog.at_level(logging.INFO, logger="AnarchyBots"):
             il.info("before")
             il.set_bot_id(BOT)
             il.info("after")
@@ -198,7 +198,7 @@ class TestInstanceLogger:
     def test_content_is_masked_by_default_and_opt_in_shows_it(
         self, caplog: pytest.LogCaptureFixture
     ) -> None:
-        with caplog.at_level(logging.INFO, logger="AnarchyBot"):
+        with caplog.at_level(logging.INFO, logger="AnarchyBots"):
             InstanceLogger(get_logger("t"), level="INFO").info(
                 "msg", content="hello private world", nickname="Ana"
             )
@@ -214,7 +214,7 @@ class TestInstanceLogger:
         self, caplog: pytest.LogCaptureFixture
     ) -> None:
         il = InstanceLogger(get_logger("t"), level="INFO", secrets=[TOKEN, _Secret(), "x", None])
-        with caplog.at_level(logging.INFO, logger="AnarchyBot"):
+        with caplog.at_level(logging.INFO, logger="AnarchyBots"):
             il.info(
                 f"event {TOKEN}",
                 detail="got super-secret-value-123 back",
@@ -231,7 +231,7 @@ class TestInstanceLogger:
         il = InstanceLogger(get_logger("t"), level="INFO")
         il.add_secrets(["rotated-token-value"])
         il.add_secrets(["rotated-token-value"])  # no duplicates
-        with caplog.at_level(logging.INFO, logger="AnarchyBot"):
+        with caplog.at_level(logging.INFO, logger="AnarchyBots"):
             il.info("e", detail="rotated-token-value")
         assert "rotated-token-value" not in caplog.records[0].getMessage()
 
@@ -243,7 +243,7 @@ class TestInstanceLogger:
         lib = logging.getLogger(LOGGER_ROOT)
         lib.addHandler(handler)
         try:
-            with caplog.at_level(logging.INFO, logger="AnarchyBot"):
+            with caplog.at_level(logging.INFO, logger="AnarchyBots"):
                 try:
                     raise RuntimeError(f"failed with Authorization: Bot {TOKEN}")
                 except RuntimeError:
@@ -258,7 +258,7 @@ class TestInstanceLogger:
         self, caplog: pytest.LogCaptureFixture
     ) -> None:
         il = InstanceLogger(get_logger("t"), level="DEBUG")
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
             il.debug("d")
             il.info("i")
             il.warning("w")
@@ -272,7 +272,7 @@ class TestInstanceLogger:
     def test_child_shares_policy(self) -> None:
         il = InstanceLogger(level="DEBUG", bot_id=BOT, log_content=True, secrets=["abcdefgh"])
         child = il.child("events")
-        assert child.logger.name == "AnarchyBot.events"
+        assert child.logger.name == "AnarchyBots.events"
         assert (child.level, child.bot_id, child.log_content) == (logging.DEBUG, BOT, True)
         child.add_secrets(["zzzzzzzz"])  # does not leak back to the parent
         assert il._secrets == ("abcdefgh",)
@@ -282,7 +282,7 @@ class TestInstanceLogger:
         assert InstanceLogger(log_content=True).content("hello") == "hello"
 
     def test_repr(self) -> None:
-        assert "AnarchyBot" in repr(InstanceLogger(bot_id=BOT))
+        assert "AnarchyBots" in repr(InstanceLogger(bot_id=BOT))
 
 
 class TestLoggerFromConfig:
@@ -304,7 +304,7 @@ class TestLoggerFromConfig:
 
     def test_defaults(self) -> None:
         il = logger_from_config(LoggingConfig())
-        assert il.logger.name == "AnarchyBot"
+        assert il.logger.name == "AnarchyBots"
         assert il.level == logging.WARNING
         assert il.log_content is False
 

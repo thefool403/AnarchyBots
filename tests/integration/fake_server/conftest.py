@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from fakeserver_helpers import Api
 
-from AnarchyBot.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeThread
+from AnarchyBots.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeThread
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

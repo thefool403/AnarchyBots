@@ -9,9 +9,9 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot import _updates as u
-from AnarchyBot._version import __version__
-from AnarchyBot.cli import main
+from AnarchyBots import _updates as u
+from AnarchyBots._version import __version__
+from AnarchyBots.cli import main
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -70,8 +70,8 @@ class Fakes:
         monkeypatch.setattr(u, "install_after_exit", schedule)
         monkeypatch.setattr(u, "fetch_latest", fetch_latest)
         monkeypatch.setattr(u, "install_update", install)
-        monkeypatch.setattr("AnarchyBot.cli._commands._run_process", restart)
-        monkeypatch.setattr("AnarchyBot.cli._commands.serve_webhook", serve)
+        monkeypatch.setattr("AnarchyBots.cli._commands._run_process", restart)
+        monkeypatch.setattr("AnarchyBots.cli._commands.serve_webhook", serve)
 
 
 @pytest.fixture
@@ -282,7 +282,7 @@ class TestAutoUpdateOnServe:
         assert fakes.installed == [NEXT_PATCH]
         assert "Updated. Starting again" in err
         ((command, env),) = fakes.restarts
-        assert command == [sys.executable, "-m", "AnarchyBot", *self.ARGS]
+        assert command == [sys.executable, "-m", "AnarchyBots", *self.ARGS]
         assert env["ANARCHYBOTS_UPDATED"] == "1"
         assert env["ANARCHY_BOT_TOKEN"] == ENV["ANARCHY_BOT_TOKEN"]
         assert fakes.served == []

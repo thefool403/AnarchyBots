@@ -7,10 +7,10 @@ from typing import TYPE_CHECKING
 import pytest
 from fakeserver_helpers import Api, err, ok
 
-from AnarchyBot.testing.factories import make_gif, make_jpeg, make_png, make_webp
+from AnarchyBots.testing.factories import make_gif, make_jpeg, make_png, make_webp
 
 if TYPE_CHECKING:
-    from AnarchyBot.testing import FakeAnarchyServer, FakeBot, FakeThread
+    from AnarchyBots.testing import FakeAnarchyServer, FakeBot, FakeThread
 
 pytestmark = pytest.mark.integration
 

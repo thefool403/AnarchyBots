@@ -17,7 +17,7 @@ value that could never work).
 
 ```python
 # doctest: run
-from AnarchyBot import Button, ValidationError
+from AnarchyBots import Button, ValidationError
 
 yes = Button(id="vote_yes", label="Yes")
 assert Button.coerce(("vote_no", "No")) == Button(
@@ -38,7 +38,7 @@ except ValidationError as exc:
 
 ```python
 # doctest: run
-from AnarchyBot import Embed, ValidationError
+from AnarchyBots import Embed, ValidationError
 
 embed = (
     Embed(title="Music player")
@@ -87,8 +87,8 @@ use the returned URL; the SDK only lets a URL obtained that way into a message (
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient, Embed
-from AnarchyBot.testing.factories import make_png  # a tiny valid PNG; use your own bytes or a Path
+from AnarchyBots import AsyncAnarchyClient, Embed
+from AnarchyBots.testing.factories import make_png  # a tiny valid PNG; use your own bytes or a Path
 
 
 async def main() -> None:
@@ -115,7 +115,7 @@ asyncio.run(main())
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient, Button
+from AnarchyBots import AsyncAnarchyClient, Button
 
 
 async def main() -> None:
@@ -161,7 +161,7 @@ string you chose); authorize on something **you** stored out of band, e.g. "who 
 # doctest: run-async
 import contextlib
 
-from AnarchyBot import AsyncAnarchyClient, Button
+from AnarchyBots import AsyncAnarchyClient, Button
 
 async with AsyncAnarchyClient(token=TOKEN) as bot:
     sent = await bot.send_message(

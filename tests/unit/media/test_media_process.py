@@ -13,8 +13,8 @@ import pytest
 PIL = pytest.importorskip("PIL")
 from PIL import Image  # noqa: E402
 
-from AnarchyBot.exceptions import MissingDependencyError, ValidationError  # noqa: E402
-from AnarchyBot.media import (  # noqa: E402
+from AnarchyBots.exceptions import MissingDependencyError, ValidationError  # noqa: E402
+from AnarchyBots.media import (  # noqa: E402
     MalformedMediaError,
     MediaProcessingError,
     MediaTooLargeError,
@@ -23,7 +23,7 @@ from AnarchyBot.media import (  # noqa: E402
     fit_image,
     probe_image,
 )
-from AnarchyBot.media.process import FittedImage, _supports_animated_webp  # noqa: E402
+from AnarchyBots.media.process import FittedImage, _supports_animated_webp  # noqa: E402
 
 LIMIT = 512 * 1024
 WEBP_ANIM = _supports_animated_webp()
@@ -281,7 +281,7 @@ class TestAnimated:
             fit_image(self.make_gif(3))
 
     def test_missing_animated_webp_support(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setattr("AnarchyBot.media.process._supports_animated_webp", lambda: False)
+        monkeypatch.setattr("AnarchyBots.media.process._supports_animated_webp", lambda: False)
         with pytest.raises(MediaProcessingError, match="animated WebP"):
             fit_image(self.make_gif(3))
 
@@ -479,7 +479,7 @@ class TestOptionalDependency:
         import subprocess
 
         code = (
-            "import sys, AnarchyBot.media; "
+            "import sys, AnarchyBots.media; "
             "sys.exit(1 if any(m == 'PIL' or m.startswith('PIL.') for m in sys.modules) else 0)"
         )
         assert subprocess.run([sys.executable, "-c", code], check=False).returncode == 0  # noqa: S603

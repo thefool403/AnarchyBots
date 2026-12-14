@@ -31,9 +31,9 @@ from enum import Enum
 
 from _demo_support import DemoWorld, main_guard, open_async, parse_demo_args, run_for
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.commands import CommandContext, Cooldown, RestText, require_staff
-from AnarchyBot.testing import FakeClock
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.commands import CommandContext, Cooldown, RestText, require_staff
+from AnarchyBots.testing import FakeClock
 
 
 class Coin(Enum):

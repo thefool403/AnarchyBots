@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from AnarchyBot import exceptions as exc
+from AnarchyBots import exceptions as exc
 
 
 def test_validation_error_is_value_error_with_field_prefix() -> None:

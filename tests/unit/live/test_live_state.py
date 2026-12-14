@@ -8,7 +8,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from AnarchyBot.live import (
+from AnarchyBots.live import (
     ACTIVE_STATES,
     ALLOWED_TRANSITIONS,
     CONNECTED_STATES,
@@ -17,8 +17,8 @@ from AnarchyBot.live import (
     RoomState,
     RoomStateMachine,
 )
-from AnarchyBot.live.errors import InvalidRoomTransitionError as DirectError
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.live.errors import InvalidRoomTransitionError as DirectError
+from AnarchyBots.testing.clock import FakeClock
 
 S = RoomState
 
@@ -106,7 +106,7 @@ def test_listeners_are_notified_and_failures_do_not_break_the_machine(
 
     machine.add_listener(bad)
     remove = machine.add_listener(good)
-    with caplog.at_level("WARNING", logger="AnarchyBot.live.state"):
+    with caplog.at_level("WARNING", logger="AnarchyBots.live.state"):
         machine.transition(S.JOINING)
     assert seen == [(S.DISCONNECTED, S.JOINING)]
     assert "state listener failed" in caplog.text

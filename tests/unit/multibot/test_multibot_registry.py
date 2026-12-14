@@ -7,8 +7,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.exceptions import (
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.exceptions import (
     BadRequestError,
     ConfigurationError,
     InvalidTokenError,
@@ -17,8 +17,8 @@ from AnarchyBot.exceptions import (
     ServiceUnavailableError,
     WebhookModeError,
 )
-from AnarchyBot.models import BotIdentity
-from AnarchyBot.multibot import (
+from AnarchyBots.models import BotIdentity
+from AnarchyBots.multibot import (
     BotRegistry,
     DuplicateBotError,
     ManagerConfig,
@@ -29,8 +29,8 @@ from AnarchyBot.multibot import (
     WorkerStatus,
     is_terminal_error,
 )
-from AnarchyBot.multibot.worker import describe_error
-from AnarchyBot.testing.factories import make_bot_identity
+from AnarchyBots.multibot.worker import describe_error
+from AnarchyBots.testing.factories import make_bot_identity
 
 
 def _identity(bot_id: str) -> BotIdentity:

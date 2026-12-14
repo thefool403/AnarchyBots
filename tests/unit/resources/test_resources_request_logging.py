@@ -11,11 +11,11 @@ from typing import Any
 import httpx
 import pytest
 
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.config import ClientConfig, LoggingConfig
-from AnarchyBot.observability import ObservabilityHooks
-from AnarchyBot.resources._wiring import build_wiring
-from AnarchyBot.testing import FakeAnarchyServer
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.config import ClientConfig, LoggingConfig
+from AnarchyBots.observability import ObservabilityHooks
+from AnarchyBots.resources._wiring import build_wiring
+from AnarchyBots.testing import FakeAnarchyServer
 
 SECRET_HEADER = "Bot "
 
@@ -86,13 +86,13 @@ def run_sync(config: ClientConfig | None, **kwargs: Any) -> None:
 
 
 def test_default_client_emits_no_request_records(caplog: pytest.LogCaptureFixture) -> None:
-    caplog.set_level(logging.DEBUG, logger="AnarchyBot")
+    caplog.set_level(logging.DEBUG, logger="AnarchyBots")
     run_sync(None)
     assert [r for r in caplog.records if "http." in r.getMessage()] == []
 
 
 def test_debug_level_logs_every_request_and_response(caplog: pytest.LogCaptureFixture) -> None:
-    caplog.set_level(logging.DEBUG, logger="AnarchyBot")
+    caplog.set_level(logging.DEBUG, logger="AnarchyBots")
     run_sync(ClientConfig(logging=LoggingConfig(level="DEBUG")))
     text = "\n".join(r.getMessage() for r in caplog.records)
     assert "http.request" in text and "http.response" in text
@@ -101,7 +101,7 @@ def test_debug_level_logs_every_request_and_response(caplog: pytest.LogCaptureFi
 
 
 async def test_async_client_logs_the_same_way(caplog: pytest.LogCaptureFixture) -> None:
-    caplog.set_level(logging.DEBUG, logger="AnarchyBot")
+    caplog.set_level(logging.DEBUG, logger="AnarchyBots")
     server, bot = make_world()
     async with AsyncAnarchyClient(
         bot.token,
@@ -125,7 +125,7 @@ def test_a_passed_logger_receives_the_records(caplog: pytest.LogCaptureFixture) 
 def test_info_level_reports_failures_and_retries_not_every_request(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    caplog.set_level(logging.INFO, logger="AnarchyBot")
+    caplog.set_level(logging.INFO, logger="AnarchyBots")
     calls = {"n": 0}
 
     def flaky(request: httpx.Request) -> httpx.Response:
@@ -160,7 +160,7 @@ def test_info_level_reports_failures_and_retries_not_every_request(
 
 # --------------------------------------------------------------------------- redaction
 def test_no_secret_ever_reaches_a_log_line(caplog: pytest.LogCaptureFixture) -> None:
-    caplog.set_level(logging.DEBUG, logger="AnarchyBot")
+    caplog.set_level(logging.DEBUG, logger="AnarchyBots")
     server, bot = make_world(kind="community")
     server.add_live_room(thread="48213")
     with AnarchyClient(

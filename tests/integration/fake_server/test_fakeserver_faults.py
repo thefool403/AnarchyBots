@@ -10,9 +10,9 @@ import httpx
 import pytest
 from fakeserver_helpers import Api, err, ok
 
-from AnarchyBot.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeThread, RuleSpec
-from AnarchyBot.testing._spec import RATE_RULES, ROUTE_RULES
-from AnarchyBot.testing.core import _ROUTES
+from AnarchyBots.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeThread, RuleSpec
+from AnarchyBots.testing._spec import RATE_RULES, ROUTE_RULES
+from AnarchyBots.testing.core import _ROUTES
 
 pytestmark = pytest.mark.integration
 
@@ -434,7 +434,7 @@ class TestRecording:
         assert server.requests[-1].status == 0
 
     def test_binary_bodies_are_recorded_verbatim(self, server: FakeAnarchyServer, api: Api) -> None:
-        from AnarchyBot.testing.factories import make_png
+        from AnarchyBots.testing.factories import make_png
 
         png = make_png()
         api.media(png)

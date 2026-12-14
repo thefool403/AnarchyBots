@@ -40,12 +40,12 @@ from dataclasses import dataclass, field
 
 from _demo_support import DemoWorld, main_guard, open_async, parse_demo_args, run_for
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.commands import CommandContext, require_staff
-from AnarchyBot.constants import STAFF_ROLES
-from AnarchyBot.events import MessageEvent
-from AnarchyBot.exceptions import AnarchyError, MessageNotFoundError
-from AnarchyBot.testing import FakeClock
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.commands import CommandContext, require_staff
+from AnarchyBots.constants import STAFF_ROLES
+from AnarchyBots.events import MessageEvent
+from AnarchyBots.exceptions import AnarchyError, MessageNotFoundError
+from AnarchyBots.testing import FakeClock
 
 LINK_RE = re.compile(r"https?://\S+", re.IGNORECASE)  # detection only: nothing is ever fetched
 WARN_EVERY_S = (

@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 from fakeserver_helpers import Api, err, ok
 
-from AnarchyBot.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeThread, reference_verify
+from AnarchyBots.testing import FakeAnarchyServer, FakeBot, FakeClock, FakeThread, reference_verify
 
 pytestmark = pytest.mark.integration
 

@@ -5,8 +5,8 @@ global logging, and every signal is redacted.
 
 ## Logging
 
-The SDK logs through the standard `logging` module under the `AnarchyBot` logger (and children such as
-`AnarchyBot.transport`). A `NullHandler` is installed, so an application that does not configure logging sees nothing
+The SDK logs through the standard `logging` module under the `AnarchyBots` logger (and children such as
+`AnarchyBots.transport`). A `NullHandler` is installed, so an application that does not configure logging sees nothing
 (the usual library behaviour). **You** decide where the records go:
 
 ```python
@@ -15,8 +15,8 @@ import asyncio
 import io
 import logging
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.observability import InstanceLogger, ObservabilityHooks, configure_library_logging
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.observability import InstanceLogger, ObservabilityHooks, configure_library_logging
 
 stream = io.StringIO()  # in your app: stderr, a file, a JSON log shipper...
 handler = configure_library_logging(
@@ -36,7 +36,7 @@ async def main() -> None:
 try:
     asyncio.run(main())
 finally:
-    logging.getLogger("AnarchyBot").removeHandler(handler)  # a script's own cleanup
+    logging.getLogger("AnarchyBots").removeHandler(handler)  # a script's own cleanup
 
 print(
     stream.getvalue().splitlines()[0]
@@ -45,7 +45,7 @@ assert TOKEN not in stream.getvalue()  # tokens are redacted...
 assert "private chat text" not in stream.getvalue()  # ...and so is chat content
 ```
 
-* `LoggingConfig(level=..., logger_name="AnarchyBot", log_content=False)` ([Configuration](configuration.md)). With a
+* `LoggingConfig(level=..., logger_name="AnarchyBots", log_content=False)` ([Configuration](configuration.md)). With a
   custom `logger_name`, or `logger=` on the client (a stdlib `Logger` or an `InstanceLogger`), several bots in one process
   can log to separate places.
 * **Per-request records are produced by `ObservabilityHooks`, and the client attaches it for you** when you ask for logs or
@@ -58,15 +58,15 @@ assert "private chat text" not in stream.getvalue()  # ...and so is chat content
   (`configure_library_logging(level="DEBUG")` or your own handler setup) **and** the per-client floor
   (`LoggingConfig.level`, default `WARNING`; `logger_from_config(config.logging)` builds the facade).
   ```python
-  from AnarchyBot import AsyncAnarchyClient
-  from AnarchyBot.config import ClientConfig, LoggingConfig
+  from AnarchyBots import AsyncAnarchyClient
+  from AnarchyBots.config import ClientConfig, LoggingConfig
 
   bot = AsyncAnarchyClient(
       token=TOKEN, config=ClientConfig(logging=LoggingConfig(level="DEBUG"))
   )  # request logs on
   ```
 * `configure_library_logging(...)` is a convenience for scripts and quick debugging: it attaches **one** redacting handler
-  to the `AnarchyBot` logger only (the root logger and your own loggers are never modified). Applications should
+  to the `AnarchyBots` logger only (the root logger and your own loggers are never modified). Applications should
   configure handlers themselves; the SDK never calls it.
 * **What is logged** (at `DEBUG`/`INFO`): request and response per attempt with the endpoint *template*, status, API error
   cause, latency, attempt number, retry reasons and delays, rate-limit waits, slow requests (warning), event processing
@@ -86,8 +86,8 @@ SDK's own measurements).
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.observability import METRICS_BY_NAME, InMemoryMetrics
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.observability import METRICS_BY_NAME, InMemoryMetrics
 
 metrics = (
     InMemoryMetrics()
@@ -117,8 +117,8 @@ pip install "AnarchyBots[observability]"
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.observability import PrometheusMetrics
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.observability import PrometheusMetrics
 
 metrics = PrometheusMetrics()  # a private CollectorRegistry: the global registry is never touched
 
@@ -184,7 +184,7 @@ frozen, redacted views (`RequestInfo`, `ResponseInfo`, `ErrorInfo`, `RetryInfo`)
 
 ```python
 # doctest: run
-from AnarchyBot import AnarchyClient
+from AnarchyBots import AnarchyClient
 
 with AnarchyClient(token=TOKEN) as bot:
     bot.me()

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from AnarchyBot.config import (
+from AnarchyBots.config import (
     EventConfig,
     HTTPConfig,
     LoggingConfig,
@@ -17,8 +17,8 @@ from AnarchyBot.config import (
     RuleOverride,
     StorageConfig,
 )
-from AnarchyBot.exceptions import AnarchyError
-from AnarchyBot.transport.spec import RequestSpec
+from AnarchyBots.exceptions import AnarchyError
+from AnarchyBots.transport.spec import RequestSpec
 
 BAD_SUFFIXES = ["\n", "\r\n", "\r", "\x00", " "]
 
@@ -48,7 +48,7 @@ def test_request_spec_endpoint_rejects_control_suffix(suffix: str) -> None:
 @pytest.mark.parametrize("suffix", ["\n", "\r\n"])
 def test_config_names_reject_trailing_newline(suffix: str) -> None:
     with pytest.raises(AnarchyError):
-        LoggingConfig(logger_name=f"AnarchyBot.app{suffix}")
+        LoggingConfig(logger_name=f"AnarchyBots.app{suffix}")
     with pytest.raises(AnarchyError):
         StorageConfig(namespace_prefix=f"tenant{suffix}")
     with pytest.raises(AnarchyError):
@@ -60,7 +60,7 @@ def test_config_names_reject_trailing_newline(suffix: str) -> None:
 @pytest.mark.security
 def test_valid_values_are_still_accepted() -> None:
     assert HTTPConfig(extra_headers={"X-Trace": "v"}).extra_headers == {"X-Trace": "v"}
-    assert LoggingConfig(logger_name="AnarchyBot.app").logger_name == "AnarchyBot.app"
+    assert LoggingConfig(logger_name="AnarchyBots.app").logger_name == "AnarchyBots.app"
     assert StorageConfig(namespace_prefix="tenant-1").namespace_prefix == "tenant-1"
     assert EventConfig(types=("message", "room.join")).types == ("message", "room.join")
     RequestSpec(method="GET", endpoint="GET /me", path="/me", headers={"X-A": "v"})

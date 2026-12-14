@@ -10,7 +10,7 @@ from typing import Any, ClassVar
 
 import pytest
 
-from AnarchyBot.models import (
+from AnarchyBots.models import (
     ApiEnvelope,
     BotIdentity,
     BotInfo,

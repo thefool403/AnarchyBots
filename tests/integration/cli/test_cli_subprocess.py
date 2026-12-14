@@ -1,4 +1,4 @@
-"""Real processes: ``python -m AnarchyBot``, ``python -m AnarchyBot.cli`` and the console script."""
+"""Real processes: ``python -m AnarchyBots``, ``python -m AnarchyBots.cli`` and the console script."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from AnarchyBot import __version__
+from AnarchyBots import __version__
 
 SECRET = "anb_test_subprocess_secret_value"
 
@@ -30,7 +30,7 @@ def run(*cmd: str, env_extra: dict[str, str] | None = None) -> subprocess.Comple
 
 
 def test_python_dash_m_anarchy_bot_version() -> None:
-    result = run(sys.executable, "-m", "AnarchyBot", "--version")
+    result = run(sys.executable, "-m", "AnarchyBots", "--version")
     assert result.returncode == 0, result.stderr
     assert __version__ in result.stdout
     assert "unofficial" in result.stdout
@@ -38,7 +38,7 @@ def test_python_dash_m_anarchy_bot_version() -> None:
 
 
 def test_python_dash_m_anarchy_bot_cli_version() -> None:
-    result = run(sys.executable, "-m", "AnarchyBot.cli", "--version")
+    result = run(sys.executable, "-m", "AnarchyBots.cli", "--version")
     assert result.returncode == 0, result.stderr
     assert __version__ in result.stdout
 
@@ -53,7 +53,7 @@ def test_console_script_version() -> None:
 
 
 def test_help_lists_the_commands() -> None:
-    result = run(sys.executable, "-m", "AnarchyBot", "--help")
+    result = run(sys.executable, "-m", "AnarchyBots", "--help")
     assert result.returncode == 0
     for command in (
         "doctor",
@@ -69,14 +69,14 @@ def test_help_lists_the_commands() -> None:
 
 
 def test_missing_token_exits_2_without_touching_the_network() -> None:
-    result = run(sys.executable, "-m", "AnarchyBot", "me")
+    result = run(sys.executable, "-m", "AnarchyBots", "me")
     assert result.returncode == 2
     assert "ANARCHY_BOT_TOKEN" in result.stderr
     assert result.stdout == ""
 
 
 def test_a_token_argument_is_refused_and_never_echoed() -> None:
-    result = run(sys.executable, "-m", "AnarchyBot", "me", "--token", SECRET)
+    result = run(sys.executable, "-m", "AnarchyBots", "me", "--token", SECRET)
     assert result.returncode == 2
     assert SECRET not in result.stdout + result.stderr
     assert "not accepted" in result.stderr
@@ -85,14 +85,14 @@ def test_a_token_argument_is_refused_and_never_echoed() -> None:
 def test_validate_config_needs_no_network_or_token(tmp_path: Path) -> None:
     config = tmp_path / "bot.toml"
     config.write_text("[retry]\nmax_attempts = 2\n", encoding="utf-8")
-    result = run(sys.executable, "-m", "AnarchyBot", "validate-config", str(config))
+    result = run(sys.executable, "-m", "AnarchyBots", "validate-config", str(config))
     assert result.returncode == 0, result.stderr
     assert "The configuration is valid." in result.stdout
 
 
 def test_starting_the_cli_does_not_import_pydantic_or_httpx() -> None:
     code = (
-        "import sys; from AnarchyBot.cli import main; "
+        "import sys; from AnarchyBots.cli import main; "
         "assert main(['--version']) == 0; "
         "bad = [m for m in ('pydantic', 'httpx') if m in sys.modules]; "
         "print('LOADED', bad)"

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from AnarchyBot.commands import (
+from AnarchyBots.commands import (
     CommandApp,
     CommandContext,
     Cooldown,
@@ -13,7 +13,7 @@ from AnarchyBot.commands import (
     TextHelpFormatter,
     require_staff,
 )
-from AnarchyBot.commands.help import clip
+from AnarchyBots.commands.help import clip
 
 
 def build(app: CommandApp) -> None:

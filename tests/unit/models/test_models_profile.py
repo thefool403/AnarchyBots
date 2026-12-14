@@ -8,9 +8,9 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.constants import Limits
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.models import (
+from AnarchyBots.constants import Limits
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.models import (
     GalleryAdded,
     GalleryEntry,
     GalleryItem,
@@ -19,7 +19,7 @@ from AnarchyBot.models import (
     ProfileUpdate,
     normalize_cover_animation,
 )
-from AnarchyBot.utils.sentinel import UNSET
+from AnarchyBots.utils.sentinel import UNSET
 
 DOC_PROFILE_RESPONSE: dict[str, Any] = {
     "bot": {

@@ -11,8 +11,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID, make_event
-from AnarchyBot.testing.signing import sign_webhook
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID, make_event
+from AnarchyBots.testing.signing import sign_webhook
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
 WEBHOOK_FIXTURES = FIXTURES / "webhook"

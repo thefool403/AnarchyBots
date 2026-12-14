@@ -8,21 +8,21 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot.config import LiveConfig
-from AnarchyBot.events import parse_event
-from AnarchyBot.live import (
+from AnarchyBots.config import LiveConfig
+from AnarchyBots.events import parse_event
+from AnarchyBots.live import (
     LiveRoomSession,
     MockLiveAPI,
     MockRtcAdapter,
     RoomState,
 )
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.testing.factories import SAMPLE_BOT_ID, make_event
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.testing.factories import SAMPLE_BOT_ID, make_event
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable
 
-    from AnarchyBot.events.types import Event
+    from AnarchyBots.events.types import Event
 
 BOT_ID = SAMPLE_BOT_ID
 THREAD = "48213"

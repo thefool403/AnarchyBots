@@ -12,16 +12,16 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from AnarchyBot import AnarchyClient
-from AnarchyBot.cli import main
-from AnarchyBot.testing import FakeAnarchyServer, FakeClock
+from AnarchyBots import AnarchyClient
+from AnarchyBots.cli import main
+from AnarchyBots.testing import FakeAnarchyServer, FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping, Sequence
 
-    from AnarchyBot.auth import SecretToken
-    from AnarchyBot.config import ClientConfig
-    from AnarchyBot.testing import FakeBot, FakeThread, FakeUser
+    from AnarchyBots.auth import SecretToken
+    from AnarchyBots.config import ClientConfig
+    from AnarchyBots.testing import FakeBot, FakeThread, FakeUser
 
 
 class TtyIO(io.StringIO):

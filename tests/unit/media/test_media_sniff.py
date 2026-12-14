@@ -6,8 +6,8 @@ import struct
 
 import pytest
 
-from AnarchyBot.exceptions import MediaError
-from AnarchyBot.media import (
+from AnarchyBots.exceptions import MediaError
+from AnarchyBots.media import (
     MIME_GIF,
     MIME_JPEG,
     MIME_PNG,
@@ -19,7 +19,7 @@ from AnarchyBot.media import (
     probe_image,
     sniff_image_type,
 )
-from AnarchyBot.media.sniff import mime_for_extension, normalize_mime
+from AnarchyBots.media.sniff import mime_for_extension, normalize_mime
 
 NON_IMAGE_KINDS = ["html", "svg", "bmp", "pdf", "zip", "text", "empty", "tiff", "ico"]
 

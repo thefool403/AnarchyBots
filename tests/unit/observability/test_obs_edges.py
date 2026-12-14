@@ -8,13 +8,13 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.observability import metrics as mdef
-from AnarchyBot.observability.hooks import ObservabilityHooks
-from AnarchyBot.observability.logging import InstanceLogger, _json_safe, get_logger
-from AnarchyBot.observability.metrics import InMemoryMetrics
-from AnarchyBot.observability.otel import OpenTelemetryMetrics
-from AnarchyBot.observability.redaction import redact_log_record
-from AnarchyBot.observability.tracing import (
+from AnarchyBots.observability import metrics as mdef
+from AnarchyBots.observability.hooks import ObservabilityHooks
+from AnarchyBots.observability.logging import InstanceLogger, _json_safe, get_logger
+from AnarchyBots.observability.metrics import InMemoryMetrics
+from AnarchyBots.observability.otel import OpenTelemetryMetrics
+from AnarchyBots.observability.redaction import redact_log_record
+from AnarchyBots.observability.tracing import (
     NULL_SPAN,
     NullSpan,
     NullTracer,
@@ -69,7 +69,7 @@ class TestInstanceLoggerEmit:
     ) -> None:
         il = InstanceLogger(get_logger("emit"), level="INFO", bot_id="bot-1")
         fields = {"content": "private", "n": 1}
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
             il.emit(logging.DEBUG, "below", fields)  # under the floor: dropped
             il.emit(logging.INFO, "kept", fields)
         (record,) = caplog.records
@@ -83,7 +83,7 @@ class TestInstanceLoggerEmit:
 
     def test_exception_records_exc_info(self, caplog: pytest.LogCaptureFixture) -> None:
         il = InstanceLogger(get_logger("emit"), level="DEBUG")
-        with caplog.at_level(logging.DEBUG, logger="AnarchyBot"):
+        with caplog.at_level(logging.DEBUG, logger="AnarchyBots"):
             try:
                 raise RuntimeError("x")
             except RuntimeError:

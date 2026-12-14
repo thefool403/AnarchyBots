@@ -7,16 +7,16 @@ from typing import TYPE_CHECKING, Any
 import pytest
 from rest_harness import ME_BODY, Script
 
-from AnarchyBot import UNSET
-from AnarchyBot.config import ClientConfig, EventConfig, RateLimitConfig
-from AnarchyBot.events import PollerConflictError
-from AnarchyBot.exceptions import (
+from AnarchyBots import UNSET
+from AnarchyBots.config import ClientConfig, EventConfig, RateLimitConfig
+from AnarchyBots.events import PollerConflictError
+from AnarchyBots.exceptions import (
     InvalidTokenError,
     ProtocolError,
     ValidationError,
     WebhookModeError,
 )
-from AnarchyBot.storage import MemoryStorage
+from AnarchyBots.storage import MemoryStorage
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -255,7 +255,7 @@ async def test_stream_stops_on_an_invalid_token(api: Api, script: Script) -> Non
 async def test_stream_does_not_busy_loop_on_fast_empty_pages(
     make_api: Callable[..., Api], script: Script
 ) -> None:
-    from AnarchyBot.testing import FakeClock
+    from AnarchyBots.testing import FakeClock
 
     clock = FakeClock()
     api = make_api(clock=clock)

@@ -9,8 +9,8 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.exceptions import ConfigurationError
-from AnarchyBot.webhook.tunnel import NgrokTunnel, TunnelError, explain_ngrok_error
+from AnarchyBots.exceptions import ConfigurationError
+from AnarchyBots.webhook.tunnel import NgrokTunnel, TunnelError, explain_ngrok_error
 
 TOKEN = "2abcDEFghiJKLmnoPQRstuVWXyz_0123456789abcdefghijkl"
 
@@ -249,7 +249,7 @@ def test_pyngrok_still_has_the_functions_and_options_the_adapter_uses() -> None:
 def test_a_missing_pyngrok_is_reported_when_the_tunnel_is_created(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from AnarchyBot.exceptions import MissingDependencyError
+    from AnarchyBots.exceptions import MissingDependencyError
 
     for name in [n for n in sys.modules if n == "pyngrok" or n.startswith("pyngrok.")]:
         monkeypatch.delitem(sys.modules, name)

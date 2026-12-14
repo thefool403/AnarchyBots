@@ -2,4 +2,4 @@
 
 See [Middleware](../middleware.md).
 
-::: AnarchyBot.middleware
+::: AnarchyBots.middleware

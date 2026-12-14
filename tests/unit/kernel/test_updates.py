@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, Any
 import httpx
 import pytest
 
-from AnarchyBot import _updates as u
+from AnarchyBots import _updates as u
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -306,7 +306,7 @@ class TestPutTheOldVersionBack:
         ok, message = u.install_update("0.3.9", run=run)
         assert not ok
         assert message == "Check the permissions. (your previous version was put back)"
-        assert run.calls[1] == [sys.executable, "-c", "import AnarchyBot"]
+        assert run.calls[1] == [sys.executable, "-c", "import AnarchyBots"]
         assert run.calls[2][-3:] == [
             "--force-reinstall",
             "--no-deps",
@@ -429,7 +429,7 @@ class TestTheHelperScript:
 
         def fake_run(command: list[str], **_kw: Any) -> Any:
             calls.append(command)
-            if command[-1] == "import AnarchyBot":
+            if command[-1] == "import AnarchyBots":
                 return SimpleNamespace(returncode=0 if imports_ok else 1)
             return SimpleNamespace(returncode=pips.pop(0) if pips else 0)
 
@@ -480,7 +480,7 @@ class TestTheHelperScript:
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Any
     ) -> None:
         calls, _ = self.run_helper(monkeypatch, tmp_path, pip=(1,), imports_ok=True)
-        assert [c[-1] for c in calls] == ["anarchybots==0.3.9", "import AnarchyBot"]
+        assert [c[-1] for c in calls] == ["anarchybots==0.3.9", "import AnarchyBots"]
 
     def test_a_missing_exe_does_not_block_it_or_get_created(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Any

@@ -6,14 +6,14 @@ import threading
 
 import pytest
 
-from AnarchyBot.storage import MemoryStorage, QueueFullError, StorageClosedError
-from AnarchyBot.storage.memory import (
+from AnarchyBots.storage import MemoryStorage, QueueFullError, StorageClosedError
+from AnarchyBots.storage.memory import (
     MemoryCursorStore,
     MemoryDedupStore,
     MemoryEventQueue,
     MemoryStateStore,
 )
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.testing.clock import FakeClock
 
 BOT = "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
 
@@ -108,7 +108,7 @@ def test_queue_ack_with_non_numeric_receipt_is_ignored() -> None:
 
 
 def test_queue_payload_size_bound_is_configurable() -> None:
-    from AnarchyBot.exceptions import ValidationError
+    from AnarchyBots.exceptions import ValidationError
 
     q = MemoryEventQueue(clock=FakeClock(), max_payload_bytes=4)
     q.put_sync(BOT, b"abcd")
@@ -217,7 +217,7 @@ def test_reading_an_expired_state_key_or_lease_cleans_it_up() -> None:
 
 
 def test_lifecycle_flag() -> None:
-    from AnarchyBot.storage._common import Lifecycle
+    from AnarchyBots.storage._common import Lifecycle
 
     life = Lifecycle()
     assert life.closed is False

@@ -12,9 +12,9 @@ import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.constants import ALLOWED_PREFIX_SYMBOLS, BUTTON_ID_RE, Limits
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.models import (
+from AnarchyBots.constants import ALLOWED_PREFIX_SYMBOLS, BUTTON_ID_RE, Limits
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.models import (
     ApiEnvelope,
     BotInfo,
     Button,
@@ -25,7 +25,7 @@ from AnarchyBot.models import (
     SendMessageRequest,
     Thread,
 )
-from AnarchyBot.utils.sentinel import UNSET
+from AnarchyBots.utils.sentinel import UNSET
 
 settings.register_profile(
     "models", max_examples=150, deadline=None, suppress_health_check=[HealthCheck.too_slow]

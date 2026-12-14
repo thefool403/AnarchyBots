@@ -16,10 +16,10 @@ from typing import Any
 import httpx
 import pytest
 
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
-from AnarchyBot.config import ClientConfig, RateLimitConfig
-from AnarchyBot.exceptions import AnarchyError, ClosedClientError
-from AnarchyBot.models import Embed, MediaUpload
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots.config import ClientConfig, RateLimitConfig
+from AnarchyBots.exceptions import AnarchyError, ClosedClientError
+from AnarchyBots.models import Embed, MediaUpload
 
 TOKEN = "anb_test_a1b2c3d4e5f60718293a4b5c6d7e8f90"
 PNG = (Path(__file__).parents[2] / "fixtures" / "images" / "tiny.png").read_bytes()

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from AnarchyBot import config as cfg_mod
+from AnarchyBots import config as cfg_mod
 
 DOC = (Path(__file__).parents[3] / "docs" / "configuration.md").read_text(encoding="utf-8")
 

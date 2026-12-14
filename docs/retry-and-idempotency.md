@@ -44,8 +44,8 @@ server.fail_next("GET", "/me", status=503)
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.testing import FakeClock
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.testing import FakeClock
 
 
 class RetryLogger:
@@ -80,8 +80,8 @@ server.fail_next("POST", "/threads/*/messages", drop_response=True)
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.testing import FakeClock
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.testing import FakeClock
 
 
 async def main() -> None:
@@ -118,8 +118,8 @@ server.fail_next("POST", "/threads/*/messages", status=500)
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.exceptions import DeliveryUncertainError
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.exceptions import DeliveryUncertainError
 
 
 async def main() -> None:
@@ -149,8 +149,8 @@ every call raises `CircuitOpenError` whose `__cause__` is the last real failure.
 
 ```python
 # doctest: run
-from AnarchyBot import ClientConfig
-from AnarchyBot.config import CircuitBreakerConfig, RetryConfig
+from AnarchyBots import ClientConfig
+from AnarchyBots.config import CircuitBreakerConfig, RetryConfig
 
 config = ClientConfig(
     retry=RetryConfig(

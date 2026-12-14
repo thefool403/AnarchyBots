@@ -9,9 +9,9 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from AnarchyBot.observability import metrics as mdef
-from AnarchyBot.observability.labels import NO_BOT, NONE, BotLabeler
-from AnarchyBot.observability.metrics import (
+from AnarchyBots.observability import metrics as mdef
+from AnarchyBots.observability.labels import NO_BOT, NONE, BotLabeler
+from AnarchyBots.observability.metrics import (
     ALL_METRICS,
     METRICS_BY_NAME,
     InMemoryMetrics,
@@ -19,7 +19,7 @@ from AnarchyBot.observability.metrics import (
     MetricsRecorder,
     NullMetrics,
 )
-from AnarchyBot.observability.recorders import record_event_processed, record_live_transition
+from AnarchyBots.observability.recorders import record_event_processed, record_live_transition
 
 #: Every label name the SDK may ever emit. User/message/thread ids are not here, by design.
 ALLOWED_LABEL_NAMES = {

@@ -13,8 +13,8 @@ server.say(thread, user, "!ping")
 # doctest: run
 import asyncio
 
-from AnarchyBot import AsyncAnarchyClient
-from AnarchyBot.exceptions import WebhookModeError
+from AnarchyBots import AsyncAnarchyClient
+from AnarchyBots.exceptions import WebhookModeError
 
 
 async def diagnose(bot: AsyncAnarchyClient) -> list[str]:

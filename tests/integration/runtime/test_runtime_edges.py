@@ -8,8 +8,8 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.exceptions import ClosedClientError, ConfigurationError, ProtocolError
-from AnarchyBot.runtime import BotRuntime
+from AnarchyBots.exceptions import ClosedClientError, ConfigurationError, ProtocolError
+from AnarchyBots.runtime import BotRuntime
 
 pytestmark = pytest.mark.integration
 
@@ -79,7 +79,7 @@ async def test_a_runtime_refuses_to_serve_a_different_bot_than_the_one_it_was_bo
 
 
 async def test_queue_worker_is_idempotent_and_refuses_a_second_queue(harness: Any) -> None:
-    from AnarchyBot.storage import MemoryStorage
+    from AnarchyBots.storage import MemoryStorage
 
     client = harness.client()
     await client.runtime.stop_queue_worker()  # nothing running: a no-op

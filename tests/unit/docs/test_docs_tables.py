@@ -14,8 +14,8 @@ from pathlib import Path
 
 import pytest
 
-from AnarchyBot.exceptions import ERROR_CLASSES
-from AnarchyBot.rate_limits import DEFAULT_RULES
+from AnarchyBots.exceptions import ERROR_CLASSES
+from AnarchyBots.rate_limits import DEFAULT_RULES
 
 ROOT = Path(__file__).resolve().parents[3]
 DOCS = ROOT / "docs"

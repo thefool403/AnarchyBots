@@ -3,7 +3,7 @@
 Both clients have the same REST functionality and the same semantics.
 
 ```python
-from AnarchyBot import AnarchyClient, AsyncAnarchyClient
+from AnarchyBots import AnarchyClient, AsyncAnarchyClient
 
 with AnarchyClient(token=TOKEN) as bot:  # blocking, thread-safe, no event loop involved
     identity = bot.me()
@@ -18,7 +18,7 @@ async with AsyncAnarchyClient(token=TOKEN) as bot:  # async-first
 
 All REST behaviour - request building, validation, idempotency keys, the media allow-list, response parsing, the
 read-then-write gallery helpers, the edit-window fallback - exists **once**, as sans-IO code in
-`AnarchyBot.resources._ops`. An operation is plain data (a `RequestSpec` plus a pure `parse` function); a multi-step
+`AnarchyBots.resources._ops`. An operation is plain data (a `RequestSpec` plus a pure `parse` function); a multi-step
 helper is a generator of steps. The two clients are thin drivers:
 
 * `AnarchyClient` executes steps with `httpx.Client`; it **never** calls `asyncio.run` and never needs a loop, so it is
@@ -26,7 +26,7 @@ helper is a generator of steps. The two clients are thin drivers:
 * `AsyncAnarchyClient` executes the same steps with `httpx.AsyncClient`; blocking file reads run in a worker thread.
 
 Retry classification, rate limiting, error mapping and hooks live in the shared transport executor
-(`AnarchyBot.transport`). A test (`test_both_clients_expose_the_same_public_surface`) asserts that both clients and all
+(`AnarchyBots.transport`). A test (`test_both_clients_expose_the_same_public_surface`) asserts that both clients and all
 resource namespaces expose identical public names and signatures; the only intentional difference is
 `events.stream(should_stop=...)` for the blocking iterator.
 

@@ -8,8 +8,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.transport import RequestSpec
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.transport import RequestSpec
 
 
 def spec(**overrides):

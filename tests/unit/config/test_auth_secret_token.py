@@ -13,13 +13,13 @@ from hypothesis import given
 from hypothesis import strategies as st
 from pydantic import BaseModel
 
-from AnarchyBot.auth import (
+from AnarchyBots.auth import (
     SecretToken,
     authorization_header,
     looks_like_bot_token,
     validate_token,
 )
-from AnarchyBot.exceptions import ConfigurationError
+from AnarchyBots.exceptions import ConfigurationError
 
 TOKEN = "anb_test_0123456789abcdef0123456789abcdef"
 PRINTABLE_NO_SPACE = [c for c in string.printable if c.isprintable() and not c.isspace()]
@@ -129,7 +129,7 @@ def test_equality_uses_a_constant_time_comparison(monkeypatch: pytest.MonkeyPatc
         calls.append((x, y))
         return real(x, y)
 
-    monkeypatch.setattr("AnarchyBot.auth.hmac.compare_digest", spy)
+    monkeypatch.setattr("AnarchyBots.auth.hmac.compare_digest", spy)
     assert SecretToken(TOKEN) == SecretToken(TOKEN)
     assert calls == [(TOKEN.encode(), TOKEN.encode())]
 

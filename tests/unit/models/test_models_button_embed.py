@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 
-from AnarchyBot.constants import Limits
-from AnarchyBot.exceptions import ValidationError
-from AnarchyBot.models import (
+from AnarchyBots.constants import Limits
+from AnarchyBots.exceptions import ValidationError
+from AnarchyBots.models import (
     Button,
     Embed,
     EmbedAuthor,

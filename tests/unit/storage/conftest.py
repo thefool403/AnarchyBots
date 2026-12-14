@@ -12,9 +12,9 @@ import fakeredis
 import fakeredis.aioredis
 import pytest
 
-from AnarchyBot.storage import MemoryStorage, SqliteStorage, Storage
-from AnarchyBot.storage.redis import RedisStorage
-from AnarchyBot.testing.clock import FakeClock
+from AnarchyBots.storage import MemoryStorage, SqliteStorage, Storage
+from AnarchyBots.storage.redis import RedisStorage
+from AnarchyBots.testing.clock import FakeClock
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator

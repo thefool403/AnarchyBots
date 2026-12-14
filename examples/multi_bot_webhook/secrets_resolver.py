@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from AnarchyBot.webhook import BotWebhookConfig
+from AnarchyBots.webhook import BotWebhookConfig
 
 
 @dataclass(frozen=True)

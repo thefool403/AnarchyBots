@@ -10,10 +10,10 @@ from typing import Any
 
 import httpx
 
-from AnarchyBot.auth import StaticCredentialProvider
-from AnarchyBot.config import ClientConfig, HTTPConfig, RetryConfig
-from AnarchyBot.testing.clock import FakeClock
-from AnarchyBot.transport import AsyncTransport, RequestSpec, Transport
+from AnarchyBots.auth import StaticCredentialProvider
+from AnarchyBots.config import ClientConfig, HTTPConfig, RetryConfig
+from AnarchyBots.testing.clock import FakeClock
+from AnarchyBots.transport import AsyncTransport, RequestSpec, Transport
 
 TOKEN = "anb_test_0123456789abcdef0123456789abcdef"
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
