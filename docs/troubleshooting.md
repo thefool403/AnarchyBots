@@ -110,7 +110,7 @@ Then work through the rest of the upstream list:
 | `RequestTimeoutError` (`exc.phase`) | connect / read / write / pool / total timeout | check connectivity; tune `HTTPConfig` |
 | `NetworkError` (TLS) | certificate problem (corporate proxy, wrong clock) | fix the trust store; never disable verification in production |
 | `ProtocolError` | not JSON, an unexpected redirect, an oversized body | usually a proxy or captive portal in the way |
-| `MissingDependencyError` | a feature needs an extra | run the `pip install "anarchy-bot-sdk[...]"` in the message |
+| `MissingDependencyError` | a feature needs an extra | run the `pip install "AnarchyBot[...]"` in the message |
 | `ClosedClientError` | used after `close()` | create the client once and keep it open |
 | `CapabilityError` / `not_community_bot` | a developer bot tried to join a live room | live rooms are for community bots |
 | `ValidationError` (`exc.field`) | a value breaks an upstream limit locally; nothing was sent | fix the value |

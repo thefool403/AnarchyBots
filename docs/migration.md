@@ -1,6 +1,6 @@
 # Migration guides
 
-Moving to `anarchy-bot-sdk` from the official single-file clients, or from a hand-written `urllib` / `httpx` script.
+Moving to `AnarchyBot` from the official single-file clients, or from a hand-written `urllib` / `httpx` script.
 Everything below is about the **SDK** (an unofficial package); the official files stay the reference for the API itself:
 <https://api.anarchyapps.org/developers/bots#ejemplos>.
 
@@ -160,7 +160,7 @@ Behavioural differences worth knowing:
 
 ## From another SDK or older versions of this one
 
-`anarchy-bot-sdk` follows [Semantic Versioning](versioning.md): breaking changes only in a major version, announced in the
+`AnarchyBot` follows [Semantic Versioning](versioning.md): breaking changes only in a major version, announced in the
 changelog (`CHANGELOG.md` in the repository) first, with a `DeprecationWarning`
 for at least one minor release before removal. The upstream API has its own promise: `/bot-api/v1` only grows, and a
 breaking `/bot-api/v2` would be announced with v1 kept for at least 90 days.

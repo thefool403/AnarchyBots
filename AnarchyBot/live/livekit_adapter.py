@@ -1,6 +1,6 @@
 """LiveKit implementation of :class:`~AnarchyBot.live.adapter.RtcAdapter` (optional ``[live]`` extra).
 
-``pip install "anarchy-bot-sdk[live]"`` installs the ``livekit`` package (``livekit.rtc``). The import is
+``pip install "AnarchyBot[live]"`` installs the ``livekit`` package (``livekit.rtc``). The import is
 lazy: importing this module never imports LiveKit, only *constructing* :class:`LiveKitAdapter` does, and
 a missing package raises :class:`~AnarchyBot.exceptions.MissingDependencyError` with the exact pip
 command (before any grant is requested).

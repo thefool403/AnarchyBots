@@ -100,7 +100,7 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1
 RUN useradd --create-home --uid 10001 bot && mkdir /data && chown bot /data
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install -r requirements.txt            # contains: anarchy-bot-sdk==<pinned version>
+RUN pip install -r requirements.txt            # contains: AnarchyBot==<pinned version>
 COPY worker.py .
 USER bot
 VOLUME ["/data"]
@@ -109,7 +109,7 @@ VOLUME ["/data"]
 CMD ["python", "worker.py"]
 ```
 
-Pin the SDK version (`anarchy-bot-sdk==0.2.0`) and rebuild images on dependency updates. Never copy `.env` files into
+Pin the SDK version (`AnarchyBot==0.2.0`) and rebuild images on dependency updates. Never copy `.env` files into
 an image (the repository's `.gitignore` and your `.dockerignore` should both exclude them).
 
 ## One container per bot (Compose)

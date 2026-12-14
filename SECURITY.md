@@ -1,6 +1,6 @@
 # Security policy
 
-`anarchy-bot-sdk` is an **unofficial** SDK for the Anarchy Bot API v1 and is not affiliated with or
+`AnarchyBot` is an **unofficial** SDK for the Anarchy Bot API v1 and is not affiliated with or
 endorsed by Anarchy.
 
 ## Reporting a vulnerability

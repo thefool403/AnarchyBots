@@ -9,7 +9,7 @@ What it shows
   overrides what the bytes are) and the structure. Failures raise ``MediaError`` subclasses and send
   nothing (the demo proves it by counting requests).
 * ``!shrink`` re-encodes an oversized image to fit 512 KB with Pillow, with decompression-bomb limits
-  (optional extra: ``pip install "anarchy-bot-sdk[media]"``).
+  (optional extra: ``pip install "AnarchyBot[media]"``).
 * **The SDK never fetches a URL.** ``!url https://...`` tries to send a chat-supplied URL as an image: the
   client refuses it (``UntrustedMediaUrlError``), because only URLs returned by ``POST /media`` are valid,
   and a bot that fetched what a chat member typed would let that member make your machine request

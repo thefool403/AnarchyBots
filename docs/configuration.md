@@ -52,11 +52,11 @@ HTTP transport (one persistent connection pool per client).
 | `max_connections` | `int` | `100` | `ANARCHY_HTTP_MAX_CONNECTIONS` | Pool size per client (1–10 000). |
 | `max_keepalive_connections` | `int` | `20` | `ANARCHY_HTTP_MAX_KEEPALIVE_CONNECTIONS` | Idle connections kept open; must be ≤ `max_connections`. |
 | `keepalive_expiry` | `float` | `30.0` | `ANARCHY_HTTP_KEEPALIVE_EXPIRY` | Seconds an idle connection is kept (0 < x ≤ 3600). |
-| `http2` | `bool` | `False` | `ANARCHY_HTTP_HTTP2` | Needs the optional `h2` package: `pip install "anarchy-bot-sdk[http2]"`. |
+| `http2` | `bool` | `False` | `ANARCHY_HTTP_HTTP2` | Needs the optional `h2` package: `pip install "AnarchyBot[http2]"`. |
 | `verify_tls` | `bool or str` | `True` | — | `True` verifies certificates. A `str` is a CA-bundle path (needs `network.admin_approved`). `False` needs `admin_approved` + `allow_insecure_tls`. |
 | `max_response_bytes` | `int` | `4194304` | `ANARCHY_HTTP_MAX_RESPONSE_BYTES` | Responses larger than this are aborted with `ProtocolError` while streaming (1 KiB – 64 MiB). |
 | `max_concurrency` | `int` | `64` | `ANARCHY_HTTP_MAX_CONCURRENCY` | Bounded number of in-flight requests per client. |
-| `user_agent` | `str or None` | `None` | `ANARCHY_HTTP_USER_AGENT` | `None` → `anarchy-bot-sdk/<version> (unofficial)`. 1–256 printable ASCII characters. |
+| `user_agent` | `str or None` | `None` | `ANARCHY_HTTP_USER_AGENT` | `None` → `AnarchyBot/<version> (unofficial)`. 1–256 printable ASCII characters. |
 | `extra_headers` | `Mapping[str, str]` | `{}` | — | Added to every request. May **not** set `Authorization`, `Proxy-Authorization`, `Content-Type`, `Content-Length`, `Content-Encoding`, `Idempotency-Key`, `Host`, `Cookie`, or hop-by-hop headers (case-insensitive). Values: printable ASCII/tab only (no CR/LF). Stored read-only. |
 
 ### Sharing one TLS context between clients
@@ -83,7 +83,7 @@ Administrator-approved networking policy. Nothing here can be turned on without 
 | Field | Type | Default | Environment variable | Notes |
 |---|---|---|---|---|
 | `admin_approved` | `bool` | `False` | — | Set **by trusted application code**. Required for every other field in this section. |
-| `proxy_url` | `SecretStr or None` | `None` | — | `http(s)://` or `socks5(h)://` proxy; credentials allowed and never shown in repr/logs/dumps. A `socks5://` or `socks5h://` URL needs the `[socks]` extra (`pip install "anarchy-bot-sdk[socks]"`); both schemes make the proxy resolve the API host name (the SDK never resolves it locally). It carries the REST/HTTP traffic of that client only (not LiveKit audio, FFmpeg, Redis or your own webhook server). Quotas are enforced regardless of the proxy and the SDK never rotates proxies. |
+| `proxy_url` | `SecretStr or None` | `None` | — | `http(s)://` or `socks5(h)://` proxy; credentials allowed and never shown in repr/logs/dumps. A `socks5://` or `socks5h://` URL needs the `[socks]` extra (`pip install "AnarchyBot[socks]"`); both schemes make the proxy resolve the API host name (the SDK never resolves it locally). It carries the REST/HTTP traffic of that client only (not LiveKit audio, FFmpeg, Redis or your own webhook server). Quotas are enforced regardless of the proxy and the SDK never rotates proxies. |
 | `allow_custom_base_url` | `bool` | `False` | — | Permit a non-official `http.base_url`. |
 | `allow_insecure_http` | `bool` | `False` | — | Permit `http://` (never for production traffic carrying a real token). |
 | `allow_insecure_tls` | `bool` | `False` | — | Permit `http.verify_tls=False`. |

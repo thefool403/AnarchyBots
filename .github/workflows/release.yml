@@ -12,7 +12,7 @@ on:
         options: [none, testpypi, pypi]
         default: none
       confirm:
-        description: "Type: publish anarchy-bot-sdk   (ignored when target is none)"
+        description: "Type: publish AnarchyBot   (ignored when target is none)"
         required: false
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
 
   publish:
     needs: build
-    if: inputs.target != 'none' && inputs.confirm == 'publish anarchy-bot-sdk'
+    if: inputs.target != 'none' && inputs.confirm == 'publish AnarchyBot'
     runs-on: ubuntu-latest
     environment: ${{ inputs.target }}
     permissions:

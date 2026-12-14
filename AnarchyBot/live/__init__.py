@@ -1,6 +1,6 @@
 """Community live rooms and audio publishing (community bots only).
 
-Optional pieces: ``pip install "anarchy-bot-sdk[live]"`` adds LiveKit; FFmpeg (a system program) is
+Optional pieces: ``pip install "AnarchyBot[live]"`` adds LiveKit; FFmpeg (a system program) is
 only needed to decode non-WAV files. Importing this package never imports LiveKit.
 """
 

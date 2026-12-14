@@ -1,4 +1,4 @@
-"""Prometheus adapter (``pip install "anarchy-bot-sdk[observability]"``).
+"""Prometheus adapter (``pip install "AnarchyBot[observability]"``).
 
 ``prometheus_client`` is imported lazily when :class:`PrometheusMetrics` is constructed, so
 importing the SDK (or this package) never requires it. Each recorder owns a private

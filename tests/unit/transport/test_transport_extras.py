@@ -350,7 +350,7 @@ def test_http2_requires_the_optional_dependency(monkeypatch):
     )  # h2 is installed in the dev environment
     assert kwargs["http2"] is True
     monkeypatch.setitem(sys.modules, "h2", None)
-    with pytest.raises(MissingDependencyError, match=r"anarchy-bot-sdk\[http2\]"):
+    with pytest.raises(MissingDependencyError, match=r"AnarchyBot\[http2\]"):
         build_client_kwargs(cfg, injected_transport=False)
 
 

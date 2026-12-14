@@ -43,7 +43,7 @@ _CURSOR_RE: Final = re.compile(r"[0-9]{1,20}")
 
 def version_text() -> str:
     """The ``--version`` line."""
-    return f"anarchy-bot-sdk {__version__} (unofficial SDK; targets Anarchy Bot API v1)"
+    return f"AnarchyBot {__version__} (unofficial SDK; targets Anarchy Bot API v1)"
 
 
 class _Parser(argparse.ArgumentParser):

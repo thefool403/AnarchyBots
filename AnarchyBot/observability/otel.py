@@ -1,4 +1,4 @@
-"""OpenTelemetry adapters (``pip install "anarchy-bot-sdk[observability]"``).
+"""OpenTelemetry adapters (``pip install "AnarchyBot[observability]"``).
 
 Only the *API* package (``opentelemetry-api``) is required; with no SDK/exporter configured by the
 application every call is a no-op inside OpenTelemetry itself. Nothing is created unless you

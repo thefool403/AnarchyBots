@@ -1,4 +1,4 @@
-"""anarchy-bot-sdk: an **unofficial**, asynchronous-first Python SDK for the Anarchy Bot API v1.
+"""AnarchyBot: an **unofficial**, asynchronous-first Python SDK for the Anarchy Bot API v1.
 
 Not affiliated with or endorsed by Anarchy. The official reference is
 https://api.anarchyapps.org/developers/bots and always takes precedence over this package.

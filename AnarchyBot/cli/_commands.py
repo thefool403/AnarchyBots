@@ -672,9 +672,7 @@ def cmd_doctor(args: Any, ctx: CliContext, out: Printer) -> int:
             f"{platform.python_implementation()} {platform.python_version()} on {platform.system()}",
         )
     )
-    checks.append(
-        Check("sdk", "ok", f"anarchy-bot-sdk {__version__} (unofficial, Anarchy Bot API v1)")
-    )
+    checks.append(Check("sdk", "ok", f"AnarchyBot {__version__} (unofficial, Anarchy Bot API v1)"))
     for extra, module, purpose in _EXTRAS:
         if _module_available(module):
             checks.append(Check(f"extra [{extra}]", "ok", f"installed ({purpose})"))
@@ -683,7 +681,7 @@ def cmd_doctor(args: Any, ctx: CliContext, out: Printer) -> int:
                 Check(
                     f"extra [{extra}]",
                     "info",
-                    f'not installed (optional: pip install "anarchy-bot-sdk[{extra}]")',
+                    f'not installed (optional: pip install "AnarchyBot[{extra}]")',
                 )
             )
     local_now = ctx.utcnow()

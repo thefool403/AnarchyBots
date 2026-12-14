@@ -1,4 +1,4 @@
-"""FastAPI integration. Requires ``pip install "anarchy-bot-sdk[fastapi]"``.
+"""FastAPI integration. Requires ``pip install "AnarchyBot[fastapi]"``.
 
 >>> app = FastAPI()
 >>> app.include_router(create_api_router(router), prefix="/webhooks")   # POST /webhooks/{route}

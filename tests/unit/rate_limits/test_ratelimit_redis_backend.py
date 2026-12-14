@@ -325,7 +325,7 @@ def test_from_url_requires_the_redis_extra(monkeypatch: pytest.MonkeyPatch) -> N
     with pytest.raises(MissingDependencyError) as exc:
         RedisBackend.from_url("redis://localhost:6379/0")
     assert exc.value.extra == "redis"
-    assert 'pip install "anarchy-bot-sdk[redis]"' in str(exc.value)
+    assert 'pip install "AnarchyBot[redis]"' in str(exc.value)
 
 
 async def test_from_url_builds_lazy_clients_without_leaking_the_url() -> None:

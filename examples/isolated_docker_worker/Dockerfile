@@ -2,8 +2,8 @@
 #
 #   docker build -t anarchy-bot-worker .
 #
-# Until the package is published (verify the name is available/owned by you first), install a wheel you
-# built yourself:  COPY dist/*.whl /tmp/  and  RUN pip install /tmp/anarchy_bot_sdk-*.whl
+# Install from PyPI (requirements.txt containing AnarchyBot==<pinned version>), or a wheel you built
+# yourself:  COPY dist/*.whl /tmp/  and  RUN pip install /tmp/anarchybot-*.whl
 FROM python:3.12-slim AS base
 
 ENV PYTHONUNBUFFERED=1 \

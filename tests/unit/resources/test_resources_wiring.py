@@ -121,10 +121,10 @@ async def test_a_known_bot_id_namespaces_the_buckets() -> None:
 
 def test_missing_redis_dependency_is_actionable(monkeypatch: pytest.MonkeyPatch) -> None:
     def boom(*_a: Any, **_kw: Any) -> Any:
-        raise MissingDependencyError("pip install anarchy-bot-sdk[redis]")
+        raise MissingDependencyError("pip install AnarchyBot[redis]")
 
     monkeypatch.setattr(_wiring, "require", boom)
-    with pytest.raises(MissingDependencyError, match=r"anarchy-bot-sdk\[redis\]"):
+    with pytest.raises(MissingDependencyError, match=r"AnarchyBot\[redis\]"):
         AsyncAnarchyClient(token="anb_test_0123456789abcdef0123456789abcdef", config=REDIS_CONFIG)
 
 

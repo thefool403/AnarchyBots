@@ -256,5 +256,5 @@ def test_a_missing_pyngrok_is_reported_when_the_tunnel_is_created(
     monkeypatch.setitem(
         sys.modules, "pyngrok", None
     )  # makes `import pyngrok` fail like an uninstalled package
-    with pytest.raises(MissingDependencyError, match=r"anarchy-bot-sdk\[ngrok\]"):
+    with pytest.raises(MissingDependencyError, match=r"AnarchyBot\[ngrok\]"):
         NgrokTunnel(authtoken=TOKEN)

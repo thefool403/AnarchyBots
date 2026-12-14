@@ -11,7 +11,7 @@ Run against the real API:          ANARCHY_BOT_TOKEN=anb_... python examples/pol
     The bot only answers inside --thread-id (a TEST chat in a TEST community); it posts a reply for every
     ``!ping`` / ``!echo`` someone writes there, and runs until Ctrl-C.
 
-Dependencies: the core package only (``pip install anarchy-bot-sdk``).
+Dependencies: the core package only (``pip install AnarchyBot``).
 Security: chat text is untrusted input - this example only echoes it back as plain text and never fetches
 URLs or runs anything from it. The token comes from the environment and is never printed.
 """

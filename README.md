@@ -52,7 +52,7 @@ limiter, a retry/idempotency engine and test tooling included. It covers **every
 ## Install
 
 ```bash
-pip install anarchy-bot-sdk
+pip install AnarchyBot
 ```
 
 > Want the newest unreleased code? Install it straight from GitHub:
@@ -62,15 +62,15 @@ Optional features are separate extras, so the core stays small. A missing extra 
 
 | Extra | Install | For |
 |---|---|---|
-| **`ngrok`** | `pip install "anarchy-bot-sdk[ngrok]"` | **run a bot on your own device with a public URL** ([guide](#run-your-bot-on-your-own-device-no-vps)) |
-| `serve` | `pip install "anarchy-bot-sdk[serve]"` | the local webhook server with live console, when you bring your own public URL |
-| `webhook` / `fastapi` / `flask` | `pip install "anarchy-bot-sdk[webhook]"` | webhook receivers for Starlette, FastAPI or Flask |
-| `redis` | `pip install "anarchy-bot-sdk[redis]"` | shared rate limits and storage for several workers |
-| `media` | `pip install "anarchy-bot-sdk[media]"` | resize images before upload (Pillow) |
-| `live` | `pip install "anarchy-bot-sdk[live]"` | community live-room audio |
-| `observability` | `pip install "anarchy-bot-sdk[observability]"` | Prometheus and OpenTelemetry metrics |
-| `cli`, `http2`, `socks` | `pip install "anarchy-bot-sdk[cli]"` | nicer terminal tables, HTTP/2, an approved SOCKS5 proxy |
-| `all` | `pip install "anarchy-bot-sdk[all]"` | everything above |
+| **`ngrok`** | `pip install "AnarchyBot[ngrok]"` | **run a bot on your own device with a public URL** ([guide](#run-your-bot-on-your-own-device-no-vps)) |
+| `serve` | `pip install "AnarchyBot[serve]"` | the local webhook server with live console, when you bring your own public URL |
+| `webhook` / `fastapi` / `flask` | `pip install "AnarchyBot[webhook]"` | webhook receivers for Starlette, FastAPI or Flask |
+| `redis` | `pip install "AnarchyBot[redis]"` | shared rate limits and storage for several workers |
+| `media` | `pip install "AnarchyBot[media]"` | resize images before upload (Pillow) |
+| `live` | `pip install "AnarchyBot[live]"` | community live-room audio |
+| `observability` | `pip install "AnarchyBot[observability]"` | Prometheus and OpenTelemetry metrics |
+| `cli`, `http2`, `socks` | `pip install "AnarchyBot[cli]"` | nicer terminal tables, HTTP/2, an approved SOCKS5 proxy |
+| `all` | `pip install "AnarchyBot[all]"` | everything above |
 
 See [Installation](https://github.com/thefool403/anarchybot/blob/main/docs/installation.md) for details.
 
@@ -200,7 +200,7 @@ delivery, runs your handlers, and shows a live console with the setup steps.
 ### Step 1: install
 
 ```bash
-pip install "anarchy-bot-sdk[ngrok]"
+pip install "AnarchyBot[ngrok]"
 ```
 
 ### Step 2: set your three secrets

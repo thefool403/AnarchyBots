@@ -6,12 +6,12 @@ with synthetic credentials plays the API, the example runs for a few seconds and
 your machine.
 
 ```bash
-pip install anarchy-bot-sdk
+pip install AnarchyBot
 python examples/polling_echo_bot.py --demo
 ```
 
 !!! note "Unofficial SDK"
-    `anarchy-bot-sdk` is not affiliated with or endorsed by Anarchy. The examples use only documented API
+    `AnarchyBot` is not affiliated with or endorsed by Anarchy. The examples use only documented API
     behaviour; where the SDK adds something on top (retries, rate limiting, command parsing ...) the example
     says so. See [native vs SDK features](native-vs-sdk.md).
 

@@ -1,7 +1,7 @@
 # Quick start
 
 !!! warning "Unofficial SDK"
-    `anarchy-bot-sdk` is a community project. It is **not affiliated with or endorsed by Anarchy**. The official
+    `AnarchyBot` is a community project. It is **not affiliated with or endorsed by Anarchy**. The official
     reference is <https://api.anarchyapps.org/developers/bots> and always wins over this documentation.
 
 Every example on this page is executed by the test-suite against an in-process fake of the Anarchy API
@@ -11,7 +11,7 @@ Every example on this page is executed by the test-suite against an in-process f
 ## 1. Install
 
 ```bash
-pip install anarchy-bot-sdk            # Python 3.11 - 3.14
+pip install AnarchyBot            # Python 3.11 - 3.14
 ```
 
 Optional features live behind extras (`[webhook]`, `[redis]`, `[live]`, `[media]`, `[observability]`, `[cli]`);

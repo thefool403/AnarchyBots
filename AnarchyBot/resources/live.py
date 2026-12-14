@@ -2,7 +2,7 @@
 
 Upstream: https://api.anarchyapps.org/developers/bots#comunidad. These three calls only *discover* rooms and obtain
 or release a LiveKit grant; connecting and publishing audio is done by :mod:`AnarchyBot.live` (optional extra
-``anarchy-bot-sdk[live]``). A developer bot gets ``NotCommunityBotError`` (the SDK refuses *before* sending when
+``AnarchyBot[live]``). A developer bot gets ``NotCommunityBotError`` (the SDK refuses *before* sending when
 the cached identity already proves the bot is a developer bot).
 
 The grant returned by :meth:`join` is a credential valid for **60 seconds** from receipt: connect immediately,
