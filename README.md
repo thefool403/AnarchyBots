@@ -13,7 +13,7 @@
 
 <img src="https://raw.githubusercontent.com/thefool403/anarchybot/main/docs/assets/info-cards.svg" alt="Async and sync clients, fully typed, polling or verified webhooks, and a public ngrok URL so a bot can run on your own device without a VPS" width="100%">
 
-<a href="https://anarchybots.com"><img alt="Website: anarchybots.com" src="https://img.shields.io/badge/Website-anarchybots.com-7c5cff?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+
 <a href="https://discord.gg/MMsv3MesK"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-Join%20us-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
 <a href="https://github.com/thefool403/anarchybot"><img alt="GitHub: thefool403/anarchybot" src="https://img.shields.io/badge/GitHub-anarchybot-181717?style=for-the-badge&logo=github&logoColor=white"></a>
 <a href="https://github.com/thefool403/anarchybot/blob/main/docs/quickstart.md"><img alt="Read the documentation" src="https://img.shields.io/badge/Docs-read-0ea5e9?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
@@ -426,11 +426,8 @@ uv run pytest                     # unit, contract, integration, security
 uv run ruff check . && uv run mypy && uv run pyright
 ```
 
-Tests never touch the real API. Contributions are welcome: see [CONTRIBUTING.md](https://github.com/thefool403/anarchybot/blob/main/CONTRIBUTING.md).
-
 ## Community
 
-- Website: <https://anarchybots.com>
 - Discord: <https://discord.gg/MMsv3MesK>
 - GitHub: <https://github.com/thefool403/anarchybot> (issues and pull requests welcome)
 - Maintainer: [@thefool403](https://github.com/thefool403)
