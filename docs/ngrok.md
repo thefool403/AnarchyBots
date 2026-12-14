@@ -66,7 +66,7 @@ You will see the checklist and your public URL:
 Starting ngrok (the first run downloads it; this can take a minute)...
 
 ================================================================
- Anarchy Bot SDK 0.2.0 - webhook server
+ Anarchy Bot SDK 0.3.0 - webhook server
 ================================================================
 SETUP CHECKLIST
   [ok] Bot token and webhook secret loaded (never printed)
@@ -84,6 +84,8 @@ DO THESE STEPS NOW
      You should see  <- POST /hook 200 accepted  and then  handled ping.
   4. Done. Keep this window open: the bot is online only while this program runs.
      If you restart it, check whether the URL changed; if it did, paste the new one.
+
+Questions or ideas? Join our Discord: https://discord.gg/MMsv3MesK
 
 Type  help  for commands (logs on/off, test, status, quit). Ctrl+C stops everything.
 ----------------------------------------------------------------
@@ -154,6 +156,7 @@ Start with some logs off using `--logs` (`--logs api`, `--logs webhook,events`, 
 | `--token-env`, `--webhook-secret-env`, `--ngrok-token-env` | read a secret from a differently named variable |
 | `--prompt-secrets` | ask (hidden) for missing secrets instead of reading variables |
 | `--logs LIST`, `--show-content` | log kinds at start; show chat text in the log |
+| `--auto-update` | on start, install a bug-fix release (0.3.0 to 0.3.1) and start again; bigger updates are only announced |
 
 ## In your own bot code
 

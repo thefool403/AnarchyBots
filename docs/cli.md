@@ -186,10 +186,38 @@ anarchy-bot serve --tunnel ngrok
 * The setup checklist, the public URL and the numbered steps are **always** printed; they cannot be turned off.
 * While it runs, type `help`, `url`, `test`, `status`, `logs [on|off|webhook|events|api] [on|off]`, `quit`.
   `--logs LIST` chooses the log kinds at start (`--logs none`); chat text is shown only with `--show-content`.
-* Options: `--port`, `--host`, `--path`, `--ngrok-domain`, `--ngrok-region`, `--ngrok-bin`.
+* Options: `--port`, `--host`, `--path`, `--ngrok-domain`, `--ngrok-region`, `--ngrok-bin`, `--auto-update`.
 * The built-in bot only **logs** events (it answers nothing). To run your own handlers behind the tunnel use
   `serve_webhook` from Python (see the guide).
 * Not available with `--json`.
+
+### `update`
+
+Looks on PyPI for a newer version of `anarchybots` and installs it.
+
+```bash
+anarchy-bot update --check    # only report
+anarchy-bot update            # asks "Install it now?" on a terminal
+anarchy-bot update --yes      # no question
+```
+
+It runs `pip install anarchybots==<new version>` with the Python that runs the CLI. If pip is not available (for example
+in a `uv` environment) or your system Python is managed by the system, it tells you the command to use instead.
+
+**Automatic updates for `serve`.** `anarchy-bot serve --auto-update` (or `ANARCHYBOTS_AUTO_UPDATE=1`) checks on start. If
+the new release is a bug-fix release (`0.3.0` to `0.3.1`) it installs it and starts again with the new version. Bigger updates
+(`0.3.x` to `0.4.0`) are only announced, because they can change how your bot behaves. If anything fails, `serve` carries on
+with the version you have. Automatic updates are off by default.
+
+### Update check and community link
+
+When you run `anarchy-bot` in a terminal, the last lines are the Discord link and, if there is one, "Update available".
+The update check asks `https://pypi.org/pypi/anarchybots/json` at most once a day (after a failed try, not for six hours).
+PyPI sees your IP address and the user agent `anarchybots/<version> (update check)`; nothing else is sent. The result is kept
+in `update.json` inside `anarchybots` in your cache folder (`XDG_CACHE_HOME`, `LOCALAPPDATA` or `~/.cache`).
+
+It is skipped when the output is not a terminal (pipes, services, CI), with `--json`, when the `CI` variable is set, and when
+`ANARCHYBOTS_NO_UPDATE_CHECK=1`. The same Discord line and notice appear in the `serve` banner.
 
 ### `webhook-failures`
 

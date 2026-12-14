@@ -1,7 +1,7 @@
 # Known limitations
 
-> Initial version written with the contract (WP-001). Sections 1-3 are about the **upstream platform**, which no SDK can change.
-> Section 4 lists SDK limitations that follow from the design; the lead extends it as work packages land. Section 5 lists assumptions
+> Sections 1-3 are about the **upstream platform**, which no SDK can change.
+> Section 4 lists SDK limitations that follow from the design. Section 5 lists assumptions
 > that have **not** been verified against the live service. See also *Contradictions and incomplete documentation* in `docs/upstream-contract.md`.
 
 ## 1. What a bot cannot do (upstream)

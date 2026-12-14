@@ -62,6 +62,19 @@ The package is called **`anarchybots`** on PyPI, and in your code you import it 
 from AnarchyBot import AsyncAnarchyClient
 ```
 
+### Updates and community
+
+Every run of `anarchy-bot` in a terminal ends with the link to our Discord, and tells you when a newer version is on PyPI
+(checked at most once a day, only in a terminal; turn it off with `ANARCHYBOTS_NO_UPDATE_CHECK=1`).
+
+```bash
+anarchy-bot update               # install the newest version (asks first; --yes to skip, --check to only look)
+anarchy-bot serve --auto-update  # on start, install bug-fix releases (0.3.0 to 0.3.1) by itself, then restart
+```
+
+Automatic updates are off unless you ask for them, and they only install bug-fix releases. Bigger updates are announced and
+never installed on their own, because they can change how your bot behaves.
+
 > Want the newest unreleased code? Install it straight from GitHub:
 > `pip install "git+https://github.com/thefool403/anarchybot.git"`.
 
@@ -238,7 +251,7 @@ URL** (this is real output of the program; your address will differ):
 Starting ngrok (the first run downloads it; this can take a minute)...
 
 ================================================================
- Anarchy Bot SDK 0.2.0 - webhook server
+ Anarchy Bot SDK 0.3.0 - webhook server
 ================================================================
 SETUP CHECKLIST
   [ok] Bot token and webhook secret loaded (never printed)
@@ -256,6 +269,8 @@ DO THESE STEPS NOW
      You should see  <- POST /hook 200 accepted  and then  handled ping.
   4. Done. Keep this window open: the bot is online only while this program runs.
      If you restart it, check whether the URL changed; if it did, paste the new one.
+
+Questions or ideas? Join our Discord: https://discord.gg/MMsv3MesK
 
 Type  help  for commands (logs on/off, test, status, quit). Ctrl+C stops everything.
 ----------------------------------------------------------------
@@ -373,6 +388,7 @@ never prints secrets, hides chat text by default, and never sends chat messages.
 | Command | What it does |
 |---|---|
 | `anarchy-bot serve --tunnel ngrok` | run the webhook on this device with a public URL and a live console |
+| `anarchy-bot update` | check PyPI for a newer version and install it |
 | `anarchy-bot doctor` | offline checks, then one read-only `GET /me` |
 | `anarchy-bot me` · `threads` · `capabilities` | show the bot, its chats and what it may do |
 | `anarchy-bot events --follow` | read events by polling |

@@ -297,3 +297,53 @@ async def test_a_missing_server_package_names_the_serve_extra(
     monkeypatch.setitem(sys.modules, "uvicorn", None)  # `import uvicorn` now fails
     with pytest.raises(MissingDependencyError, match=r"anarchybots\[serve\]"):
         await serve_webhook(harness.client(), secrets=[SECRET], port=free_port())
+
+
+async def test_the_banner_shows_the_discord_link_and_an_update_notice(
+    harness: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    notice = "Update available: 0.3.0 -> 0.3.1. Install it with: anarchy-bot update"
+    monkeypatch.setattr("AnarchyBot.webhook.serve._update_notice", lambda: notice)
+    lines: list[str] = []
+    console = ServeConsole(out=lines.append)
+    keyboard = Keyboard()
+    task = harness.spawn(
+        serve_webhook(
+            harness.client(),
+            secrets=[SECRET],
+            port=free_port(),
+            tunnel=FakeTunnel(),
+            console=console,
+            command_input=keyboard.as_stream(),
+        )
+    )
+    await harness.until(seen(lines, "Type  help"), timeout=20)
+    assert seen(lines, "Questions or ideas? Join our Discord: https://discord.gg/")()
+    assert seen(lines, notice)()
+    keyboard.type("url")  # the steps can be shown again, with the same extra lines
+    await harness.until(lambda: sum("Join our Discord" in line for line in lines) == 2)
+    keyboard.type("quit")
+    await asyncio.wait_for(task, timeout=20)
+    keyboard.eof()
+
+
+async def test_update_lookup_can_be_switched_off(
+    harness: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def must_not_run() -> str:
+        raise AssertionError("the update lookup ran")
+
+    monkeypatch.setattr("AnarchyBot.webhook.serve._update_notice", must_not_run)
+    lines: list[str] = []
+    task = harness.spawn(
+        serve_webhook(
+            harness.client(),
+            secrets=[SECRET],
+            port=free_port(),
+            console=ServeConsole(out=lines.append),
+            check_updates=False,
+        )
+    )
+    await harness.until(seen(lines, "No keyboard input attached"), timeout=20)
+    assert seen(lines, "Join our Discord")()
+    await harness.cancel(task)

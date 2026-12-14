@@ -1,8 +1,8 @@
 # Architecture
 
-> Status: living document. Sections 1–6 are the **frozen build contract** used to build the SDK in
-> parallel; implementers may *add* to an interface but must not rename or remove anything listed here
-> without updating this file and telling the lead. Section 7 onwards is filled in as work packages land.
+> Status: living document. Sections 1–6 describe the design the SDK follows; an interface may be
+> extended, but nothing listed here should be renamed or removed without updating this file.
+> Section 7 onwards documents the implemented modules.
 
 The SDK is **unofficial**. Upstream source of truth: <https://api.anarchyapps.org/developers/bots>
 (retrieved 2026-12-01; latest changelog entry 2026-11-29). Where this file and the upstream docs
@@ -39,28 +39,28 @@ L3 runtime    events/*  webhook/*  commands/*  middleware/*  live/*  multibot/* 
 A module may import only from its own layer-or-lower. L3 modules may import L2 (`AsyncAnarchyClient`)
 only under `TYPE_CHECKING` or via an injected object, except `multibot/` and `cli/`.
 
-## 3. File ownership (each file has exactly one owner)
+## 3. Module map
 
-| Owner | Files |
+| Area | Files |
 |---|---|
-| K1 kernel-errors | `exceptions.py`, `constants.py`, `utils/*`, `testing/clock.py` |
-| K2 kernel-config | `config.py`, `auth.py` |
-| D contracts | `contracts/*.json`, `docs/upstream-contract.md`, `docs/api-coverage.md`, `docs/known-limitations.md`, `tests/fixtures/**`, `tests/contract/test_manifests.py` |
-| M models | `models/*` (REST models, `Button`, `Embed` builders) |
-| R ratelimit | `rate_limits/*` |
-| T transport | `transport/*`, `retry/*` |
-| ST storage | `storage/*` |
-| ME media | `media/*` |
-| C rest | `resources/*`, `client.py`, `async_client.py`, `capabilities.py` |
-| TS testing | `testing/*` except `clock.py` (fake Anarchy server, factories, pytest plugin) |
-| E events | `events/*` (typed events, `EventPage`, parser, filters, dedup, dispatcher, poller) |
-| W webhook | `webhook/*` |
-| CM commands | `commands/*`, `middleware/*` |
-| L live | `live/*` |
-| MB multibot | `multibot/*` |
-| OB observability | `observability/*` |
-| CL cli | `cli/*` |
-| lead | `AnarchyBot/__init__.py`, `pyproject.toml`, CI, `README.md`, `CHANGELOG.md`, `docs/architecture.md` (shared), `mkdocs.yml` |
+| kernel-errors | `exceptions.py`, `constants.py`, `utils/*`, `testing/clock.py` |
+| kernel-config | `config.py`, `auth.py` |
+| contracts | `contracts/*.json`, `docs/upstream-contract.md`, `docs/api-coverage.md`, `docs/known-limitations.md`, `tests/fixtures/**`, `tests/contract/test_manifests.py` |
+| models | `models/*` (REST models, `Button`, `Embed` builders) |
+| ratelimit | `rate_limits/*` |
+| transport | `transport/*`, `retry/*` |
+| storage | `storage/*` |
+| media | `media/*` |
+| rest | `resources/*`, `client.py`, `async_client.py`, `capabilities.py` |
+| testing | `testing/*` except `clock.py` (fake Anarchy server, factories, pytest plugin) |
+| events | `events/*` (typed events, `EventPage`, parser, filters, dedup, dispatcher, poller) |
+| webhook | `webhook/*` |
+| commands | `commands/*`, `middleware/*` |
+| live | `live/*` |
+| multibot | `multibot/*` |
+| observability | `observability/*` |
+| cli | `cli/*` |
+| project | `AnarchyBot/__init__.py`, `pyproject.toml`, CI, `README.md`, `CHANGELOG.md`, `docs/architecture.md` (shared), `mkdocs.yml` |
 
 Tests live in `tests/<kind>/...` named after the module they test (`tests/unit/rate_limits/test_*.py`
 etc.). **Every directory under `tests/` that contains tests must NOT have an `__init__.py`**
@@ -367,7 +367,5 @@ supports REST plus `events.poll()/stream()` iteration.
 * No `eval/exec/pickle/shell=True`; no network access in tests (use `httpx.MockTransport`/respx/`FakeAnarchyServer`).
 * Tests: pytest + pytest-asyncio (auto mode), Hypothesis where the spec calls for it, deterministic (inject `FakeClock`), no sleeping > 50 ms in unit tests,
   every public function and error path covered; target ≥ 95 % line+branch coverage of your modules.
-* Run only your own paths for lint/type/test (`uv run ruff check <paths>`, `uv run mypy <paths>`, `uv run pytest <paths>`) – other modules may be mid-edit.
-* Do not `git commit`; the lead commits after each wave. Do not edit files you do not own; if you need a change elsewhere, message the lead in your final report
-  (or, if trivial and additive, add it and report it).
+* Run lint, type checks and tests for the paths you changed (`uv run ruff check <paths>`, `uv run mypy <paths>`, `uv run pytest <paths>`) before the full suite.
 * Never print/commit secrets; synthetic tokens look like `anb_test_<random>` and are generated, never real.

@@ -18,6 +18,7 @@ import re
 import sys
 from typing import TYPE_CHECKING, Any, Final, NoReturn, TextIO
 
+from AnarchyBot._updates import DISCORD_URL
 from AnarchyBot._version import __version__
 from AnarchyBot.utils.redact import redact_text
 
@@ -35,6 +36,8 @@ COMMAND_NAMES: Final = (
     "webhook-failures",
     "validate-config",
     "capabilities",
+    "serve",
+    "update",
 )
 DEFAULT_TOKEN_ENV: Final = "ANARCHY_BOT_TOKEN"  # noqa: S105 - the NAME of an env var, not a secret
 _EVENT_TYPE_RE: Final = re.compile(r"[a-z0-9._-]{1,64}")
@@ -226,7 +229,10 @@ def build_parser(out: TextIO, err: TextIO) -> argparse.ArgumentParser:
             "Developer CLI for the Anarchy Bot API v1 (unofficial SDK). Read-only by default: "
             "it never sends chat messages. The token is read from the environment, never from arguments."
         ),
-        epilog="Documentation: docs/cli.md. Upstream reference: https://api.anarchyapps.org/developers/bots",
+        epilog=(
+            "Documentation: docs/cli.md. Upstream reference: https://api.anarchyapps.org/developers/bots. "
+            f"Questions? Join our Discord: {DISCORD_URL}"
+        ),
     )
     parser.add_argument("--version", action="version", version=version_text())
     # NOTE: no ``parser.set_defaults(...)`` here. ``parents=[common]`` shares the *same* Action objects
@@ -362,6 +368,15 @@ def build_parser(out: TextIO, err: TextIO) -> argparse.ArgumentParser:
         action="store_true",
         help="show chat text of events in the log (hidden by default)",
     )
+    serve.add_argument(
+        "--auto-update",
+        action="store_true",
+        help="install small bug-fix releases (for example 0.3.0 to 0.3.1) on start, then restart",
+    )
+
+    update = add("update", "check PyPI for a newer version and install it")
+    update.add_argument("--check", action="store_true", help="only report; do not install")
+    update.add_argument("--yes", action="store_true", help="install without asking")
 
     validate = add(
         "validate-config",

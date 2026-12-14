@@ -7,6 +7,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-15
+
+### Added
+
+- Every `anarchy-bot` run in a terminal ends with the link to our Discord, and the `serve` banner shows it too.
+- Update check: when a newer version is on PyPI, runs in a terminal say so ("Update available: ..."). It asks PyPI at
+  most once a day, never in pipes, CI or `--json` output, and can be turned off with `ANARCHYBOTS_NO_UPDATE_CHECK=1`.
+- `anarchy-bot update [--check] [--yes]` installs the newest version from PyPI.
+- `anarchy-bot serve --auto-update` (or `ANARCHYBOTS_AUTO_UPDATE=1`) installs bug-fix releases (for example 0.3.0 to 0.3.1) on
+  start and runs again with the new version. Off by default; bigger updates are only announced.
+- If the Discord invite ever changes, a new release can carry the new link and older installs pick it up.
+
+### Changed
+
+- Documentation wording was made neutral and plain (no build-process language).
+
 ## [0.2.0] - 2026-12-14
 
 First release on PyPI. Versions 0.1.0 and 0.1.1 below were development snapshots and were never published, so the

@@ -1,4 +1,4 @@
-"""Shared pytest helpers (owned by the lead).
+"""Shared pytest helpers.
 
 Per-area fixtures live in ``tests/<kind>/<area>/conftest.py`` (no ``__init__.py`` files anywhere under
 ``tests/``; ``--import-mode=importlib`` is used, so give test modules unique basenames).
@@ -23,6 +23,12 @@ def load_fixture(relative: str) -> Any:
 def fixture_bytes(relative: str) -> bytes:
     """Return a fixture file as raw bytes (exact wire bytes, important for signatures)."""
     return (FIXTURES_DIR / relative).read_bytes()
+
+
+@pytest.fixture(autouse=True)
+def _no_update_lookups(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The update check talks to PyPI; no test may do that by accident."""
+    monkeypatch.setenv("ANARCHYBOTS_NO_UPDATE_CHECK", "1")
 
 
 @pytest.fixture(scope="session")

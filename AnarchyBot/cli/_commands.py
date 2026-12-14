@@ -17,12 +17,14 @@ from __future__ import annotations
 import asyncio
 import importlib.util
 import platform
+import subprocess
 import sys
 import time
 from dataclasses import asdict, dataclass
 from email.utils import parsedate_to_datetime
 from typing import TYPE_CHECKING, Any, Final, cast
 
+from AnarchyBot import _updates as updates
 from AnarchyBot._version import __version__
 from AnarchyBot.auth import looks_like_bot_token, validate_token
 from AnarchyBot.capabilities import BotCapabilities
@@ -437,6 +439,66 @@ def _choose_tunnel(args: Any, ctx: CliContext, out: Printer) -> str:
     return "none" if answer in {"2", "none", "n"} else "ngrok"
 
 
+_run_process = subprocess.run  # replaced in tests
+
+
+def _auto_update(args: Any, ctx: CliContext, out: Printer) -> int | None:
+    """With --auto-update: install a newer bug-fix release, then run again. Returns that run's status."""
+    wanted = args.auto_update or ctx.environ.get("ANARCHYBOTS_AUTO_UPDATE") == "1"
+    if (
+        not wanted
+        or ctx.environ.get("ANARCHYBOTS_UPDATED")
+        or updates.updates_disabled(ctx.environ)
+    ):
+        return None
+    try:
+        latest = updates.fetch_latest()
+    except updates.UpdateError:
+        return None
+    if not updates.is_newer(latest.version):
+        return None
+    if not updates.is_patch_update(latest.version):
+        out.err(
+            f"Version {latest.version} is available. Bigger updates are never installed by "
+            "themselves; run: anarchy-bot update"
+        )
+        return None
+    out.err(f"Installing {updates.PACKAGE} {latest.version} ...")
+    installed, message = updates.install_update(latest.version)
+    if not installed:
+        out.err(f"The update did not work ({message}). Starting with {__version__} instead.")
+        return None
+    out.err("Updated. Starting again with the new version ...")
+    command = [sys.executable, "-m", "AnarchyBot", *args.original_argv]
+    result = _run_process(command, env={**ctx.environ, "ANARCHYBOTS_UPDATED": "1"}, check=False)
+    return int(result.returncode)
+
+
+def cmd_update(args: Any, ctx: CliContext, out: Printer) -> int:
+    """Look for a newer version on PyPI and install it."""
+    try:
+        latest = updates.fetch_latest()
+    except updates.UpdateError as exc:
+        out.err(f"Could not check for updates: {exc}.")
+        return 1
+    if not updates.is_newer(latest.version):
+        out.out(f"You already have the latest version ({__version__}).")
+        return 0
+    out.out(f"New version available: {__version__} -> {latest.version}")
+    out.out(f"What changed: {updates.CHANGELOG_URL}")
+    if args.check:
+        out.out("Install it with: anarchy-bot update")
+        return 0
+    if not args.yes and not (is_tty(ctx.stdin) and ctx.confirm("Install it now?")):
+        raise CliUsageError("not installing without a yes: answer y on a terminal, or pass --yes")
+    installed, message = updates.install_update(latest.version)
+    if not installed:
+        out.err(f"The update did not work: {message}")
+        return 1
+    out.out(f"Updated to {latest.version}. Restart your bot to use it.")
+    return 0
+
+
 def cmd_serve(args: Any, ctx: CliContext, out: Printer) -> int:
     """Run the webhook on this device with a live console (optionally through an ngrok tunnel)."""
     if out.json_mode:
@@ -445,6 +507,9 @@ def cmd_serve(args: Any, ctx: CliContext, out: Printer) -> int:
         raise CliUsageError(
             "--path must start with / and contain no spaces or braces (example: /hook)"
         )
+    restarted = _auto_update(args, ctx, out)
+    if restarted is not None:
+        return restarted
     use_ngrok = _choose_tunnel(args, ctx, out) == "ngrok"
     prompt: bool = args.prompt_secrets
     bot_token = resolve_secret(ctx, env_name=args.token_env, label="Bot token", prompt=prompt)
@@ -761,6 +826,7 @@ COMMANDS: Final[dict[str, Callable[[Any, CliContext, Printer], int]]] = {
     "webhook-test": cmd_webhook_test,
     "webhook-failures": cmd_webhook_failures,
     "serve": cmd_serve,
+    "update": cmd_update,
     "validate-config": cmd_validate_config,
     "capabilities": cmd_capabilities,
 }

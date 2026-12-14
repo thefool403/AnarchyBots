@@ -1,6 +1,6 @@
 # Security assessment
 
-> Scope of **part 1** (WP-019): the Wave-1 modules (`exceptions`, `constants`, `config`, `auth`, `utils`,
+> Scope of **part 1**: the core modules (`exceptions`, `constants`, `config`, `auth`, `utils`,
 > `transport`, `retry`, `rate_limits`, `storage`, `media`, `events`, `observability`, `testing`, `models`),
 > plus a read-only review of `async_client.py`, `client.py`, `resources/`, `capabilities.py`, `__init__.py`
 > and `webhook/`. Part 2 covers `commands/`, `middleware/`, `live/`, `multibot/`, `cli/`, the examples and the
@@ -93,7 +93,7 @@ Severity is the author's estimate of impact × likelihood for a typical bot depl
 | SA-15 | Info | Redis Lua scripts (rate limits, storage) were only exercised against `fakeredis`; symlink/FIFO/device tests and 0600/`O_NOFOLLOW` assertions are skipped on Windows. | Accepted | Run the suite on Linux CI and against a real Redis before a production roll-out. |
 | SA-16 | Info | `tests/unit/events/test_events_poller_extra.py::test_acknowledgements_from_other_threads_wake_the_committer` is timing-sensitive: it failed once in a full-tree run under heavy CPU contention and passed 5/5 alone and under load. Not a product defect. | **Fixed** | Root cause was a race inside the test (a worker thread set its flag after `ack.done()` returned); the test now waits for the flag. Stress-proven: 32 consecutive passes under 8 parallel processes + 16 CPU burners on 3.11-3.14. |
 
-### Issues found outside the audited scope (for the lead / owners)
+### Issues found outside the audited scope
 
 | ID | Sev | Where | Finding | Suggested fix |
 |---|---|---|---|---|

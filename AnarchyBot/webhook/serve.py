@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import os
 import socket
 import sys
 import threading
@@ -34,6 +35,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import TYPE_CHECKING, Any, Final, TextIO
 
+from AnarchyBot import _updates as updates
 from AnarchyBot._version import __version__
 from AnarchyBot.cli._output import safe_text
 from AnarchyBot.exceptions import AnarchyError
@@ -290,6 +292,8 @@ def render_guide(
     tunnel_name: str | None,
     inspector_url: str | None = None,
     interactive: bool = True,
+    community_url: str = updates.DISCORD_URL,
+    update_notice: str | None = None,
 ) -> list[str]:
     """The setup checklist and the next steps, shown on every start (it cannot be turned off)."""
     lines = [
@@ -328,6 +332,9 @@ def render_guide(
             "  2. Open the Anarchy app > your bot > Settings > Developers > Webhook URL and paste it.",
             "  3. Type  test  below and press Enter to check the delivery.",
         ]
+    lines += ["", f"Questions or ideas? Join our Discord: {community_url}"]
+    if update_notice:
+        lines.append(update_notice)
     lines += [""]
     lines += (
         ["Type  help  for commands (logs on/off, test, status, quit). Ctrl+C stops everything."]
@@ -394,6 +401,7 @@ class _Session:
     tunnel_name: str | None
     inspector_url: str | None
     should_stop: Callable[[], None]
+    update_notice: str | None = None
 
     def guide(self) -> list[str]:
         return render_guide(
@@ -401,6 +409,8 @@ class _Session:
             public_url=self.public_url,
             tunnel_name=self.tunnel_name,
             inspector_url=self.inspector_url,
+            community_url=updates.community_link(os.environ),
+            update_notice=self.update_notice,
         )
 
     def handle(self, line: str) -> None:
@@ -461,6 +471,13 @@ class _Session:
                 )
 
 
+def _update_notice() -> str | None:
+    """A one-line "update available" message, only when running in a terminal."""
+    if not sys.stderr.isatty():
+        return None
+    return updates.update_notice(updates.latest_release(os.environ))
+
+
 def _read_input(stream: TextIO, session: _Session) -> None:
     """Input thread: one command per line until end of input (then it quietly ends)."""
     try:
@@ -481,6 +498,7 @@ async def serve_webhook(
     console: ServeConsole | None = None,
     command_input: TextIO | None = None,
     log_events: bool = True,
+    check_updates: bool = True,
 ) -> None:
     """Receive webhooks for ``bot`` on this device until Ctrl+C / ``quit``; optionally through a tunnel.
 
@@ -498,6 +516,7 @@ async def serve_webhook(
             also log API requests.
         command_input: Text stream to read console commands from (``sys.stdin``); ``None`` = no commands.
         log_events: Register a handler that logs each event.
+        check_updates: Show "update available" in the banner (once a day, terminal only).
 
     Raises:
         ServeError: port busy, or the server could not start.
@@ -569,6 +588,7 @@ async def serve_webhook(
             tunnel_name=tunnel.name if tunnel is not None else None,
             inspector_url=info.inspector_url if info is not None else None,
             should_stop=lambda: setattr(server, "should_exit", True),
+            update_notice=await asyncio.to_thread(_update_notice) if check_updates else None,
         )
         for line in render_guide(
             local_url=local_url,
@@ -576,6 +596,8 @@ async def serve_webhook(
             tunnel_name=session.tunnel_name,
             inspector_url=session.inspector_url,
             interactive=command_input is not None,
+            community_url=updates.community_link(os.environ),
+            update_notice=session.update_notice,
         ):
             console.say(line)
         if command_input is not None:

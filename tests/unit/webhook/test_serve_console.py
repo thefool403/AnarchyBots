@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import io
+import sys
 from datetime import datetime
 from types import SimpleNamespace
 from typing import Any
@@ -296,3 +298,47 @@ class TestMissingSetupHelp:
 
 def test_delivery_hints_cover_every_documented_failure_reason() -> None:
     assert set(DELIVERY_HINTS) == {"http_error", "timeout", "network", "busy", "url_rejected"}
+
+
+class Terminal(io.StringIO):
+    def isatty(self) -> bool:
+        return True
+
+
+class TestCommunityAndUpdates:
+    def guide(self, **kwargs: Any) -> str:
+        defaults: dict[str, Any] = {
+            "local_url": "http://127.0.0.1:8080/hook",
+            "public_url": "https://abcd.ngrok-free.app/hook",
+            "tunnel_name": "ngrok",
+        }
+        return "\n".join(render_guide(**{**defaults, **kwargs}))
+
+    def test_the_discord_link_is_always_in_the_banner(self) -> None:
+        assert "Questions or ideas? Join our Discord: https://discord.gg/MMsv3MesK" in self.guide()
+        assert "Join our Discord" in self.guide(public_url=None, tunnel_name=None)
+
+    def test_a_given_link_and_update_notice_are_shown(self) -> None:
+        text = self.guide(
+            community_url="https://discord.gg/Other1",
+            update_notice="Update available: 0.3.0 -> 0.3.1.",
+        )
+        assert "https://discord.gg/Other1" in text
+        assert "Update available: 0.3.0 -> 0.3.1." in text
+
+    def test_no_update_line_by_default(self) -> None:
+        assert "Update available" not in self.guide()
+
+    def test_the_lookup_only_happens_on_a_terminal(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from AnarchyBot import _updates
+        from AnarchyBot.webhook import serve
+
+        monkeypatch.setattr(
+            _updates, "latest_release", lambda _env, **_kw: _updates.Release("99.0.0")
+        )
+        monkeypatch.setattr(sys, "stderr", io.StringIO())
+        assert serve._update_notice() is None
+        monkeypatch.setattr(sys, "stderr", Terminal())
+        assert "Update available" in (serve._update_notice() or "")
+        monkeypatch.setattr(_updates, "latest_release", lambda _env, **_kw: None)
+        assert serve._update_notice() is None

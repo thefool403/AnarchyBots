@@ -1,4 +1,4 @@
-"""Optional command framework (WP-012): commands, groups, typed arguments, cooldowns, permissions, buttons.
+"""Optional command framework: commands, groups, typed arguments, cooldowns, permissions, buttons.
 
 Quick start::
 

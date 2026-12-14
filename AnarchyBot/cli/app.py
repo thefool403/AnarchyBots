@@ -13,11 +13,13 @@ usage error (bad arguments, missing token, unsafe flag combination), ``130`` int
 
 from __future__ import annotations
 
+import contextlib
 import sys
 import traceback
 from typing import TYPE_CHECKING, Any, TextIO
 
-from AnarchyBot.cli._context import CliUsageError, find_forbidden_flag, make_context
+from AnarchyBot import _updates as updates
+from AnarchyBot.cli._context import CliUsageError, find_forbidden_flag, is_tty, make_context
 from AnarchyBot.cli._errors import describe_error
 from AnarchyBot.cli._output import Printer
 from AnarchyBot.cli._parser import build_parser, parse_arguments
@@ -117,7 +119,22 @@ def main(
         parser.print_help(sys.stderr)
         return 2
 
-    return _dispatch(args, ctx)
+    args.original_argv = args_list
+    status = _dispatch(args, ctx)
+    with contextlib.suppress(Exception):  # the footer must never change the result
+        _footer(args, ctx)
+    return status
+
+
+def _footer(args: Any, ctx: CliContext) -> None:
+    """On a terminal, end the run with the Discord link and any update notice."""
+    if args.json or args.command in {"update", "serve"} or not is_tty(ctx.stderr):
+        return
+    lines = [f"Questions or ideas? Join our Discord: {updates.community_link(ctx.environ)}"]
+    notice = updates.update_notice(updates.latest_release(ctx.environ))
+    if notice:
+        lines.append(notice)
+    ctx.stderr.write("\n".join(lines) + "\n")
 
 
 def _dispatch(args: Any, ctx: CliContext) -> int:
