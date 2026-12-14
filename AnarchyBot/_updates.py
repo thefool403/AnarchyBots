@@ -220,17 +220,17 @@ def install_update(version: str, *, run: Callable[..., Any] = subprocess.run) ->
 
 def launcher_in_use() -> str | None:
     """On Windows: the path of this program's ``.exe`` while it runs (pip cannot replace it then)."""
-    if sys.platform != "win32":
-        return None
-    arg = sys.argv[0]
-    path = arg if arg.lower().endswith(".exe") else arg + ".exe"
-    try:
-        open(path, "r+b").close()  # only a lock test
-    except FileNotFoundError:
-        return None
-    except OSError:
-        return path
-    return None
+    in_use: str | None = None
+    if sys.platform == "win32":
+        arg = sys.argv[0]
+        path = arg if arg.lower().endswith(".exe") else arg + ".exe"
+        try:
+            open(path, "r+b").close()  # only a lock test
+        except FileNotFoundError:
+            pass
+        except OSError:
+            in_use = path
+    return in_use
 
 
 # Runs detached: wait until the program has closed, then install; put the old version back on failure.
