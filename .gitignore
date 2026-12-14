@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.eggs/
+# Tools
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+site/
+# Env / secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+cursor.txt
+*.sqlite
+*.sqlite3
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

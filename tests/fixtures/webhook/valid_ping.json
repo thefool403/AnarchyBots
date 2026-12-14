@@ -1,0 +1,24 @@
+{
+  "name": "valid_ping",
+  "description": "A signed ping event (no threadId/ndcId).",
+  "synthetic": true,
+  "reference_now": 1796040000,
+  "verify_secrets": [
+    "whsec_test_synthetic_0123456789abcdef0123456789abcdef"
+  ],
+  "headers": {
+    "X-Anarchy-Bot-Timestamp": "1796040000",
+    "X-Anarchy-Bot-Signature": "v1=8d220d337732415dd29893fe606e8d319d695c569a891b57397484ffaec627ef",
+    "X-Anarchy-Bot-Event-Id": "7c8d9e0f-1a2b-4c3d-8e4f-000000000013",
+    "X-Anarchy-Bot-Attempt": "1",
+    "Content-Type": "application/json"
+  },
+  "body_file": "webhook/event_ping.body",
+  "expected": {
+    "valid": true,
+    "signature_valid": true,
+    "reason": null,
+    "event_id": "7c8d9e0f-1a2b-4c3d-8e4f-000000000013",
+    "reason_is_hint_only": true
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "python",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "sdk",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "extra [http2]",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "extra [webhook]",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "extra [serve]",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "extra [ngrok]",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "extra [fastapi]",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "extra [flask]",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "extra [redis]",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "extra [live]",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "extra [media]",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "extra [observability]",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "extra [cli]",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "local clock",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "config",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "token",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "api",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "bot",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "webhook",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "chats",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "capabilities",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "clock skew",
+      "keys": [
+        "detail",
+        "name",
+        "status"
+      ]
+    }
+  ]
+}

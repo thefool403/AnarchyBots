@@ -1,0 +1,29 @@
+{
+  "cause": "payload_too_large",
+  "description": "Documented error `payload_too_large` (HTTP 413, anarchy:statuscode 413).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/media",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "image/png"
+    },
+    "body": null,
+    "body_file": "images/tiny.png"
+  },
+  "response": {
+    "status": 413,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 413,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "The image must be up to 512 KB",
+      "anarchy:error": "payload_too_large"
+    }
+  }
+}

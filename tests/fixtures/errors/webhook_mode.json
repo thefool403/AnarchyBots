@@ -1,0 +1,27 @@
+{
+  "cause": "webhook_mode",
+  "description": "Documented error `webhook_mode` (HTTP 409, anarchy:statuscode 3252).",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/events",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 3252,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "This bot receives events by webhook; remove the webhook to poll",
+      "anarchy:error": "webhook_mode"
+    }
+  }
+}

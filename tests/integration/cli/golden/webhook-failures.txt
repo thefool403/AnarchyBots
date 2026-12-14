@@ -1,0 +1,2 @@
+Webhook: none (the bot receives events by polling)
+No failed deliveries in the last 24 h.

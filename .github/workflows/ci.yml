@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { enable-cache: true }
+      - run: uv sync --python 3.12 --group dev
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { enable-cache: true }
+      - run: uv sync --python 3.12 --group dev
+      - run: uv run mypy
+      - run: uv run pyright
+
+  test:
+    name: test (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { enable-cache: true }
+      - run: uv sync --python ${{ matrix.python }} --group dev
+      - name: Unit, contract, integration and security tests
+        run: uv run pytest tests/unit tests/contract tests/integration tests/security --cov --cov-report=xml --cov-report=term
+      - name: Coverage gate (core SDK >= 95 %)
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: uv run coverage report --fail-under=95
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        with: { name: coverage-xml, path: coverage.xml }
+
+  extras:
+    name: core-only install (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Core imports with ONLY httpx + pydantic installed
+        run: |
+          uv venv --python ${{ matrix.python }} .core
+          uv pip install --python .core .
+          .core/bin/python -c "import AnarchyBot; from AnarchyBot import AsyncAnarchyClient, AnarchyClient, Button, Embed; print(AnarchyBot.__version__)"
+      - name: Missing-extra errors are actionable
+        run: .core/bin/python scripts/check_missing_extras.py
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.12 --group dev --all-extras
+      - run: uv run bandit -q -r AnarchyBot -c pyproject.toml
+      - name: Audit the locked dependencies
+        # Audits the exact versions in uv.lock. (Auditing the live environment fails with --strict because
+        # the project itself is installed in editable mode and cannot be audited.)
+        run: |
+          uv export --frozen --no-emit-project --all-extras --group dev --no-hashes -o audit-requirements.txt
+          uv run pip-audit --strict --no-deps --disable-pip -r audit-requirements.txt
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.12 --group dev --group docs
+      - run: uv run mkdocs build --strict
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.12 --group dev
+      - run: uv build
+      - run: uv run twine check dist/*
+      - run: uv run check-wheel-contents dist/*.whl
+      - name: Install the wheel in a fresh venv and smoke-test
+        run: |
+          uv venv --python 3.12 .fresh
+          uv pip install --python .fresh dist/*.whl
+          .fresh/bin/python -c "import AnarchyBot; print(AnarchyBot.__version__)"
+          .fresh/bin/anarchy-bot --version
+      - name: SBOM (CycloneDX)
+        run: uv run cyclonedx-py environment --output-format JSON --output-file sbom.cdx.json .fresh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: |
+            dist/*
+            sbom.cdx.json

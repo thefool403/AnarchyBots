@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Anarchy Bot SDK</title>
+  <desc id="desc">Async-first, fully typed Python SDK for Anarchy bots. A bot on your own device is reached through an ngrok public URL.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#2b1a63"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a5b4fc"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="300" rx="20" fill="url(#bg)"/>
+  <circle cx="1090" cy="40" r="150" fill="#8b5cf6" opacity="0.10"/>
+  <circle cx="640" cy="320" r="170" fill="#22d3ee" opacity="0.07"/>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="64" y="118" font-size="64" font-weight="700" fill="#ffffff">Anarchy Bot SDK</text>
+    <rect x="66" y="140" width="150" height="6" rx="3" fill="url(#accent)"/>
+    <text x="64" y="192" font-size="26" fill="#c7d2fe">Async-first  ·  Fully typed  ·  Secure by default</text>
+    <text x="64" y="240" font-size="20" fill="#94a3b8">Unofficial community SDK for the Anarchy Bot API v1</text>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <rect x="690" y="92" width="150" height="64" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#a5b4fc" stroke-opacity="0.6"/>
+    <text x="765" y="130" font-size="22" font-weight="600" fill="#ffffff">Anarchy</text>
+
+    <rect x="880" y="92" width="130" height="64" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#a5b4fc" stroke-opacity="0.6"/>
+    <text x="945" y="130" font-size="22" font-weight="600" fill="#ffffff">ngrok</text>
+
+    <rect x="1050" y="92" width="116" height="64" rx="14" fill="url(#accent)"/>
+    <text x="1108" y="122" font-size="18" font-weight="700" fill="#0b1020">your</text>
+    <text x="1108" y="144" font-size="18" font-weight="700" fill="#0b1020">device</text>
+
+    <text x="945" y="196" font-size="17" fill="#c7d2fe">no VPS needed</text>
+  </g>
+  <path d="M 842 124 L 876 124" stroke="#a5b4fc" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 1012 124 L 1046 124" stroke="#a5b4fc" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "name": "valid_pretty_body",
+  "description": "Signed over a pretty-printed body: re-serialising would break the signature.",
+  "synthetic": true,
+  "reference_now": 1796040000,
+  "verify_secrets": [
+    "whsec_test_synthetic_0123456789abcdef0123456789abcdef"
+  ],
+  "headers": {
+    "X-Anarchy-Bot-Timestamp": "1796040000",
+    "X-Anarchy-Bot-Signature": "v1=878f012db5b656e5fa0f12aeaa2cd15ebf007864a2ff3e8c89e0b9441c79818d",
+    "X-Anarchy-Bot-Event-Id": "7c8d9e0f-1a2b-4c3d-8e4f-000000000001",
+    "X-Anarchy-Bot-Attempt": "1",
+    "Content-Type": "application/json"
+  },
+  "body_file": "webhook/event_message_pretty.body",
+  "expected": {
+    "valid": true,
+    "signature_valid": true,
+    "reason": null,
+    "event_id": "7c8d9e0f-1a2b-4c3d-8e4f-000000000001",
+    "reason_is_hint_only": true
+  }
+}

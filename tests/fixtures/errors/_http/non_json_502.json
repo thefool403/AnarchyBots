@@ -1,0 +1,21 @@
+{
+  "case": "non_json_502",
+  "description": "HTML error page from a proxy.",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/me",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 502,
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+    },
+    "body_file": "errors/_http/non_json_502.body"
+  }
+}

@@ -1,0 +1,46 @@
+# Manual, approval-gated release. Nothing here runs automatically and NOTHING is published unless a
+# maintainer starts the workflow, types the confirmation phrase AND an approver accepts the protected
+# environment named after the target (configure required reviewers on `testpypi` and `pypi`).
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Where to publish (none = build and verify only)"
+        type: choice
+        options: [none, testpypi, pypi]
+        default: none
+      confirm:
+        description: "Type: publish anarchy-bot-sdk   (ignored when target is none)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.12 --group dev
+      - run: uv run pytest tests/unit tests/contract tests/integration tests/security
+      - run: uv build
+      - run: uv run twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist/* }
+
+  publish:
+    needs: build
+    if: inputs.target != 'none' && inputs.confirm == 'publish anarchy-bot-sdk'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    permissions:
+      id-token: write # PyPI trusted publishing: no long-lived token stored anywhere
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: ${{ inputs.target == 'testpypi' && 'https://test.pypi.org/legacy/' || '' }}

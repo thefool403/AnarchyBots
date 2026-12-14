@@ -1,0 +1,29 @@
+{
+  "case": "rate_limited__bot_thread",
+  "description": "429 from the per-chat rule.",
+  "synthetic": true,
+  "request": {
+    "method": "PATCH",
+    "path": "/threads/48213/messages/90211",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 429,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Retry-After": "4",
+      "X-RateLimit-Rule": "bot-thread"
+    },
+    "body": {
+      "anarchy:statuscode": 2105,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "Too many requests",
+      "anarchy:error": "rate_limited"
+    }
+  }
+}

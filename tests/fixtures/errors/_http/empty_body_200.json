@@ -1,0 +1,21 @@
+{
+  "case": "empty_body_200",
+  "description": "200 with no body (documented answers always have JSON).",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/me",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body_file": "errors/_http/empty_body_200.body"
+  }
+}

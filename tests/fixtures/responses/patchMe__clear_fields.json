@@ -1,0 +1,62 @@
+{
+  "operation": "patchMe",
+  "description": "Explicit nulls clear status/bio/colors/animation and remove the cover.",
+  "synthetic": true,
+  "request": {
+    "method": "PATCH",
+    "path": "/me",
+    "full_path": "/bot-api/v1/me",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": null,
+      "bio": null,
+      "backgroundColor": null,
+      "accentColor": null,
+      "coverAnimation": null,
+      "cover": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 0,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "4",
+      "bot": {
+        "botId": "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b",
+        "uid": "b0715e2c-8a3f-4c6d-9e1b-2a3c4d5e6f70",
+        "name": "DJ",
+        "webhookUrl": null,
+        "status": 0,
+        "ndcId": 12,
+        "readAllMessages": false,
+        "commandPrefix": "!",
+        "statusText": null,
+        "createdTime": "2026-11-11T12:00:00.000Z",
+        "icon": "https://media.example.test/media/icon.webp"
+      },
+      "profile": {
+        "bio": null,
+        "cover": null,
+        "backgroundColor": null,
+        "accentColor": null,
+        "coverAnimation": null,
+        "gallery": [
+          {
+            "url": "https://media.example.test/media/Pq81a.webp",
+            "refId": "g7k2p9",
+            "caption": "Logo"
+          }
+        ]
+      }
+    }
+  },
+  "notes": "UNSET (omitted) vs null: only the keys present in the request body change."
+}

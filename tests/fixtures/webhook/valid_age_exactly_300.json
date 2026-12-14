@@ -1,0 +1,24 @@
+{
+  "name": "valid_age_exactly_300",
+  "description": "Exactly at the tolerance edge (age 300 s) is accepted.",
+  "synthetic": true,
+  "reference_now": 1796040000,
+  "verify_secrets": [
+    "whsec_test_synthetic_0123456789abcdef0123456789abcdef"
+  ],
+  "headers": {
+    "X-Anarchy-Bot-Timestamp": "1796039700",
+    "X-Anarchy-Bot-Signature": "v1=7be42bc68ef378bc663c06fc825d787d17d04dc09342704c553a19928b98ecbb",
+    "X-Anarchy-Bot-Event-Id": "7c8d9e0f-1a2b-4c3d-8e4f-000000000001",
+    "X-Anarchy-Bot-Attempt": "1",
+    "Content-Type": "application/json"
+  },
+  "body_file": "webhook/event_message.body",
+  "expected": {
+    "valid": true,
+    "signature_valid": true,
+    "reason": null,
+    "event_id": "7c8d9e0f-1a2b-4c3d-8e4f-000000000001",
+    "reason_is_hint_only": true
+  }
+}

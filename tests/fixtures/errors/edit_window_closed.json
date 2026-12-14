@@ -1,0 +1,30 @@
+{
+  "cause": "edit_window_closed",
+  "description": "Documented error `edit_window_closed` (HTTP 403, anarchy:statuscode 2610).",
+  "synthetic": true,
+  "request": {
+    "method": "PATCH",
+    "path": "/threads/48213/messages/90211",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "content": "late edit"
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 2610,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "Messages can only be edited within 15 minutes",
+      "anarchy:error": "edit_window_closed"
+    }
+  }
+}

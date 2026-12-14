@@ -1,0 +1,27 @@
+{
+  "cause": "invalid_token",
+  "description": "Documented error `invalid_token` (HTTP 401, anarchy:statuscode 401).",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/me",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 401,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "Invalid bot token",
+      "anarchy:error": "invalid_token"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "cause": "invalid_gallery",
+  "description": "Documented error `invalid_gallery` (HTTP 400, anarchy:statuscode 3256).",
+  "synthetic": true,
+  "request": {
+    "method": "PATCH",
+    "path": "/me",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "gallery": [
+        {
+          "refId": "nope"
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 3256,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "Invalid gallery (up to 50 images, only ones already in it)",
+      "anarchy:error": "invalid_gallery"
+    }
+  }
+}

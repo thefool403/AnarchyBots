@@ -1,0 +1,5 @@
+TIME                  TYPE     THREAD  DETAILS
+--------------------  -------  ------  ----------------------------------------------------------------------------
+<time>  message  48213   msg=90210 trigger=command cmd=ping user=<uid8> nick=Ana text="!ping hello"
+<time>  message  48213   msg=90211 user=<uid8> nick=Ana text="just talking"
+cursor: 2  missed: no

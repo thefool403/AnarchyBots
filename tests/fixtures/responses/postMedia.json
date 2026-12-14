@@ -1,0 +1,31 @@
+{
+  "operation": "postMedia",
+  "description": "Upload a chat image; returns media.url.",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/media",
+    "full_path": "/bot-api/v1/media",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "image/png"
+    },
+    "body": null,
+    "body_file": "images/tiny.png"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 0,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "4",
+      "media": {
+        "url": "https://media.example.test/media/Qx7b2r1-640-480v2_00.webp"
+      }
+    }
+  }
+}

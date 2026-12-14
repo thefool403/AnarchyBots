@@ -1,0 +1,24 @@
+{
+  "name": "timestamp_float",
+  "description": "Timestamp '1795000000.5'.",
+  "synthetic": true,
+  "reference_now": 1796040000,
+  "verify_secrets": [
+    "whsec_test_synthetic_0123456789abcdef0123456789abcdef"
+  ],
+  "headers": {
+    "X-Anarchy-Bot-Timestamp": "1796040000.5",
+    "X-Anarchy-Bot-Signature": "v1=732f413068cbb2978d1186a3c2a2c1809e8fa6d0f817cce1b6f9f183cd970df1",
+    "X-Anarchy-Bot-Event-Id": "7c8d9e0f-1a2b-4c3d-8e4f-000000000001",
+    "X-Anarchy-Bot-Attempt": "1",
+    "Content-Type": "application/json"
+  },
+  "body_file": "webhook/event_message.body",
+  "expected": {
+    "valid": false,
+    "signature_valid": false,
+    "reason": "invalid_timestamp",
+    "event_id": null,
+    "reason_is_hint_only": true
+  }
+}

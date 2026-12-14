@@ -1,0 +1,164 @@
+# Posts rich Discord embeds for: pushes to main (who, when, which commits and files), published releases,
+# and a manual test message (Actions > Discord notifications > Run workflow).
+# Setup: add the channel's webhook URL as the repository secret DISCORD_WEBHOOK_URL
+# (Settings > Secrets and variables > Actions). The URL is never stored in the repo. If the secret is
+# missing (for example on forks) the job warns and does nothing.
+name: Discord notifications
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post to Discord
+        # Untrusted text (commit messages, release notes, author names) only ever reaches the script
+        # through env vars and jq --arg/--argjson, never through shell interpolation. allowed_mentions
+        # is empty, so nothing in a commit message can ping @everyone or a role.
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          SENDER: ${{ github.event.sender.login || github.actor }}
+          SENDER_URL: ${{ github.event.sender.html_url || format('{0}/{1}', github.server_url, github.actor) }}
+          SENDER_AVATAR: ${{ github.event.sender.avatar_url }}
+          BRANCH: ${{ github.ref_name }}
+          COMPARE_URL: ${{ github.event.compare }}
+          FORCED: ${{ github.event.forced }}
+          COMMITS: ${{ toJSON(github.event.commits) }}
+          PUSH_WHEN: ${{ github.event.head_commit.timestamp }}
+          RELEASE_NAME: ${{ github.event.release.name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          RELEASE_PRE: ${{ github.event.release.prerelease }}
+          RELEASE_TARGET: ${{ github.event.release.target_commitish }}
+          RELEASE_ASSETS: ${{ toJSON(github.event.release.assets) }}
+          RELEASE_WHEN: ${{ github.event.release.published_at }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WEBHOOK:-}" ]; then
+            echo "::warning title=Discord was NOT notified::The DISCORD_WEBHOOK_URL repository secret is empty or missing."
+            exit 0
+          fi
+
+          # When did it happen? Commit/release time if GitHub gave one, otherwise now. Discord renders
+          # <t:EPOCH:F> / <t:EPOCH:R> in each reader's own time zone ("Saturday, 12 December 2026 23:50", "5 minutes ago").
+          case "$EVENT" in
+            push) when_input="${PUSH_WHEN:-}" ;;
+            release) when_input="${RELEASE_WHEN:-}" ;;
+            *) when_input="" ;;
+          esac
+          if [ -z "$when_input" ] || ! when_epoch=$(date -u -d "$when_input" +%s 2>/dev/null); then
+            when_epoch=$(date -u +%s)
+          fi
+          when_iso=$(date -u -d "@$when_epoch" +%Y-%m-%dT%H:%M:%SZ)
+
+          if [ "$EVENT" = "release" ]; then
+            payload=$(jq -n \
+              --arg repo "$REPO" --arg repo_url "$REPO_URL" --arg sender "$SENDER" \
+              --arg sender_url "$SENDER_URL" --arg avatar "$SENDER_AVATAR" --arg tag "$RELEASE_TAG" \
+              --arg name "$RELEASE_NAME" --arg url "$RELEASE_URL" --arg body "$RELEASE_BODY" \
+              --arg pre "$RELEASE_PRE" --arg target "$RELEASE_TARGET" --argjson assets "${RELEASE_ASSETS:-null}" \
+              --arg iso "$when_iso" --argjson epoch "$when_epoch" '
+              def clip($n): if length > $n then .[:($n - 1)] + "…" else . end;
+              {
+                username: "Anarchy Bot SDK",
+                allowed_mentions: {parse: []},
+                embeds: [{
+                  author: {name: $sender, url: $sender_url, icon_url: $avatar},
+                  title: ((if $pre == "true" then "🧪 Pre-release " else "🚀 New release " end) + $tag
+                          + (if ($name != "" and $name != $tag) then " - " + $name else "" end) | clip(250)),
+                  url: $url,
+                  color: (if $pre == "true" then 16763965 else 5763719 end),
+                  description: (if ($body | length) > 0 then ($body | clip(1500)) else "_No release notes._" end),
+                  fields: ([
+                    {name: "👤 Released by", value: ("[" + $sender + "](" + $sender_url + ")"), inline: true},
+                    {name: "🕒 When", value: ("<t:" + ($epoch | tostring) + ":F>\n<t:" + ($epoch | tostring) + ":R>"), inline: true},
+                    {name: "🏷️ Tag", value: ("`" + $tag + "`"), inline: true}
+                  ] + (if $target != "" then [{name: "🌿 Target", value: ("`" + $target + "`"), inline: true}] else [] end)
+                    + (if ($assets | type) == "array" and ($assets | length) > 0
+                       then [{name: "📎 Files", value: (($assets | length | tostring) + " attached"), inline: true}] else [] end)),
+                  footer: {text: $repo},
+                  timestamp: $iso
+                }]
+              }')
+          elif [ "$EVENT" = "push" ]; then
+            n=$(jq 'length' <<<"$COMMITS")
+            if [ "$n" -eq 0 ]; then
+              echo "No commits in this push (branch created or deleted); nothing to announce."
+              exit 0
+            fi
+            payload=$(jq -n \
+              --arg repo "$REPO" --arg branch "$BRANCH" --arg sender "$SENDER" --arg sender_url "$SENDER_URL" \
+              --arg avatar "$SENDER_AVATAR" --arg compare "$COMPARE_URL" --arg forced "$FORCED" \
+              --arg iso "$when_iso" --argjson epoch "$when_epoch" --argjson commits "$COMMITS" '
+              def clip($n): if length > $n then .[:($n - 1)] + "…" else . end;
+              ([$commits[] | (.added // []) + (.modified // []) + (.removed // [])] | add // [] | unique) as $files
+              | ([$commits[] | (.added // [])[]] | unique | length) as $na
+              | ([$commits[] | (.modified // [])[]] | unique | length) as $nm
+              | ([$commits[] | (.removed // [])[]] | unique | length) as $nr
+              | ($commits | length) as $n
+              | {
+                username: "Anarchy Bot SDK",
+                allowed_mentions: {parse: []},
+                embeds: [{
+                  author: {name: $sender, url: $sender_url, icon_url: $avatar},
+                  title: ("📦 " + ($n | tostring) + (if $n >= 20 then "+" else "" end) + " new commit"
+                          + (if $n == 1 then "" else "s" end) + " to " + $repo + ":" + $branch | clip(250)),
+                  url: $compare,
+                  color: (if $forced == "true" then 15548997 else 16763965 end),
+                  description: (
+                    ($commits[:10] | map(
+                      "[`" + .id[:7] + "`](" + .url + ") " + (.message | split("\n")[0] | clip(80))
+                      + " - **" + ((.author.username // .author.name // "unknown") | clip(30)) + "**") | join("\n"))
+                    + (if $n > 10 then "\n…and " + (($n - 10) | tostring) + " more" else "" end)),
+                  fields: ([
+                    {name: "👤 Updated by", value: ("[" + $sender + "](" + $sender_url + ")"), inline: true},
+                    {name: "🕒 When", value: ("<t:" + ($epoch | tostring) + ":F>\n<t:" + ($epoch | tostring) + ":R>"), inline: true},
+                    {name: "🌿 Branch", value: ("`" + $branch + "`" + (if $forced == "true" then " ⚠️ force-push" else "" end)), inline: true},
+                    {name: "📊 Changes", value: ("+" + ($na | tostring) + " added · ~" + ($nm | tostring) + " modified · -" + ($nr | tostring) + " removed"), inline: false}
+                  ] + (if ($files | length) > 0 then [{
+                    name: ("📄 Files (" + ($files | length | tostring) + ")"),
+                    value: (($files[:8] | map("`" + (. | clip(90)) + "`") | join("\n"))
+                            + (if ($files | length) > 8 then "\n…and " + (($files | length) - 8 | tostring) + " more" else "" end)),
+                    inline: false}] else [] end)
+                    + [{name: "🔗 Diff", value: ("[View changes](" + $compare + ")"), inline: false}]),
+                  footer: {text: $repo},
+                  timestamp: $iso
+                }]
+              }')
+          else
+            payload=$(jq -n --arg repo "$REPO" --arg sender "$SENDER" --arg sender_url "$SENDER_URL" \
+              --arg avatar "$SENDER_AVATAR" --arg iso "$when_iso" --argjson epoch "$when_epoch" '
+              {
+                username: "Anarchy Bot SDK",
+                allowed_mentions: {parse: []},
+                embeds: [{
+                  author: {name: $sender, url: $sender_url, icon_url: $avatar},
+                  title: "✅ Discord notifications are working",
+                  description: ("This is a test message for **" + $repo + "**. Pushes to `main` and new releases will appear here with who made them, when, and what changed."),
+                  color: 5763719,
+                  fields: [{name: "🕒 When", value: ("<t:" + ($epoch | tostring) + ":F>\n<t:" + ($epoch | tostring) + ":R>"), inline: true}],
+                  footer: {text: $repo},
+                  timestamp: $iso
+                }]
+              }')
+          fi
+
+          status=$(curl -sS -o /tmp/discord-response.txt -w '%{http_code}' --retry 3 --retry-all-errors \
+            -H "Content-Type: application/json" -d "$payload" "$WEBHOOK")
+          if [ "$status" -ge 200 ] && [ "$status" -lt 300 ]; then
+            echo "Posted to Discord (HTTP $status)."
+          else
+            echo "::error title=Discord rejected the message::HTTP $status: $(head -c 300 /tmp/discord-response.txt)"
+            exit 1
+          fi

@@ -1,0 +1,21 @@
+{
+  "case": "redirect_302",
+  "description": "A redirect must never be followed (credentials!).",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/me",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 302,
+    "headers": {
+      "Location": "https://evil.example.test/steal"
+    },
+    "body_file": "errors/_http/redirect_302.body"
+  }
+}

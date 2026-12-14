@@ -1,0 +1,24 @@
+{
+  "name": "signed_not_json",
+  "description": "Valid signature over a body that is not JSON.",
+  "synthetic": true,
+  "reference_now": 1796040000,
+  "verify_secrets": [
+    "whsec_test_synthetic_0123456789abcdef0123456789abcdef"
+  ],
+  "headers": {
+    "X-Anarchy-Bot-Timestamp": "1796040000",
+    "X-Anarchy-Bot-Signature": "v1=80fd9a537d6171dab7a89a648bcfa0fbd3039a42ff849a4cd4aeba39fecd53e4",
+    "X-Anarchy-Bot-Event-Id": "none",
+    "X-Anarchy-Bot-Attempt": "1",
+    "Content-Type": "application/json"
+  },
+  "body_file": "webhook/not_json.body",
+  "expected": {
+    "valid": false,
+    "signature_valid": true,
+    "reason": "invalid_body",
+    "event_id": null,
+    "reason_is_hint_only": true
+  }
+}

@@ -1,0 +1,5 @@
+# Keep LF line endings in the working tree on every OS (Windows checkouts included).
+* text=auto eol=lf
+
+# Test fixtures are byte-exact inputs (webhook signatures cover the raw body): never touch their bytes.
+tests/fixtures/** -text

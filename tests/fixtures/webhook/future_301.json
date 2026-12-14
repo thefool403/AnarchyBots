@@ -1,0 +1,24 @@
+{
+  "name": "future_301",
+  "description": "Timestamp 301 s ahead: rejected (the reference implementation uses abs()).",
+  "synthetic": true,
+  "reference_now": 1796040000,
+  "verify_secrets": [
+    "whsec_test_synthetic_0123456789abcdef0123456789abcdef"
+  ],
+  "headers": {
+    "X-Anarchy-Bot-Timestamp": "1796040301",
+    "X-Anarchy-Bot-Signature": "v1=b577d4ea1fa907e3fe86778b341ac68dd52f364b922f941434e94b722730a274",
+    "X-Anarchy-Bot-Event-Id": "7c8d9e0f-1a2b-4c3d-8e4f-000000000001",
+    "X-Anarchy-Bot-Attempt": "1",
+    "Content-Type": "application/json"
+  },
+  "body_file": "webhook/event_message.body",
+  "expected": {
+    "valid": false,
+    "signature_valid": false,
+    "reason": "future_timestamp",
+    "event_id": null,
+    "reason_is_hint_only": true
+  }
+}

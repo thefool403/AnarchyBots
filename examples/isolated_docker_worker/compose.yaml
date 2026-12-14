@@ -1,0 +1,55 @@
+# Two independent bots = two independent containers. Nothing is shared between them except the host.
+#
+#   mkdir secrets && printf '%s' "$ALPHA_TOKEN" > secrets/alpha_token.txt   # never commit secrets/
+#   docker compose up --build
+#
+# Each service has its own token (Docker secret), its own chat, its own cursor volume and its own limits.
+x-worker: &worker
+  build: .
+  init: true                       # a real PID 1 that forwards SIGTERM and reaps children
+  restart: on-failure:5            # a fatal config error exits 78: do not hot-loop forever
+  stop_grace_period: 30s           # > SHUTDOWN_TIMEOUT (25 s) so in-flight handlers can finish
+  read_only: true                  # immutable root filesystem...
+  tmpfs:
+    - /tmp                         # ...with a scratch space for the health file
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  mem_limit: 256m
+  pids_limit: 128
+  environment:
+    LOG_LEVEL: INFO
+    SHUTDOWN_TIMEOUT: "25"
+
+services:
+  alpha:
+    <<: *worker
+    environment:
+      LOG_LEVEL: INFO
+      SHUTDOWN_TIMEOUT: "25"
+      ANARCHY_BOT_TOKEN_FILE: /run/secrets/alpha_token
+      ANARCHY_THREAD_ID: "48213"          # the TEST chat this bot may answer in
+    secrets: [alpha_token]
+    volumes:
+      - alpha-data:/data                  # cursor + de-duplication survive restarts
+
+  beta:
+    <<: *worker
+    environment:
+      LOG_LEVEL: INFO
+      SHUTDOWN_TIMEOUT: "25"
+      ANARCHY_BOT_TOKEN_FILE: /run/secrets/beta_token
+      ANARCHY_THREAD_ID: "48214"
+    secrets: [beta_token]
+    volumes:
+      - beta-data:/data
+
+secrets:
+  alpha_token:
+    file: ./secrets/alpha_token.txt
+  beta_token:
+    file: ./secrets/beta_token.txt
+
+volumes:
+  alpha-data:
+  beta-data:

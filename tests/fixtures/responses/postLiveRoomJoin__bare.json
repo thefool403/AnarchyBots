@@ -1,0 +1,26 @@
+{
+  "operation": "postLiveRoomJoin",
+  "description": "As printed in the API reference (no envelope).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/live-rooms/48213/join",
+    "full_path": "/bot-api/v1/live-rooms/48213/join",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "url": "wss://livekit.example.test",
+      "token": "eyJhbGciOiJIUzI1NiJ9.eyJzeW50aGV0aWMiOnRydWV9.c3ludGhldGljLXNpZw",
+      "identity": "bot:6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b:3f9a1c2b7d4e"
+    }
+  }
+}

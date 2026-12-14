@@ -1,0 +1,29 @@
+{
+  "cause": "invalid_image",
+  "description": "Documented error `invalid_image` (HTTP 400, anarchy:statuscode 3257).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/media",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "image/png"
+    },
+    "body": null,
+    "body_file": "images/tiny.png"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 3257,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "The image must be a PNG, JPEG, WebP or GIF up to 512 KB",
+      "anarchy:error": "invalid_image"
+    }
+  }
+}

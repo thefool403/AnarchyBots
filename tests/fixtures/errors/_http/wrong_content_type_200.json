@@ -1,0 +1,21 @@
+{
+  "case": "wrong_content_type_200",
+  "description": "200 JSON body served as text/plain.",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/me",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/plain"
+    },
+    "body_file": "errors/_http/wrong_content_type_200.body"
+  }
+}

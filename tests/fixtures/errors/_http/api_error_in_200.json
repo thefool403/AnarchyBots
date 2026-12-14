@@ -1,0 +1,27 @@
+{
+  "case": "api_error_in_200",
+  "description": "HTTP 200 whose envelope says it is an error (anarchy:statuscode != 0).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/threads/48213/messages",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 3210,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "The bot is not in this chat",
+      "anarchy:error": "not_in_chat"
+    }
+  }
+}

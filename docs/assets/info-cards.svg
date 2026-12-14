@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-labelledby="title desc">
+  <title id="title">Anarchy Bot SDK at a glance</title>
+  <desc id="desc">Async and sync clients, fully typed with strict mypy and pyright, polling or verified webhooks, and a public ngrok URL so a bot can run on your own device without a VPS.</desc>
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171a3a"/>
+      <stop offset="1" stop-color="#241a52"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <!-- card 1: async and sync -->
+    <rect x="0" y="0" width="284" height="190" rx="18" fill="url(#card)" stroke="#8b5cf6" stroke-opacity="0.35"/>
+    <g transform="translate(26 28)" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12 H40 M30 2 L40 12 L30 22"/>
+      <path d="M44 36 H8 M18 26 L8 36 L18 46"/>
+    </g>
+    <text x="26" y="118" font-size="24" font-weight="700" fill="#ffffff">Async and sync</text>
+    <text x="26" y="148" font-size="16" fill="#b4bbe8">Two matching clients,</text>
+    <text x="26" y="168" font-size="16" fill="#b4bbe8">built on httpx and pydantic</text>
+
+    <!-- card 2: typed -->
+    <rect x="305" y="0" width="284" height="190" rx="18" fill="url(#card)" stroke="#8b5cf6" stroke-opacity="0.35"/>
+    <g transform="translate(331 24)" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 2 L46 10 V30 C46 44 36 52 24 58 C12 52 2 44 2 30 V10 Z"/>
+      <path d="M13 30 L21 38 L36 22"/>
+    </g>
+    <text x="331" y="118" font-size="24" font-weight="700" fill="#ffffff">Fully typed</text>
+    <text x="331" y="148" font-size="16" fill="#b4bbe8">Strict mypy and pyright,</text>
+    <text x="331" y="168" font-size="16" fill="#b4bbe8">over 98% test coverage</text>
+
+    <!-- card 3: polling or webhooks -->
+    <rect x="610" y="0" width="284" height="190" rx="18" fill="url(#card)" stroke="#8b5cf6" stroke-opacity="0.35"/>
+    <g transform="translate(636 24)" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 2 L8 34 H26 L20 58 L44 24 H26 Z"/>
+    </g>
+    <text x="636" y="118" font-size="24" font-weight="700" fill="#ffffff">Polling or webhooks</text>
+    <text x="636" y="148" font-size="16" fill="#b4bbe8">Signed deliveries verified,</text>
+    <text x="636" y="168" font-size="16" fill="#b4bbe8">replays and duplicates dropped</text>
+
+    <!-- card 4: run anywhere -->
+    <rect x="915" y="0" width="285" height="190" rx="18" fill="url(#accent)"/>
+    <g transform="translate(941 24)" fill="none" stroke="#0b1020" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="30" cy="30" r="27"/>
+      <path d="M3 30 H57 M30 3 C16 16 16 44 30 57 M30 3 C44 16 44 44 30 57"/>
+    </g>
+    <text x="941" y="118" font-size="24" font-weight="700" fill="#0b1020">Run anywhere</text>
+    <text x="941" y="148" font-size="16" fill="#1b1f3b">Public ngrok URL for your own</text>
+    <text x="941" y="168" font-size="16" fill="#1b1f3b">phone or laptop, no VPS</text>
+  </g>
+</svg>

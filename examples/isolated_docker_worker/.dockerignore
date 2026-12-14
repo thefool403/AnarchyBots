@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+secrets/
+*.sqlite3
+*.db
+.git/
+.venv/
+compose.yaml
+README.md

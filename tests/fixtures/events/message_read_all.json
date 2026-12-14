@@ -1,0 +1,21 @@
+{
+  "type": "message",
+  "threadId": "48213",
+  "message": {
+    "messageId": "90210",
+    "content": "just chatting",
+    "createdTime": "2026-11-11T12:00:00.000Z",
+    "mentions": [],
+    "author": {
+      "uid": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+      "nickname": "Ana",
+      "role": null,
+      "level": 0
+    }
+  },
+  "trigger": null,
+  "ndcId": 12,
+  "eventId": "7c8d9e0f-1a2b-4c3d-8e4f-000000000104",
+  "eventTime": "2026-11-11T12:00:00.000Z",
+  "botId": "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
+}

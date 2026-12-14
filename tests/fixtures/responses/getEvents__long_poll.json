@@ -1,0 +1,50 @@
+{
+  "operation": "getEvents",
+  "description": "Long poll (wait=25) answered by one interaction.",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/events",
+    "full_path": "/bot-api/v1/events",
+    "query": {
+      "after": "17",
+      "wait": "25",
+      "limit": "50",
+      "types": "message,interaction"
+    },
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 0,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "4",
+      "eventList": [
+        {
+          "type": "interaction",
+          "threadId": "48213",
+          "messageId": "90211",
+          "buttonId": "a",
+          "label": "Equipo A",
+          "user": {
+            "uid": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+            "nickname": "Ana"
+          },
+          "ndcId": 12,
+          "eventId": "7c8d9e0f-1a2b-4c3d-8e4f-000000000004",
+          "eventTime": "2026-11-11T12:00:00.000Z",
+          "botId": "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
+        }
+      ],
+      "cursor": "18",
+      "missed": false
+    }
+  }
+}

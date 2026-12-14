@@ -1,0 +1,19 @@
+{
+  "case": "empty_body_500",
+  "description": "500 with no body at all.",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/me",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 500,
+    "headers": {},
+    "body_file": "errors/_http/empty_body_500.body"
+  }
+}

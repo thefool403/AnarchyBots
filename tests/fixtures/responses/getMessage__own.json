@@ -1,0 +1,50 @@
+{
+  "operation": "getMessage",
+  "description": "The bot's own message (adds buttons and editedTime; author shape for own messages is not documented, values synthetic).",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/threads/48213/messages/90211",
+    "full_path": "/bot-api/v1/threads/48213/messages/90211",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 0,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "4",
+      "message": {
+        "messageId": "90211",
+        "content": "¿Quién gana?",
+        "createdTime": "2026-11-11T12:00:00.000Z",
+        "mentions": [],
+        "author": {
+          "uid": "b0715e2c-8a3f-4c6d-9e1b-2a3c4d5e6f70",
+          "nickname": "DJ",
+          "role": null,
+          "level": 0
+        },
+        "own": true,
+        "buttons": [
+          {
+            "id": "a",
+            "label": "Equipo A"
+          },
+          {
+            "id": "b",
+            "label": "Equipo B"
+          }
+        ],
+        "editedTime": null
+      }
+    }
+  }
+}

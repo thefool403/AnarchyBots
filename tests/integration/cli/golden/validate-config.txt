@@ -1,0 +1,4 @@
+The configuration is valid.
+Non-default settings (secrets are masked):
+retry.max_attempts  5
+webhook.secrets     ['***']

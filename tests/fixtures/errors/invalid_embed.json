@@ -1,0 +1,33 @@
+{
+  "cause": "invalid_embed",
+  "description": "Documented error `invalid_embed` (HTTP 400, anarchy:statuscode 3259).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/threads/48213/messages",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "embed": {
+        "title": "x",
+        "url": "http://insecure.example.test"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 3259,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "Invalid embed",
+      "anarchy:error": "invalid_embed"
+    }
+  }
+}

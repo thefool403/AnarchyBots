@@ -1,0 +1,27 @@
+{
+  "cause": "room_kicked",
+  "description": "Documented error `room_kicked` (HTTP 403, anarchy:statuscode 3216).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/live-rooms/48213/join",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 3216,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "The host removed the bot from this room",
+      "anarchy:error": "room_kicked"
+    }
+  }
+}

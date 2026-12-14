@@ -1,0 +1,19 @@
+{
+  "bot_id": "<uuid>",
+  "name": "DJ",
+  "kind": "developer",
+  "is_community": false,
+  "is_developer": true,
+  "can_join_live_rooms": false,
+  "max_live_rooms": 0,
+  "reads_all_messages": false,
+  "receives_all_chat_messages": true,
+  "events_mode": "polling",
+  "can_poll_events": true,
+  "command_prefix": "!",
+  "thread_count": 1,
+  "webhook_paused": null,
+  "max_message_chars": 2000,
+  "max_buttons": 5,
+  "max_image_bytes": 524288
+}

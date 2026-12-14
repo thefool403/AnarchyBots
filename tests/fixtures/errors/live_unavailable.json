@@ -1,0 +1,27 @@
+{
+  "cause": "live_unavailable",
+  "description": "Documented error `live_unavailable` (HTTP 503, anarchy:statuscode 3217).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/live-rooms/48213/join",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 3217,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "Live audio is not available",
+      "anarchy:error": "live_unavailable"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "cause": "rate_limited",
+  "description": "Documented error `rate_limited` (HTTP 429, anarchy:statuscode 2105).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/threads/48213/messages",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "content": "hi"
+    }
+  },
+  "response": {
+    "status": 429,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Retry-After": "2",
+      "X-RateLimit-Rule": "bot-send"
+    },
+    "body": {
+      "anarchy:statuscode": 2105,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "Too many requests",
+      "anarchy:error": "rate_limited"
+    }
+  }
+}

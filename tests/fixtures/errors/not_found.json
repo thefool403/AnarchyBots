@@ -1,0 +1,27 @@
+{
+  "cause": "not_found",
+  "description": "Documented error `not_found` (HTTP 404, anarchy:statuscode 404).",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/no-such-route",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 404,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "Not found",
+      "anarchy:error": "not_found"
+    }
+  }
+}

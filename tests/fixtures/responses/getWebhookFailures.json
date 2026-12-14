@@ -1,0 +1,49 @@
+{
+  "operation": "getWebhookFailures",
+  "description": "Failed deliveries, newest first.",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/webhook/failures",
+    "full_path": "/bot-api/v1/webhook/failures",
+    "query": {
+      "limit": "5"
+    },
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 0,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "4",
+      "webhookUrl": "https://bot.example.test/hook",
+      "failureList": [
+        {
+          "eventId": "1d2e3f40-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+          "type": "message",
+          "threadId": "48213",
+          "time": "2026-11-11T12:00:00.000Z",
+          "reason": "http_error",
+          "status": 500,
+          "attempts": 3
+        },
+        {
+          "eventId": "1d2e3f40-5a6b-4c7d-8e9f-0a1b2c3d4e60",
+          "type": "ping",
+          "threadId": null,
+          "time": "2026-11-11T12:00:00.000Z",
+          "reason": "timeout",
+          "status": null,
+          "attempts": 1
+        }
+      ]
+    }
+  }
+}

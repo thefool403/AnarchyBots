@@ -1,0 +1,40 @@
+{
+  "operation": "postEventsTest",
+  "description": "Webhook test where the bot's server answered 500 three times.",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/events/test",
+    "full_path": "/bot-api/v1/events/test",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 0,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "4",
+      "event": {
+        "type": "ping",
+        "eventId": "7c8d9e0f-1a2b-4c3d-8e4f-000000000013",
+        "eventTime": "2026-11-11T12:00:00.000Z",
+        "botId": "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b"
+      },
+      "delivery": {
+        "via": "webhook",
+        "ok": false,
+        "attempts": 3,
+        "status": 500,
+        "reason": "http_error",
+        "durationMs": 2710
+      }
+    }
+  }
+}

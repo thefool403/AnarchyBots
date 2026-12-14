@@ -1,0 +1,30 @@
+{
+  "bot": {
+    "botId": "<uuid>",
+    "uid": "<uuid>",
+    "name": "DJ",
+    "webhookUrl": null,
+    "status": 0,
+    "ndcId": null,
+    "readAllMessages": false,
+    "commandPrefix": "!",
+    "statusText": null,
+    "createdTime": "<time>",
+    "icon": null,
+    "kind": "developer",
+    "eventsMode": "polling"
+  },
+  "threadIds": [
+    "48213"
+  ],
+  "threadList": [
+    {
+      "threadId": "48213",
+      "ndcId": 12,
+      "title": "General",
+      "icon": null,
+      "addedTime": "<time>"
+    }
+  ],
+  "webhook": null
+}

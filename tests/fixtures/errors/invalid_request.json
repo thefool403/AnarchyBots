@@ -1,0 +1,37 @@
+{
+  "cause": "invalid_request",
+  "description": "Documented error `invalid_request` (HTTP 400, anarchy:statuscode 400).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/threads/48213/messages",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "content": "hi",
+      "buttons": [
+        {
+          "id": "x",
+          "label": ""
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 400,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "Invalid request",
+      "anarchy:error": "invalid_request",
+      "anarchy:field": "body.buttons.0.label"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "operation": "getEvents",
+  "description": "First call without `after`: empty, starts keeping events (quick start step 3).",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/events",
+    "full_path": "/bot-api/v1/events",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 0,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "4",
+      "eventList": [],
+      "cursor": "0",
+      "missed": false
+    }
+  }
+}

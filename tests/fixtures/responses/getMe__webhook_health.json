@@ -1,0 +1,61 @@
+{
+  "operation": "getMe",
+  "description": "Webhook bot whose webhook is paused after 10 failures (health shape from the official TS client types).",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/me",
+    "full_path": "/bot-api/v1/me",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 0,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "4",
+      "bot": {
+        "botId": "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b",
+        "uid": "b0715e2c-8a3f-4c6d-9e1b-2a3c4d5e6f70",
+        "name": "Mi bot",
+        "webhookUrl": "https://bot.example.test/hook",
+        "status": 0,
+        "ndcId": 12,
+        "readAllMessages": false,
+        "commandPrefix": "!",
+        "statusText": null,
+        "createdTime": "2026-11-11T12:00:00.000Z",
+        "icon": null,
+        "kind": "developer",
+        "eventsMode": "webhook"
+      },
+      "threadIds": [
+        "48213"
+      ],
+      "threadList": [
+        {
+          "threadId": "48213",
+          "ndcId": 12,
+          "title": "General",
+          "icon": null,
+          "addedTime": "2026-11-11T12:00:00.000Z"
+        }
+      ],
+      "webhook": {
+        "lastSuccessTime": "2026-11-11T11:00:00.000Z",
+        "lastFailureTime": "2026-11-11T12:00:00.000Z",
+        "lastFailureReason": "http_error",
+        "failureStreak": 10,
+        "paused": true
+      }
+    }
+  },
+  "notes": "webhook health object keys are documented only by the official TS client types (anarchy-bot.ts)."
+}

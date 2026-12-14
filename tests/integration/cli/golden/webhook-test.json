@@ -1,0 +1,14 @@
+{
+  "event": {
+    "type": "ping",
+    "eventId": "<uuid>",
+    "eventTime": "<time>",
+    "botId": "<uuid>"
+  },
+  "delivery": {
+    "via": "queue",
+    "ok": true,
+    "attempts": 1,
+    "durationMs": 0
+  }
+}

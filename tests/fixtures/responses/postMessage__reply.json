@@ -1,0 +1,48 @@
+{
+  "operation": "postMessage",
+  "description": "Quoting a message: only replyMessageId in the answer (full quote only if readable; its shape is undocumented).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/threads/48213/messages",
+    "full_path": "/bot-api/v1/threads/48213/messages",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "fedcba9876543210fedcba9876543210"
+    },
+    "body": {
+      "content": "pong",
+      "replyMessageId": "90210"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 0,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "4",
+      "message": {
+        "messageId": "90211",
+        "threadId": "48213",
+        "uid": "b0715e2c-8a3f-4c6d-9e1b-2a3c4d5e6f70",
+        "type": 0,
+        "content": "pong",
+        "createdTime": "2026-11-11T12:00:00.000Z",
+        "mediaValue": null,
+        "mediaType": 0,
+        "extensions": {
+          "bot": {
+            "id": "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b",
+            "buttons": []
+          }
+        },
+        "replyMessageId": "90210"
+      }
+    }
+  }
+}

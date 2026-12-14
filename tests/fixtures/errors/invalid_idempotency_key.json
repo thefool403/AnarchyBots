@@ -1,0 +1,31 @@
+{
+  "cause": "invalid_idempotency_key",
+  "description": "Documented error `invalid_idempotency_key` (HTTP 400, anarchy:statuscode 3253).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/threads/48213/messages",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "bad key!"
+    },
+    "body": {
+      "content": "hi"
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 3253,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "Idempotency-Key must be 1-64 characters of A-Z a-z 0-9 _ -",
+      "anarchy:error": "invalid_idempotency_key"
+    }
+  }
+}

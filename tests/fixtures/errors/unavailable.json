@@ -1,0 +1,31 @@
+{
+  "cause": "unavailable",
+  "description": "Documented error `unavailable` (HTTP 503, anarchy:statuscode 503).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/threads/48213/messages",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "content": "hi"
+    }
+  },
+  "response": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Retry-After": "3"
+    },
+    "body": {
+      "anarchy:statuscode": 503,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "The service is restarting, try again in a few seconds",
+      "anarchy:error": "unavailable"
+    }
+  }
+}

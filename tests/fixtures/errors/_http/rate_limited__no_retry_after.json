@@ -1,0 +1,28 @@
+{
+  "case": "rate_limited__no_retry_after",
+  "description": "429 without Retry-After (documented to always carry it; be defensive).",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/me",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 429,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "X-RateLimit-Rule": "bot-read"
+    },
+    "body": {
+      "anarchy:statuscode": 2105,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "2",
+      "anarchy:message": "Too many requests",
+      "anarchy:error": "rate_limited"
+    }
+  }
+}

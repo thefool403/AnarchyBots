@@ -1,0 +1,10 @@
+Bot                 DJ
+Bot id              <uuid>
+Kind                developer
+Events mode         polling
+Command prefix      !
+Status text         -
+Reads all messages  False
+Created             <time>
+Chats               1
+Webhook             none (events by polling)

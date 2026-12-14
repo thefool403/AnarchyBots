@@ -1,0 +1,23 @@
+{
+  "case": "success_missing_envelope_keys",
+  "description": "200 object without any anarchy: keys (some routes are documented without the envelope).",
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/live-rooms",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "roomList": []
+    }
+  }
+}

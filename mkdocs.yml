@@ -1,0 +1,130 @@
+site_name: anarchy-bot-sdk (unofficial)
+site_description: Unofficial, asynchronous-first Python SDK for the Anarchy Bot API v1. Not affiliated with Anarchy.
+docs_dir: docs
+site_dir: site
+strict: true
+validation:
+  omitted_files: info
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/weather-sunny, name: Light mode}
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: false
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            docstring_style: google
+            show_root_heading: true
+            show_root_full_path: false
+            show_source: false
+            heading_level: 2
+            members_order: source
+            show_signature_annotations: true
+            separate_signature: true
+            merge_init_into_class: true
+            filters: ["!^_"]
+            show_if_no_docstring: false
+            show_submodules: false
+            docstring_options:
+              ignore_init_summary: true
+              warn_unknown_params: false
+              warn_missing_types: false
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: installation.md
+      - Quick start: quickstart.md
+      - Authentication: authentication.md
+      - Configuration: configuration.md
+      - Sync and async: sync-and-async.md
+  - Using the API:
+      - REST API: rest-api.md
+      - Profile and gallery: profile.md
+      - Images: media.md
+      - Buttons and embeds: buttons-and-embeds.md
+      - Errors: errors.md
+      - Rate limiting: rate-limiting.md
+      - Retry and idempotency: retry-and-idempotency.md
+  - Building a bot:
+      - Events and polling: events.md
+      - Webhooks: webhooks.md
+      - Run on your own device (ngrok): ngrok.md
+      - Commands: commands.md
+      - Middleware: middleware.md
+      - Live audio: live-audio.md
+      - Multiple bots: multi-bot.md
+      - Examples: examples.md
+  - Operating:
+      - Docker: docker.md
+      - Distributed workers: distributed-workers.md
+      - Logging and metrics: logging-and-metrics.md
+      - Security: security.md
+      - CLI: cli.md
+      - Troubleshooting: troubleshooting.md
+  - Testing:
+      - Testing your bot: testing.md
+  - Upstream contract:
+      - Upstream contract: upstream-contract.md
+      - API coverage: api-coverage.md
+      - Native vs SDK: native-vs-sdk.md
+      - Known limitations: known-limitations.md
+  - Project:
+      - Architecture: architecture.md
+      - Security assessment: security-assessment.md
+      - Migration: migration.md
+      - Versioning: versioning.md
+  - API reference:
+      - Overview: reference/index.md
+      - Clients: reference/client.md
+      - REST resources: reference/resources.md
+      - Models: reference/models.md
+      - Configuration: reference/config.md
+      - Authentication: reference/auth.md
+      - Exceptions: reference/exceptions.md
+      - Events: reference/events.md
+      - Webhook: reference/webhook.md
+      - Commands: reference/commands.md
+      - Middleware: reference/middleware.md
+      - Rate limits: reference/rate-limits.md
+      - Retry: reference/retry.md
+      - Transport: reference/transport.md
+      - Media: reference/media.md
+      - Live: reference/live.md
+      - Storage: reference/storage.md
+      - Observability: reference/observability.md
+      - Testing: reference/testing.md
+      - Multi-bot: reference/multibot.md
+      - CLI: reference/cli.md
+      - Constants: reference/constants.md

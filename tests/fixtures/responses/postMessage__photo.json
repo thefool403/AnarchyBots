@@ -1,0 +1,46 @@
+{
+  "operation": "postMessage",
+  "description": "A photo alone (image = a media.url from POST /media).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/threads/48213/messages",
+    "full_path": "/bot-api/v1/threads/48213/messages",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "photo-0001"
+    },
+    "body": {
+      "image": "https://media.example.test/media/Qx7b2r1-640-480v2_00.webp"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 0,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "4",
+      "message": {
+        "messageId": "90211",
+        "threadId": "48213",
+        "uid": "b0715e2c-8a3f-4c6d-9e1b-2a3c4d5e6f70",
+        "type": 0,
+        "content": null,
+        "createdTime": "2026-11-11T12:00:00.000Z",
+        "mediaValue": "https://media.example.test/media/Qx7b2r1-640-480v2_00.webp",
+        "mediaType": 100,
+        "extensions": {
+          "bot": {
+            "id": "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b",
+            "buttons": []
+          }
+        }
+      }
+    }
+  }
+}

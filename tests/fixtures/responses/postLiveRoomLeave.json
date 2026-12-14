@@ -1,0 +1,26 @@
+{
+  "operation": "postLiveRoomLeave",
+  "description": "Leave (envelope only).",
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/live-rooms/48213/leave",
+    "full_path": "/bot-api/v1/live-rooms/48213/leave",
+    "query": {},
+    "headers": {
+      "Authorization": "Bot anb_test_0123456789abcdef0123456789abcdef"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "anarchy:statuscode": 0,
+      "anarchy:timestamp": "2026-11-11T12:00:00.123Z",
+      "anarchy:duration": "4"
+    }
+  }
+}

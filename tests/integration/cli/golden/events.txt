@@ -1,0 +1,6 @@
+TIME                  TYPE     THREAD  DETAILS
+--------------------  -------  ------  ------------------------------------------------
+<time>  message  48213   msg=90210 trigger=command cmd=ping user=<uid8>
+<time>  message  48213   msg=90211 user=<uid8>
+(chat text and nicknames are hidden; pass --show-content to display them)
+cursor: 2  missed: no

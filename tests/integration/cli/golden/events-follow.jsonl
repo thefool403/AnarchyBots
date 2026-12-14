@@ -1,0 +1,2 @@
+{"type":"message","eventId":"<uuid>","eventTime":"<time>","botId":"<uuid>","threadId":"48213","ndcId":12,"message":{"messageId":"90210","createdTime":"<time>","author":{"uid":"<uuid>","role":101,"level":7}},"trigger":"command","command":{"name":"ping"}}
+{"type":"message","eventId":"<uuid>","eventTime":"<time>","botId":"<uuid>","threadId":"48213","ndcId":12,"message":{"messageId":"90211","createdTime":"<time>","author":{"uid":"<uuid>","role":101,"level":7}},"trigger":null}

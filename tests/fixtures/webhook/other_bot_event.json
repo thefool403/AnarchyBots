@@ -1,0 +1,26 @@
+{
+  "name": "other_bot_event",
+  "description": "Valid signature, but the verified body belongs to another bot than expected.",
+  "synthetic": true,
+  "reference_now": 1796040000,
+  "verify_secrets": [
+    "whsec_test_synthetic_0123456789abcdef0123456789abcdef"
+  ],
+  "headers": {
+    "X-Anarchy-Bot-Timestamp": "1796040000",
+    "X-Anarchy-Bot-Signature": "v1=f8483fef91079461d1d56ba4417593772be3ab2ce0045877b1f6e613f6b0e406",
+    "X-Anarchy-Bot-Event-Id": "7c8d9e0f-1a2b-4c3d-8e4f-000000000200",
+    "X-Anarchy-Bot-Attempt": "1",
+    "Content-Type": "application/json"
+  },
+  "body_file": "webhook/event_other_bot.body",
+  "expected": {
+    "valid": false,
+    "signature_valid": true,
+    "reason": "bot_mismatch",
+    "event_id": null,
+    "reason_is_hint_only": true
+  },
+  "expect_bot_id": "6f1c2b9e-3d4a-4e5f-8a7b-1c2d3e4f5a6b",
+  "note": "The signature verifies; bot identity matching (expect_bot_id vs body.botId) must reject the delivery."
+}

@@ -1,0 +1,24 @@
+{
+  "name": "valid_unicode_body",
+  "description": "Signature over non-ASCII raw bytes (must verify bytes, not re-serialised JSON).",
+  "synthetic": true,
+  "reference_now": 1796040000,
+  "verify_secrets": [
+    "whsec_test_synthetic_0123456789abcdef0123456789abcdef"
+  ],
+  "headers": {
+    "X-Anarchy-Bot-Timestamp": "1796040000",
+    "X-Anarchy-Bot-Signature": "v1=6a2b4f2be6a8917c96d484e7b0525bc7876c6d681ac0e26ca87d48e93dea9b9c",
+    "X-Anarchy-Bot-Event-Id": "7c8d9e0f-1a2b-4c3d-8e4f-000000000004",
+    "X-Anarchy-Bot-Attempt": "1",
+    "Content-Type": "application/json"
+  },
+  "body_file": "webhook/event_interaction_unicode.body",
+  "expected": {
+    "valid": true,
+    "signature_valid": true,
+    "reason": null,
+    "event_id": "7c8d9e0f-1a2b-4c3d-8e4f-000000000004",
+    "reason_is_hint_only": true
+  }
+}
