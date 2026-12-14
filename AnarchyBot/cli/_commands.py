@@ -17,7 +17,7 @@ from __future__ import annotations
 import asyncio
 import importlib.util
 import platform
-import subprocess
+import subprocess  # nosec B404 - only runs pip/python with a fixed argument list, never a shell
 import sys
 import time
 from dataclasses import asdict, dataclass

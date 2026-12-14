@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
-import subprocess
+import subprocess  # nosec B404 - only runs pip/python with a fixed argument list, never a shell
 import sys
 import time
 from dataclasses import dataclass
