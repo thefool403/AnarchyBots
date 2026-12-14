@@ -41,6 +41,9 @@ class Fakes:
         self.restart_status = 0
         self.served: list[dict[str, Any]] = []
         self.fetches = 0
+        self.exe: str | None = None  # set to simulate "the Windows launcher is running"
+        self.scheduled: list[tuple[str, str]] = []
+        self.schedule_ok = True
 
         def fetch_latest(**_kw: Any) -> u.Release:
             self.fetches += 1
@@ -59,6 +62,12 @@ class Fakes:
         async def serve(bot: Any, **kwargs: Any) -> None:
             self.served.append(kwargs)
 
+        def schedule(version: str, exe: str, **_kw: Any) -> bool:
+            self.scheduled.append((version, exe))
+            return self.schedule_ok
+
+        monkeypatch.setattr(u, "launcher_in_use", lambda: self.exe)
+        monkeypatch.setattr(u, "install_after_exit", schedule)
         monkeypatch.setattr(u, "fetch_latest", fetch_latest)
         monkeypatch.setattr(u, "install_update", install)
         monkeypatch.setattr("AnarchyBot.cli._commands._run_process", restart)
@@ -148,6 +157,39 @@ class TestUpdateCommand:
         code, _, err = run("update", "--yes")
         assert code == 1
         assert "Could not check for updates: could not reach PyPI." in err
+
+
+class TestWindowsLauncherRoute:
+    """Windows cannot replace a running .exe, so the install is handed to a helper that waits."""
+
+    EXE = "C:/venv/Scripts/anarchy-bot.exe"
+
+    def test_update_hands_the_install_to_the_helper(self, fakes: Fakes) -> None:
+        fakes.exe = self.EXE
+        code, out, _ = run("update", "--yes")
+        assert code == 0
+        assert fakes.scheduled == [(NEXT_PATCH, self.EXE)]
+        assert fakes.installed == []
+        assert f"Updating to {NEXT_PATCH}. It finishes a few seconds after this command ends" in out
+        assert "anarchy-bot --version" in out
+
+    def test_a_helper_that_cannot_start_is_reported_with_the_manual_command(
+        self, fakes: Fakes
+    ) -> None:
+        fakes.exe = self.EXE
+        fakes.schedule_ok = False
+        code, _, err = run("update", "--yes")
+        assert code == 1
+        assert 'python -m pip install -U "anarchybots"' in err
+
+    def test_auto_update_installs_after_stop_and_keeps_serving(self, fakes: Fakes) -> None:
+        fakes.exe = self.EXE
+        _, _, err = run("serve", "--tunnel", "none", "--auto-update", environ=ENV)
+        assert fakes.scheduled == [(NEXT_PATCH, self.EXE)]
+        assert f"Version {NEXT_PATCH} will be installed when this program stops" in err
+        assert fakes.installed == []
+        assert fakes.restarts == []
+        assert len(fakes.served) == 1
 
 
 class TestFooter:

@@ -204,6 +204,10 @@ anarchy-bot update --yes      # no question
 It runs `pip install AnarchyBots==<new version>` with the Python that runs the CLI. If pip is not available (for example
 in a `uv` environment) or your system Python is managed by the system, it tells you the command to use instead.
 
+**On Windows** a running program cannot replace itself, so the install is finished by a small background helper a few seconds
+after the command ends (check with `anarchy-bot --version`). If an install fails and the package no longer starts, the
+previous version is put back automatically.
+
 **Automatic updates for `serve`.** `anarchy-bot serve --auto-update` (or `ANARCHYBOTS_AUTO_UPDATE=1`) checks on start. If
 the new release is a bug-fix release (`0.3.0` to `0.3.1`) it installs it and starts again with the new version. Bigger updates
 (`0.3.x` to `0.4.0`) are only announced, because they can change how your bot behaves. If anything fails, `serve` carries on

@@ -109,7 +109,7 @@ VOLUME ["/data"]
 CMD ["python", "worker.py"]
 ```
 
-Pin the SDK version (`AnarchyBots==0.3.1`) and rebuild images on dependency updates. Never copy `.env` files into
+Pin the SDK version (`AnarchyBots==0.3.2`) and rebuild images on dependency updates. Never copy `.env` files into
 an image (the repository's `.gitignore` and your `.dockerignore` should both exclude them).
 
 ## One container per bot (Compose)

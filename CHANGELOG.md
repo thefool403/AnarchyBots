@@ -7,6 +7,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-15
+
+### Fixed
+
+- Updating on Windows: `anarchy-bot update` and `serve --auto-update` could fail, because Windows cannot replace a program
+  while it runs, and pip's undo then left the package unusable (the folder name came back in lowercase). The install now
+  waits until the program has closed, and if an install fails and the package no longer starts, the previous version is
+  put back. If you are on 0.3.0 or 0.3.1 on Windows, update with `python -m pip install -U AnarchyBots`.
+
 ## [0.3.1] - 2026-12-15
 
 ### Changed

@@ -66,7 +66,7 @@ You will see the checklist and your public URL:
 Starting ngrok (the first run downloads it; this can take a minute)...
 
 ================================================================
- Anarchy Bot SDK 0.3.1 - webhook server
+ Anarchy Bot SDK 0.3.2 - webhook server
 ================================================================
 SETUP CHECKLIST
   [ok] Bot token and webhook secret loaded (never printed)

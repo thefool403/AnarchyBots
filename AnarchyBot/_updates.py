@@ -26,10 +26,12 @@ __all__ = [
     "UpdateError",
     "community_link",
     "fetch_latest",
+    "install_after_exit",
     "install_update",
     "is_newer",
     "is_patch_update",
     "latest_release",
+    "launcher_in_use",
     "update_notice",
     "updates_disabled",
 ]
@@ -160,21 +162,44 @@ def update_notice(release: Release | None, current: str = __version__) -> str | 
     return f"Update available: {current} -> {release.version}. Install it with: anarchy-bot update"
 
 
+def _pip(*args: str) -> list[str]:
+    return [sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "--quiet", *args]
+
+
+def _restore_if_broken(run: Callable[..., Any]) -> bool:
+    """After a failed install, put the current version back if it no longer imports.
+
+    pip's undo on Windows can leave the package folder in lowercase, which Python cannot import.
+    """
+    try:
+        check = run(
+            [sys.executable, "-c", "import AnarchyBot"],
+            capture_output=True,
+            timeout=60,
+            check=False,
+        )
+        if check.returncode == 0:
+            return False
+        fix = run(
+            _pip("--force-reinstall", "--no-deps", f"{PACKAGE}=={__version__}"),
+            capture_output=True,
+            text=True,
+            timeout=300,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return bool(fix.returncode == 0)
+
+
 def install_update(version: str, *, run: Callable[..., Any] = subprocess.run) -> tuple[bool, str]:
     """Install exactly ``anarchybots==version`` with pip. Returns (ok, message)."""
     if _numbers(version) is None:
         return False, "invalid version"
-    command = [
-        sys.executable,
-        "-m",
-        "pip",
-        "install",
-        "--disable-pip-version-check",
-        "--quiet",
-        f"{PACKAGE}=={version}",
-    ]
     try:
-        result = run(command, capture_output=True, text=True, timeout=300, check=False)
+        result = run(
+            _pip(f"{PACKAGE}=={version}"), capture_output=True, text=True, timeout=300, check=False
+        )
     except (OSError, subprocess.TimeoutExpired):
         return False, "pip could not be run"
     if result.returncode == 0:
@@ -187,5 +212,70 @@ def install_update(version: str, *, run: Callable[..., Any] = subprocess.run) ->
             False,
             f"this Python is managed by your system. Use a virtual environment or: pipx upgrade {PACKAGE}",
         )
-    last = error.strip().splitlines()[-1:] or ["pip failed"]
-    return False, last[0][:200]
+    last = (error.strip().splitlines()[-1:] or ["pip failed"])[0][:200]
+    if _restore_if_broken(run):
+        last += " (your previous version was put back)"
+    return False, last
+
+
+def launcher_in_use() -> str | None:
+    """On Windows: the path of this program's ``.exe`` while it runs (pip cannot replace it then)."""
+    if sys.platform != "win32":
+        return None
+    arg = sys.argv[0]
+    path = arg if arg.lower().endswith(".exe") else arg + ".exe"
+    try:
+        open(path, "r+b").close()  # only a lock test
+    except FileNotFoundError:
+        return None
+    except OSError:
+        return path
+    return None
+
+
+# Runs detached: wait until the program has closed, then install; put the old version back on failure.
+_AFTER_EXIT = """
+import importlib.metadata as md, subprocess, sys, time
+exe, spec, current = sys.argv[1:4]
+while True:
+    try:
+        open(exe, "r+b").close()
+        break
+    except FileNotFoundError:
+        break
+    except OSError:
+        time.sleep(5)
+try:
+    if md.version("anarchybots") != current:
+        sys.exit()
+except md.PackageNotFoundError:
+    sys.exit()
+pip = [sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "--quiet"]
+if subprocess.run(pip + [spec]).returncode != 0:
+    if subprocess.run([sys.executable, "-c", "import AnarchyBot"]).returncode != 0:
+        subprocess.run(pip + ["--force-reinstall", "--no-deps", "anarchybots==" + current])
+"""
+
+
+def install_after_exit(
+    version: str, exe: str, *, popen: Callable[..., Any] = subprocess.Popen
+) -> bool:
+    """Install ``version`` in the background once this program has closed. Returns False if it could not start."""
+    if _numbers(version) is None:
+        return False
+    flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(
+        subprocess, "CREATE_NEW_PROCESS_GROUP", 0
+    )
+    command = [sys.executable, "-c", _AFTER_EXIT, exe, f"{PACKAGE}=={version}", __version__]
+    try:
+        popen(
+            command,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=flags,
+            close_fds=True,
+        )
+    except OSError:
+        return False
+    return True

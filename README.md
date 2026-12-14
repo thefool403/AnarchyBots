@@ -251,7 +251,7 @@ URL** (this is real output of the program; your address will differ):
 Starting ngrok (the first run downloads it; this can take a minute)...
 
 ================================================================
- Anarchy Bot SDK 0.3.1 - webhook server
+ Anarchy Bot SDK 0.3.2 - webhook server
 ================================================================
 SETUP CHECKLIST
   [ok] Bot token and webhook secret loaded (never printed)

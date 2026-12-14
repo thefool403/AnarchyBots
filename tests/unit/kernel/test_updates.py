@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import builtins
+import contextlib
+import importlib.metadata
 import json
 import subprocess
 import sys
@@ -280,3 +283,209 @@ def test_the_built_in_name_and_link_match_the_package_metadata() -> None:
     )["project"]
     assert project["name"].lower() == u.PACKAGE
     assert project["urls"]["Discord"] == u.DISCORD_URL
+
+
+def scripted(*results: Any) -> Any:
+    """A fake ``subprocess.run`` that answers with (returncode, stderr) pairs, one per call."""
+    calls: list[list[str]] = []
+
+    def run(command: list[str], **_kwargs: Any) -> Any:
+        calls.append(command)
+        result = results[min(len(calls) - 1, len(results) - 1)]
+        if isinstance(result, Exception):
+            raise result
+        return SimpleNamespace(returncode=result[0], stderr=result[1])
+
+    run.calls = calls  # type: ignore[attr-defined]
+    return run
+
+
+class TestPutTheOldVersionBack:
+    def test_a_failure_that_breaks_the_import_restores_the_current_version(self) -> None:
+        run = scripted((1, "Access is denied\nCheck the permissions."), (1, ""), (0, ""))
+        ok, message = u.install_update("0.3.9", run=run)
+        assert not ok
+        assert message == "Check the permissions. (your previous version was put back)"
+        assert run.calls[1] == [sys.executable, "-c", "import AnarchyBot"]
+        assert run.calls[2][-3:] == [
+            "--force-reinstall",
+            "--no-deps",
+            f"anarchybots=={u.__version__}",
+        ]
+
+    def test_nothing_is_restored_when_the_package_still_imports(self) -> None:
+        run = scripted((1, "network error"), (0, ""))
+        assert u.install_update("0.3.9", run=run) == (False, "network error")
+        assert len(run.calls) == 2
+
+    def test_a_restore_that_also_fails_is_not_claimed(self) -> None:
+        run = scripted((1, "boom"), (1, ""), (1, ""))
+        assert u.install_update("0.3.9", run=run) == (False, "boom")
+
+    @pytest.mark.parametrize("problem", [OSError("x"), subprocess.TimeoutExpired("python", 60)])
+    def test_a_check_that_cannot_run_does_not_crash(self, problem: Exception) -> None:
+        run = scripted((1, "boom"), problem)
+        assert u.install_update("0.3.9", run=run) == (False, "boom")
+
+    @pytest.mark.parametrize("stderr", ["No module named pip", "externally-managed-environment"])
+    def test_cases_where_nothing_was_touched_are_not_checked(self, stderr: str) -> None:
+        run = scripted((1, stderr))
+        u.install_update("0.3.9", run=run)
+        assert len(run.calls) == 1
+
+
+class TestLauncherInUse:
+    def exe(
+        self,
+        tmp_path: Any,
+        monkeypatch: pytest.MonkeyPatch,
+        *,
+        create: bool = True,
+        argv_suffix: str = "",
+    ) -> Any:
+        monkeypatch.setattr(sys, "platform", "win32")
+        exe = tmp_path / "anarchy-bot.exe"
+        if create:
+            exe.write_bytes(b"MZ")
+        monkeypatch.setattr(sys, "argv", [str(exe)[: -len(".exe")] + argv_suffix])
+        return exe
+
+    def lock(self, monkeypatch: pytest.MonkeyPatch, locked: Any) -> None:
+        real = builtins.open
+
+        def fake(file: Any, *args: Any, **kwargs: Any) -> Any:
+            if str(file) == str(locked):
+                raise PermissionError(13, "in use")
+            return real(file, *args, **kwargs)
+
+        monkeypatch.setattr(builtins, "open", fake)
+
+    def test_other_systems_never_need_it(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(sys, "platform", "linux")
+        assert u.launcher_in_use() is None
+
+    def test_a_running_exe_is_reported(
+        self, tmp_path: Any, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        exe = self.exe(tmp_path, monkeypatch)
+        self.lock(monkeypatch, exe)
+        assert u.launcher_in_use() == str(exe)
+
+    def test_the_script_name_may_end_in_exe_or_not(
+        self, tmp_path: Any, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        exe = self.exe(tmp_path, monkeypatch, argv_suffix=".exe")
+        self.lock(monkeypatch, exe)
+        assert u.launcher_in_use() == str(exe)
+
+    def test_an_exe_that_is_not_running_is_fine(
+        self, tmp_path: Any, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        self.exe(tmp_path, monkeypatch)
+        assert u.launcher_in_use() is None
+
+    def test_started_with_python_dash_m_there_is_no_exe(
+        self, tmp_path: Any, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        self.exe(tmp_path, monkeypatch, create=False)
+        assert u.launcher_in_use() is None
+
+
+class TestInstallAfterExit:
+    def test_it_starts_a_detached_helper_with_the_right_arguments(self) -> None:
+        started: list[tuple[list[str], dict[str, Any]]] = []
+        ok = u.install_after_exit(
+            "0.3.9", "C:/v/Scripts/anarchy-bot.exe", popen=lambda c, **kw: started.append((c, kw))
+        )
+        assert ok
+        ((command, kwargs),) = started
+        assert command[:3] == [sys.executable, "-c", u._AFTER_EXIT]
+        assert command[3:] == ["C:/v/Scripts/anarchy-bot.exe", "anarchybots==0.3.9", u.__version__]
+        assert kwargs["stdin"] is subprocess.DEVNULL
+        assert kwargs["stdout"] is subprocess.DEVNULL
+        assert kwargs["close_fds"] is True
+
+    def test_a_bad_version_or_a_failure_to_start_is_reported(self) -> None:
+        def boom(*_a: Any, **_k: Any) -> None:
+            raise OSError("no")
+
+        assert u.install_after_exit("latest", "x.exe", popen=boom) is False
+        assert u.install_after_exit("0.3.9", "x.exe", popen=boom) is False
+
+
+class TestTheHelperScript:
+    """Runs the helper's own code with pip and the clock faked."""
+
+    def run_helper(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Any, *, installed: str = "0.3.0",
+                   pip: tuple[int, ...] = (0,), imports_ok: bool = True, locked_for: int = 0,
+                   missing_exe: bool = False) -> tuple[list[list[str]], list[float]]:  # fmt: skip
+        exe = tmp_path / "anarchy-bot.exe"
+        if not missing_exe:
+            exe.write_bytes(b"MZ")
+        monkeypatch.setattr(sys, "argv", ["-c", str(exe), "anarchybots==0.3.9", "0.3.0"])
+        monkeypatch.setattr(importlib.metadata, "version", lambda _name: installed)
+        calls: list[list[str]] = []
+        pips = list(pip)
+
+        def fake_run(command: list[str], **_kw: Any) -> Any:
+            calls.append(command)
+            if command[-1] == "import AnarchyBot":
+                return SimpleNamespace(returncode=0 if imports_ok else 1)
+            return SimpleNamespace(returncode=pips.pop(0) if pips else 0)
+
+        sleeps: list[float] = []
+        remaining = {"n": locked_for}
+        real_open = builtins.open
+
+        def fake_open(file: Any, *args: Any, **kwargs: Any) -> Any:
+            if str(file) == str(exe) and remaining["n"] > 0:
+                remaining["n"] -= 1
+                raise PermissionError(13, "in use")
+            return real_open(file, *args, **kwargs)
+
+        monkeypatch.setattr(subprocess, "run", fake_run)
+        monkeypatch.setattr("time.sleep", sleeps.append)
+        monkeypatch.setattr(builtins, "open", fake_open)
+        with contextlib.suppress(SystemExit):
+            exec(compile(u._AFTER_EXIT, "<helper>", "exec"), {"__name__": "__main__"})  # noqa: S102
+        return calls, sleeps
+
+    def test_it_installs_the_new_version(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+    ) -> None:
+        calls, sleeps = self.run_helper(monkeypatch, tmp_path)
+        assert [c[-1] for c in calls] == ["anarchybots==0.3.9"]
+        assert sleeps == []
+
+    def test_it_waits_while_the_program_is_still_running(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+    ) -> None:
+        calls, sleeps = self.run_helper(monkeypatch, tmp_path, locked_for=3)
+        assert sleeps == [5, 5, 5]
+        assert [c[-1] for c in calls] == ["anarchybots==0.3.9"]
+
+    def test_it_does_nothing_if_the_user_already_updated_meanwhile(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+    ) -> None:
+        calls, _ = self.run_helper(monkeypatch, tmp_path, installed="0.3.5")
+        assert calls == []
+
+    def test_a_failed_install_that_breaks_the_package_is_undone(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+    ) -> None:
+        calls, _ = self.run_helper(monkeypatch, tmp_path, pip=(1, 0), imports_ok=False)
+        assert calls[-1][-3:] == ["--force-reinstall", "--no-deps", "anarchybots==0.3.0"]
+
+    def test_a_failed_install_that_leaves_the_package_working_is_left_alone(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+    ) -> None:
+        calls, _ = self.run_helper(monkeypatch, tmp_path, pip=(1,), imports_ok=True)
+        assert [c[-1] for c in calls] == ["anarchybots==0.3.9", "import AnarchyBot"]
+
+    def test_a_missing_exe_does_not_block_it_or_get_created(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+    ) -> None:
+        calls, sleeps = self.run_helper(monkeypatch, tmp_path, missing_exe=True)
+        assert sleeps == []
+        assert [c[-1] for c in calls] == ["anarchybots==0.3.9"]
+        assert not (tmp_path / "anarchy-bot.exe").exists()

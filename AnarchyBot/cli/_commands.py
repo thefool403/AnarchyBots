@@ -442,6 +442,28 @@ def _choose_tunnel(args: Any, ctx: CliContext, out: Printer) -> str:
 _run_process = subprocess.run  # replaced in tests
 
 
+def _install(version: str) -> tuple[str, str]:
+    """Install ``version``. Returns ("done" | "later" | "failed", message).
+
+    "later" is Windows only: a running program cannot be replaced, so it is installed after it closes.
+    """
+    exe = updates.launcher_in_use()
+    if exe is not None:
+        if updates.install_after_exit(version, exe):
+            return "later", ""
+        return "failed", f'could not be started. Run: python -m pip install -U "{updates.PACKAGE}"'
+    installed, message = updates.install_update(version)
+    return ("done", "") if installed else ("failed", message)
+
+
+def _newer_release(ctx: CliContext) -> updates.Release | None:
+    try:
+        latest = updates.fetch_latest()
+    except updates.UpdateError:
+        return None
+    return latest if updates.is_newer(latest.version) else None
+
+
 def _auto_update(args: Any, ctx: CliContext, out: Printer) -> int | None:
     """With --auto-update: install a newer bug-fix release, then run again. Returns that run's status."""
     wanted = args.auto_update or ctx.environ.get("ANARCHYBOTS_AUTO_UPDATE") == "1"
@@ -451,11 +473,8 @@ def _auto_update(args: Any, ctx: CliContext, out: Printer) -> int | None:
         or updates.updates_disabled(ctx.environ)
     ):
         return None
-    try:
-        latest = updates.fetch_latest()
-    except updates.UpdateError:
-        return None
-    if not updates.is_newer(latest.version):
+    latest = _newer_release(ctx)
+    if latest is None:
         return None
     if not updates.is_patch_update(latest.version):
         out.err(
@@ -464,8 +483,13 @@ def _auto_update(args: Any, ctx: CliContext, out: Printer) -> int | None:
         )
         return None
     out.err(f"Installing {updates.PACKAGE} {latest.version} ...")
-    installed, message = updates.install_update(latest.version)
-    if not installed:
+    state, message = _install(latest.version)
+    if state == "later":
+        out.err(
+            f"Version {latest.version} will be installed when this program stops. Start it again afterwards."
+        )
+        return None
+    if state == "failed":
         out.err(f"The update did not work ({message}). Starting with {__version__} instead.")
         return None
     out.err("Updated. Starting again with the new version ...")
@@ -491,10 +515,16 @@ def cmd_update(args: Any, ctx: CliContext, out: Printer) -> int:
         return 0
     if not args.yes and not (is_tty(ctx.stdin) and ctx.confirm("Install it now?")):
         raise CliUsageError("not installing without a yes: answer y on a terminal, or pass --yes")
-    installed, message = updates.install_update(latest.version)
-    if not installed:
+    state, message = _install(latest.version)
+    if state == "failed":
         out.err(f"The update did not work: {message}")
         return 1
+    if state == "later":
+        out.out(
+            f"Updating to {latest.version}. It finishes a few seconds after this command ends. "
+            "Check with: anarchy-bot --version"
+        )
+        return 0
     out.out(f"Updated to {latest.version}. Restart your bot to use it.")
     return 0
 
